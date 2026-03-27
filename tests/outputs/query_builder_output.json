@@ -1,0 +1,470 @@
+[
+  {
+    "q": "Iran military",
+    "lang": "en",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran military",
+    "lang": "fa",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran military",
+    "lang": "ar",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran strikes",
+    "lang": "en",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran strikes",
+    "lang": "fa",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran strikes",
+    "lang": "ar",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "IRGC",
+    "lang": "en",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "IRGC",
+    "lang": "fa",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "IRGC",
+    "lang": "ar",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran attack",
+    "lang": "en",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran attack",
+    "lang": "fa",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran attack",
+    "lang": "ar",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran war",
+    "lang": "en",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran war",
+    "lang": "fa",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran war",
+    "lang": "ar",
+    "domain": null,
+    "group": "military"
+  },
+  {
+    "q": "Iran oil",
+    "lang": "en",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran oil",
+    "lang": "fa",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran oil",
+    "lang": "ar",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Strait of Hormuz",
+    "lang": "en",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Strait of Hormuz",
+    "lang": "fa",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Strait of Hormuz",
+    "lang": "ar",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Persian Gulf shipping",
+    "lang": "en",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Persian Gulf shipping",
+    "lang": "fa",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Persian Gulf shipping",
+    "lang": "ar",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran energy",
+    "lang": "en",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran energy",
+    "lang": "fa",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran energy",
+    "lang": "ar",
+    "domain": null,
+    "group": "energy"
+  },
+  {
+    "q": "Iran sanctions",
+    "lang": "en",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran sanctions",
+    "lang": "fa",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran sanctions",
+    "lang": "ar",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran nuclear",
+    "lang": "en",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran nuclear",
+    "lang": "fa",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran nuclear",
+    "lang": "ar",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "JCPOA",
+    "lang": "en",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "JCPOA",
+    "lang": "fa",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "JCPOA",
+    "lang": "ar",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran diplomacy",
+    "lang": "en",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran diplomacy",
+    "lang": "fa",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Iran diplomacy",
+    "lang": "ar",
+    "domain": null,
+    "group": "sanctions"
+  },
+  {
+    "q": "Houthi attacks",
+    "lang": "en",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Houthi attacks",
+    "lang": "fa",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Houthi attacks",
+    "lang": "ar",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran proxy",
+    "lang": "en",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran proxy",
+    "lang": "fa",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran proxy",
+    "lang": "ar",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Israel",
+    "lang": "en",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Israel",
+    "lang": "fa",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Israel",
+    "lang": "ar",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Hezbollah",
+    "lang": "en",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Hezbollah",
+    "lang": "fa",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Iran Hezbollah",
+    "lang": "ar",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Red Sea shipping",
+    "lang": "en",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Red Sea shipping",
+    "lang": "fa",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "Red Sea shipping",
+    "lang": "ar",
+    "domain": null,
+    "group": "proxy"
+  },
+  {
+    "q": "oil price Iran",
+    "lang": "en",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "oil price Iran",
+    "lang": "fa",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "oil price Iran",
+    "lang": "ar",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "energy market Iran",
+    "lang": "en",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "energy market Iran",
+    "lang": "fa",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "energy market Iran",
+    "lang": "ar",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "oil supply disruption",
+    "lang": "en",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "oil supply disruption",
+    "lang": "fa",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "oil supply disruption",
+    "lang": "ar",
+    "domain": null,
+    "group": "market"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "reuters.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "bbc.co.uk",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "aljazeera.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "apnews.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "ft.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "bloomberg.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "crisisgroup.org",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "iiss.org",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "middleeasteye.net",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "iranintl.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "nytimes.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "theguardian.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "washingtonpost.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "economist.com",
+    "group": "domain"
+  },
+  {
+    "q": "Iran",
+    "lang": "en",
+    "domain": "foreignpolicy.com",
+    "group": "domain"
+  }
+]
