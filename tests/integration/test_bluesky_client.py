@@ -5,7 +5,7 @@ These tests hit the live Bluesky API and verify that:
 2. _profile_to_model correctly converts SDK ProfileViewDetailed → AuthorProfile
 3. All fields are populated with sensible values (no None where int expected, etc.)
 
-Run:  uv run pytest tests/integration/ -v -m integration --output-file=data/test_output.txt
+Run:  uv run pytest tests/integration/ -v -m integration
 """
 
 import json
@@ -22,7 +22,7 @@ from social_listen.models import AuthorProfile, BlueskyPost
 # Mark all tests in this module as integration (requires API credentials)
 pytestmark = pytest.mark.integration
 
-OUTPUT_DIR = Path("data")
+OUTPUT_DIR = Path("tests/fixtures")
 OUTPUT_FILE = OUTPUT_DIR / "integration_test_output.json"
 
 
