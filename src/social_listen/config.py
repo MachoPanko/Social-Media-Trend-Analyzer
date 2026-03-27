@@ -44,8 +44,8 @@ class Settings(BaseSettings):
     openai_embedding_model: str = "text-embedding-3-small"
 
     # ── Ingestion ────────────────────────────────────────────────────────
-    # 200 posts is enough for a walking skeleton while staying well within API rate limits
-    max_posts_per_run: int = 200
+    # 78 queries x 4 posts = ~312 raw; dedup target is 250 unique posts per run
+    max_posts_per_run: int = 250
     # en=English, fa=Farsi, ar=Arabic — primary languages for Iran-conflict OSINT
     search_languages: list[str] = Field(default_factory=lambda: ["en", "fa", "ar"])
 
