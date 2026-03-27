@@ -1,0 +1,103 @@
+{
+  "posts": [
+    {
+      "uri": "at://did:plc:lm2uhaoqoe6yo76oeihndfyi/app.bsky.feed.post/3mhzt74kufy2b",
+      "cid": "bafyreigtujmh5je4f35d7bh2nnkvvfh4v6ezcyyigdsrno7m4ixqp4ifde",
+      "text": "Pros and Cons of an Iran Oil Embargo\n\nhttps://www.europesays.com/iran/38370/\n\nI\u2019ve been advocating for an embargo of Iranian oil for some time. The reason I\u2019ve been doing this\u2026",
+      "author_did": "did:plc:lm2uhaoqoe6yo76oeihndfyi",
+      "author_handle": "conflicts.bsky.social",
+      "author_display_name": "Conflicts",
+      "created_at": "2026-03-27T09:40:20Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 0,
+      "langs": [
+        "en-US",
+        "en"
+      ],
+      "labels": [],
+      "indexed_at": "2026-03-27T09:40:22.651000Z",
+      "embed_urls": [
+        "https://www.europesays.com/iran/38370/"
+      ]
+    },
+    {
+      "uri": "at://did:plc:tw4xb4pzqzyebu2xp7kupijj/app.bsky.feed.post/3mhzt56hhb42m",
+      "cid": "bafyreigfxv5rb6xj22vt46twkyymqtb3c5oxm3ehrihj4svb7lexl3ezaq",
+      "text": "\"crypto down\" \u2022 BTC -2.43%, ETH -1.75%\n\n\u2022 Oil prices rise due to Iran letting oil tankers through Strait of Hormuz.\n\u2022 Trump signs executive order for TSA agent pay.\n\n#Finance #Crypto #TSA",
+      "author_did": "did:plc:tw4xb4pzqzyebu2xp7kupijj",
+      "author_handle": "newsfinance.bsky.social",
+      "author_display_name": "NewsFinance | Why Markets Move",
+      "created_at": "2026-03-27T09:39:16.232000Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 0,
+      "langs": [],
+      "labels": [],
+      "indexed_at": "2026-03-27T09:39:16.550000Z",
+      "embed_urls": []
+    },
+    {
+      "uri": "at://did:plc:fampsjzx24uks4ciwl4jvnkf/app.bsky.feed.post/3mhzszvbcnc2x",
+      "cid": "bafyreic67yfcp46b3sgyjzdp7qwbq7jw3petm2zk2zmjazmfd72gyblc5a",
+      "text": "When Trump says that Iran gave him a beautiful gift of big beautiful tankers he is lying. \nThe truth is Iran allowed 8-10 oil tankers through the Strait, that had nothing to do with Trump.",
+      "author_did": "did:plc:fampsjzx24uks4ciwl4jvnkf",
+      "author_handle": "do60een.bsky.social",
+      "author_display_name": "Dee \ud83e\udd8b",
+      "created_at": "2026-03-27T09:37:26.034000Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 0,
+      "langs": [
+        "en"
+      ],
+      "labels": [],
+      "indexed_at": "2026-03-27T09:37:26.451000Z",
+      "embed_urls": []
+    }
+  ],
+  "profiles": [
+    {
+      "did": "did:plc:ube3b74grqq5bwnigjcwwiaa",
+      "handle": "actualidadrt.bsky.social",
+      "display_name": "RT en Espa\u00f1ol ",
+      "description": "Bienvenidos a RT en Espa\u00f1ol, una de las principales fuentes de informaci\u00f3n alternativa en castellano a nivel mundial\n\nSEPA M\u00c1S https://esrt.press/ ",
+      "followers_count": 11246,
+      "follows_count": 8,
+      "posts_count": 22926,
+      "created_at": "2024-11-15T11:45:16.931000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    },
+    {
+      "did": "did:plc:jmuhjrotgvcquoaqtpcuxjii",
+      "handle": "hnws.bsky.social",
+      "display_name": "HN",
+      "description": "Unofficial Hacker News Bot.\n\nI publish posts which reach front page of the Hacker News automatically.\n\nIn case of issues please contact my maintainer @sashk.dev",
+      "followers_count": 287,
+      "follows_count": 1,
+      "posts_count": 51670,
+      "created_at": "2024-11-26T13:25:39.047000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    },
+    {
+      "did": "did:plc:mrd6oexdu6sjxcjxbn5txo4g",
+      "handle": "sharonsf.bsky.social",
+      "display_name": "Sharon \ud83e\udef6\ud83c\udffb\ud83d\udc99\ud83c\uddfa\ud83c\uddf8\ud83e\udd8b\ud83c\udf7f \ud83d\udc38\ud83d\udeab\ud83d\udc51",
+      "description": "I voted for Harris/Walz\nI am a happily MARRIED mom of 3 and a Grandma of 3. I am a  senior Swiftie.  I never once voted for the felon.  Democracy Matters! \nBLOCK MAGAt\u2019s\nNo DM \n #TrueBlue #TaylorSwift\n#ErasTourChicagoN1\n#BlueCrew",
+      "followers_count": 47058,
+      "follows_count": 44426,
+      "posts_count": 79164,
+      "created_at": "2024-11-12T09:11:35.102000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    }
+  ]
+}
