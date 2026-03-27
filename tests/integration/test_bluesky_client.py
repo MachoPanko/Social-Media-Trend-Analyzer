@@ -22,7 +22,7 @@ from social_listen.models import AuthorProfile, BlueskyPost
 # Mark all tests in this module as integration (requires API credentials)
 pytestmark = pytest.mark.integration
 
-OUTPUT_DIR = Path("tests/fixtures")
+OUTPUT_DIR = Path("tests/outputs")
 OUTPUT_FILE = OUTPUT_DIR / "integration_test_output.json"
 
 
