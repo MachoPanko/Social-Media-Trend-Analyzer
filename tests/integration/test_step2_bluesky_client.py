@@ -23,7 +23,7 @@ from social_listen.models import AuthorProfile, BlueskyPost
 pytestmark = pytest.mark.integration
 
 OUTPUT_DIR = Path("tests/outputs")
-OUTPUT_FILE = OUTPUT_DIR / "integration_test_output.json"
+OUTPUT_FILE = OUTPUT_DIR / "step2_bluesky_client.json"
 
 
 @pytest.fixture(scope="module")

@@ -70,7 +70,7 @@ class TestBuildQueries:
         queries = build_queries(Settings())
         OUTPUTS_DIR.mkdir(parents=True, exist_ok=True)
         payload = [{"q": q.q, "lang": q.lang, "domain": q.domain, "group": q.group} for q in queries]
-        out = OUTPUTS_DIR / "query_builder_output.json"
+        out = OUTPUTS_DIR / "step1_query_builder.json"
         out.write_text(json.dumps(payload, indent=2), encoding="utf-8")
         assert out.exists()
         assert len(payload) == len(queries)
