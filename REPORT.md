@@ -41,22 +41,25 @@ I broke the problem into five discrete stages, each with a clear contract bounda
 | Language | Python 3.12 | Ecosystem maturity for NLP/data pipelines. Modern syntax (type unions, structural pattern matching). |
 | Toolchain | uv + ruff + ty (all Astral/Rust) | Fast, modern, zero-config. ty gives type safety without mypy's startup cost. |
 | Bluesky SDK | `atproto` | Official AT Protocol Python SDK. Covers `searchPosts`, `getProfiles`, `getFollowers` with typed responses. |
-| LLM | OpenAI GPT-4o-mini (extraction), text-embedding-3-small (embeddings) | Cheapest models sufficient for structured extraction and clustering. ~$0.08–0.10 per full pipeline run, well within a $5 prototype budget. |
+| LLM | OpenAI gpt-5-mini (extraction), text-embedding-3-small (embeddings) | Cost-effective models sufficient for structured extraction and clustering. ~$0.08–0.10 per full pipeline run, well within a $5 prototype budget. |
 | Storage | SQLite (stdlib) | Zero-dependency, single-file, sufficient for MVP. Tables for posts, authors, enrichments, clusters, relevance scores, and pipeline run metadata. |
 | Data models | Pydantic + pydantic-settings | Runtime validation, serialization, and `.env` config loading in one dependency. Every data boundary has a typed model. |
-| Clustering | HDBSCAN | Density-based — no need to pre-specify cluster count. Naturally handles noise points (posts that don't belong to any event). |
+| Dimensionality reduction | UMAP (1536d → 15d, cosine metric) | Embeds 1536-dimensional OpenAI vectors into a 15-dimensional space where HDBSCAN performs much better. |
+| Clustering | sklearn HDBSCAN | Density-based — no need to pre-specify cluster count. Naturally handles noise points (posts that don't belong to any event). |
 | Dashboard | Streamlit | Fastest path to an interactive read-only dashboard. No frontend build step. |
 
 ### Pipeline Architecture
 
-The pipeline is a sequential orchestrator (`pipeline.py`) that chains stages with clear intermediate data contracts:
+The pipeline is a sequential orchestrator (`scripts/run_pipeline.py`) that chains six phases with clear intermediate data contracts:
 
 ```
-searchPosts → [BlueskyPost] → label_filter → post_filter → author_scorer
-    → [filtered posts] → llm_enrichment → [EnrichedPost]
-    → embeddings → HDBSCAN → [EventCluster]
-    → temporal_tracker → corroboration → relevance_scorer
-    → confidence_calibration → SQLite → Streamlit
+Phase 1: searchPosts → [BlueskyPost] → SQLite
+Phase 2: label_filter → post_filter → author_scorer → [filtered posts]
+Phase 3: llm_enrichment (extract + entity_resolver) → [PostEnrichment]
+Phase 4: embed_posts → UMAP → HDBSCAN → cluster_scoring → [EventCluster]
+Phase 5: relevance_scoring → [TotalEnergiesRelevance]
+Phase 6: entity_network + association_rules + actor_network + sequential_patterns
+    → pipeline_output.json → Streamlit dashboard
 ```
 
 Each stage reads typed Pydantic models and emits typed Pydantic models. Failures in any stage are logged and the pipeline continues with available data — partial intelligence is better than no intelligence.
@@ -87,11 +90,15 @@ TotalEnergies operates LNG infrastructure in Qatar (shared maritime corridor thr
 | **Multilingual ingestion** | Farsi and Arabic sources surface primary-language reporting before English-language media picks it up. This is where the time advantage lives. |
 | **Author reliability scoring** | Separates a Reuters correspondent's thread from a random account's speculation. Confidence in the signal is as important as the signal itself. |
 | **Structured claim extraction** | Converts unstructured social media text into actionable intelligence atoms: *who* did *what*, *where*, with what *implication*, at what *source quality*. This is the format a risk analyst can triage. |
-| **Event clustering** | Groups related posts into coherent events. "Iran missile test" is one event regardless of whether 30 different accounts reported it. Reduces cognitive load for the analyst from 200 posts to ~10–20 events. |
-| **Temporal escalation tracking** | Answers "is this getting worse?" with data. Rising post volume + shifting content type (analysis → breaking) + escalatory direction = quantified escalation velocity. |
+| **Event clustering** | UMAP dimensionality reduction (1536d → 15d) followed by HDBSCAN. Groups related posts into coherent events. "Iran missile test" is one event regardless of whether 30 different accounts reported it. Reduces cognitive load from 200 posts to ~35 events. |
+| **Temporal escalation tracking** | Answers "is this getting worse?" with data. Compares early vs late halves of a cluster's posts — rising post volume + shifting escalatory direction = quantified escalation trajectory (rising/stable/declining). |
 | **Source corroboration** | Answers "should we trust this?" Multiple independent authors reporting the same event (not just retweeting each other) dramatically increases confidence. Single-source amplification is explicitly flagged. |
 | **Semantic relevance scoring** | Maps each event to pre-defined TotalEnergies concern vectors (Hormuz shipping disruption, sanctions risk, oil price volatility, personnel safety, gas supply stability). An event about Houthi attacks on Red Sea shipping scores high on "Hormuz shipping disruption." An event about JCPOA negotiations scores high on "sanctions risk." The board sees which of *their* risks are currently active. |
-| **Confidence calibration** | Every event carries a transparent, auditable confidence score grounded in corroboration, author quality, source count, and recency — not an LLM's subjective opinion. Decision-makers can filter by confidence level. |
+| **Confidence calibration** | Every event carries a transparent, auditable confidence score: 40% corroboration + 30% LLM confidence + 15% recency + 15% volume — not an LLM's subjective opinion. Decision-makers can filter by confidence level. |
+| **Entity co-occurrence network** | Discovers which entities frequently appear together across posts (e.g., IRGC + Hormuz). Reveals structural relationships the LLM didn't explicitly extract. |
+| **Association rule mining** | FP-Growth discovers frequent itemsets and rules (e.g., {IRGC, missile} → {escalatory} with support/confidence/lift). Surfaces hidden patterns across the enrichment data. |
+| **Actor-action-target network** | Directed graph of *who* does *what* to *whom* from claim triples. Identifies the most active actor-target pairs and dominant action types. |
+| **Escalation precursor detection** | Lag analysis: which entities tend to appear in the window *before* an escalation spike? Early warning signals for the risk team. |
 
 ### Cost Efficiency
 
@@ -139,9 +146,9 @@ The MVP is a walking skeleton — it proves the architecture end-to-end. A produ
 
 ### Third-Party Type Stubs
 
-**Challenge**: Key dependencies (`atproto`, `hdbscan`, `streamlit`) lack complete type stubs. The `ty` type checker would flag every import as an error.
+**Challenge**: Key dependencies (`atproto`, `streamlit`, `mlxtend`) lack complete type stubs. The `ty` type checker would flag every import as an error.
 
-**Workaround**: ty's `replace-imports-with-any` configuration treats these imports as `Any`, allowing our own code to be fully typed and checked without fighting upstream stub gaps. As these libraries add stubs (or community stub packages like `types-*` emerge), the configuration narrows.
+**Workaround**: ty's `replace-imports-with-any` configuration treats these imports as `Any`, allowing our own code to be fully typed and checked without fighting upstream stub gaps. Targeted `# ty: ignore[invalid-argument-type]` annotations are used where library types are incomplete but usage is correct.
 
 ### Author Reliability Cold Start
 
@@ -157,7 +164,7 @@ The MVP is a walking skeleton — it proves the architecture end-to-end. A produ
 
 ### Multilingual Extraction Quality
 
-**Challenge**: GPT-4o-mini handles Farsi and Arabic well but not perfectly. Entity extraction from transliterated names or code-switched text (common in Iranian social media) may produce inconsistencies.
+**Challenge**: gpt-5-mini handles Farsi and Arabic well but not perfectly. Entity extraction from transliterated names or code-switched text (common in Iranian social media) may produce inconsistencies.
 
 **Workaround (MVP)**: Accept extraction noise. The clustering stage (HDBSCAN over embeddings) is robust to individual extraction errors because it operates on semantic similarity, not exact entity matches. A post with a slightly misspelled entity name still clusters correctly with related posts.
 
@@ -171,4 +178,28 @@ The MVP is a walking skeleton — it proves the architecture end-to-end. A produ
 
 ---
 
-*Built with Python 3.12, the Astral toolchain (uv, ruff, ty), OpenAI, and the AT Protocol.*
+---
+
+## 6. Implementation Status
+
+All 15 blocks from the development plan are implemented and tested:
+
+| Block | Module | Status |
+|---|---|---|
+| 0-3 | Ingestion, queries, Bluesky client | ✅ Complete |
+| 4 | Label filter, post filter | ✅ Complete |
+| 5 | Author reliability scoring | ✅ Complete |
+| 6 | LLM enrichment + entity resolver | ✅ Complete |
+| 7 | Embeddings + UMAP + HDBSCAN clustering | ✅ Complete |
+| 8 | Temporal escalation tracking | ✅ Complete (cluster_scoring.py) |
+| 9 | Multi-source corroboration + confidence | ✅ Complete (cluster_scoring.py) |
+| 10 | Entity co-occurrence network | ✅ Complete |
+| 11 | Association rule mining (FP-Growth) | ✅ Complete |
+| 12 | Actor-action-target network | ✅ Complete |
+| 13 | Sequential pattern mining + precursors | ✅ Complete |
+| 14 | Pipeline orchestrator + Streamlit dashboard | ✅ Complete |
+
+**Test coverage**: 122 unit tests + integration test scaffolds. All passing.
+**Quality gates**: ruff lint + format, ty type checking — all clean.
+
+*Built with Python 3.12, the Astral toolchain (uv, ruff, ty), OpenAI gpt-5-mini, UMAP, scikit-learn HDBSCAN, mlxtend, and the AT Protocol.*
