@@ -128,7 +128,7 @@ class TestScoringLive:
         OUTPUT_FILE.write_text(json.dumps(output, indent=2, ensure_ascii=False), encoding="utf-8")
 
         # Assertions on relevance
-        for cluster_id, rels in relevance_results.items():
+        for _cluster_id, rels in relevance_results.items():
             assert len(rels) == len(CONCERN_VECTORS)
             for r in rels:
                 assert 0.0 <= r.cosine_similarity <= 1.0
