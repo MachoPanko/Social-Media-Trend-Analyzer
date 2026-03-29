@@ -403,9 +403,7 @@ class Database:
             )
 
     def get_latest_run(self) -> PipelineRunMetadata | None:
-        row = self._conn.execute(
-            "SELECT * FROM pipeline_runs ORDER BY started_at DESC LIMIT 1"
-        ).fetchone()
+        row = self._conn.execute("SELECT * FROM pipeline_runs ORDER BY started_at DESC LIMIT 1").fetchone()
         if not row:
             return None
         return PipelineRunMetadata(

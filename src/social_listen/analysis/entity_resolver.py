@@ -28,7 +28,11 @@ logger = structlog.get_logger()
 _ALIAS_ENTRIES: dict[str, list[str]] = {
     # ── Persons ──────────────────────────────────────────────────────────
     "Donald Trump": [
-        "Trump", "tRump", "President Trump", "POTUS", "the orange felon",
+        "Trump",
+        "tRump",
+        "President Trump",
+        "POTUS",
+        "the orange felon",
         "Donald J. Trump",
     ],
     "Benjamin Netanyahu": ["Netanyahu"],
@@ -46,7 +50,6 @@ _ALIAS_ENTRIES: dict[str, list[str]] = {
     "Ali Larijani": ["Larijani"],
     "Steve Witkoff": ["Witkoff"],
     "Sergey Lavrov": ["Lavrov"],
-
     # ── Countries / territories ──────────────────────────────────────────
     "Iran": ["Islamic Republic of Iran"],
     "United States": ["US", "USA", "U.S.", "America"],
@@ -55,10 +58,13 @@ _ALIAS_ENTRIES: dict[str, list[str]] = {
     "Ukraine": ["UKR"],
     "Israel": ["Zionist entity"],
     "Russia": ["Kremlin", "Moscow"],
-
     # ── Locations ────────────────────────────────────────────────────────
     "Strait of Hormuz": [
-        "Hormuz Strait", "Hormuz", "SoH", "Strait", "Straits",
+        "Hormuz Strait",
+        "Hormuz",
+        "SoH",
+        "Strait",
+        "Straits",
         "Straits of Hormuz",
     ],
     "Bab al-Mandeb Strait": ["Bab al-Mandab Strait", "Bab-el-Mandeb Strait"],
@@ -70,11 +76,12 @@ _ALIAS_ENTRIES: dict[str, list[str]] = {
     "Natanz": ["Natanz uranium enrichment plant"],
     "Dimona": ["Dimona nuclear reactor", "Negev Nuclear Research Center", "Negev Nuclear Research Center (Dimona)"],
     "Bushehr": ["Bushehr Nuclear Power Plant"],
-
     # ── Organizations / military ─────────────────────────────────────────
     "IRGC": [
-        "IRGC Navy", "Islamic Revolutionary Guard Corps",
-        "Revolutionary Guards", "Iran's Revolutionary Guards",
+        "IRGC Navy",
+        "Islamic Revolutionary Guard Corps",
+        "Revolutionary Guards",
+        "Iran's Revolutionary Guards",
         "Islamic Revolutionary Guard Corps Navy",
     ],
     "Houthis": ["Houthi", "Houthi rebels", "Houthi movement", "Ansar Allah"],
@@ -91,11 +98,15 @@ _ALIAS_ENTRIES: dict[str, list[str]] = {
     "COSCO Shipping": ["COSCO Shipping Corporation"],
     "Trump administration": ["Admin"],
     "US military": [
-        "U.S. military", "American forces", "US forces",
-        "United States military", "United States Armed Forces",
+        "U.S. military",
+        "American forces",
+        "US forces",
+        "United States military",
+        "United States Armed Forces",
     ],
     "JCPOA": [
-        "Joint Comprehensive Plan of Action", "Iran Nuclear Deal",
+        "Joint Comprehensive Plan of Action",
+        "Iran Nuclear Deal",
         "Joint Comprehensive Plan of Action (JCPOA)",
     ],
 }

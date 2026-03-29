@@ -62,9 +62,7 @@ RETRY_MIN_WAIT = 4
 RETRY_MAX_WAIT = 120
 
 # Union of all embed view types the SDK can return on PostView.embed
-EmbedView = (
-    ExternalEmbedView | ImagesEmbedView | VideoEmbedView | RecordEmbedView | RecordWithMediaEmbedView
-)
+EmbedView = ExternalEmbedView | ImagesEmbedView | VideoEmbedView | RecordEmbedView | RecordWithMediaEmbedView
 
 
 def _extract_embed_urls(embed: EmbedView | None) -> list[str]:

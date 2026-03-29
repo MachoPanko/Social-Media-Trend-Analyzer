@@ -74,9 +74,7 @@ def output_data() -> dict:
 
 
 class TestLabelFilterLive:
-    def test_label_filter_on_real_posts(
-        self, live_posts: list[BlueskyPost], output_data: dict
-    ) -> None:
+    def test_label_filter_on_real_posts(self, live_posts: list[BlueskyPost], output_data: dict) -> None:
         kept, bot_dids = filter_by_labels(live_posts)
 
         # Should not crash; kept ≤ input
@@ -89,11 +87,7 @@ class TestLabelFilterLive:
             "kept_count": len(kept),
             "dropped_count": len(live_posts) - len(kept),
             "bot_dids": sorted(bot_dids),
-            "sample_labels": [
-                {"uri": p.uri, "labels": p.labels}
-                for p in live_posts
-                if p.labels
-            ][:10],
+            "sample_labels": [{"uri": p.uri, "labels": p.labels} for p in live_posts if p.labels][:10],
         }
 
 
@@ -117,9 +111,7 @@ class TestPostFilterLive:
             "input_count": len(after_labels),
             "kept_count": len(kept),
             "dropped_count": len(after_labels) - len(kept),
-            "surviving_texts": [
-                {"uri": p.uri, "text": p.text[:120]} for p in kept[:10]
-            ],
+            "surviving_texts": [{"uri": p.uri, "text": p.text[:120]} for p in kept[:10]],
         }
 
 

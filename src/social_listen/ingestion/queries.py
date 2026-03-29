@@ -102,16 +102,12 @@ def build_queries(settings: Settings) -> list[SearchQuery]:
     for group_name, terms in _ALL_GROUPS:
         for term in terms:
             for lang in settings.search_languages:
-                queries.append(
-                    SearchQuery(q=term, lang=lang, group=group_name, since=since, until=until)
-                )
+                queries.append(SearchQuery(q=term, lang=lang, group=group_name, since=since, until=until))
 
     # Domain-filtered lane: English only, one query per trusted domain
     # Uses a broad "Iran" query scoped to each high-confidence outlet
     for domain in TRUSTED_DOMAINS:
-        queries.append(
-            SearchQuery(q="Iran", lang="en", domain=domain, group="domain", since=since, until=until)
-        )
+        queries.append(SearchQuery(q="Iran", lang="en", domain=domain, group="domain", since=since, until=until))
 
     logger.info(
         "queries_built",
