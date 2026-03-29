@@ -16,6 +16,14 @@ data/
 .vscode/
 .idea/
 
+# One-pass analysis scripts & outputs (not part of the pipeline)
+scripts/run_extraction.py
+scripts/analyze_extraction.py
+scripts/analyze_test_output.py
+scripts/analysis_output.txt
+tests/outputs/full_extraction_output.json
+tests/outputs/step4_llm_enrichment_live.json
+
 # OS
 .DS_Store
 Thumbs.db
