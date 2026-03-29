@@ -23,6 +23,7 @@ scripts/analyze_test_output.py
 scripts/analysis_output.txt
 tests/outputs/full_extraction_output.json
 tests/outputs/step4_llm_enrichment_live.json
+tests/outputs/step7_clustering_live.json
 
 # OS
 .DS_Store
