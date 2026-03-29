@@ -87,6 +87,8 @@ CREATE TABLE IF NOT EXISTS event_clusters (
     cluster_id INTEGER PRIMARY KEY,
     post_uris TEXT DEFAULT '[]',
     summary TEXT DEFAULT '',
+    entity_list TEXT DEFAULT '[]',
+    unique_author_count INTEGER DEFAULT 0,
     corroboration_score REAL DEFAULT 0.0,
     escalation_trajectory TEXT DEFAULT '',
     temporal_start TEXT,
@@ -136,7 +138,16 @@ class Database:
 
     def _init_schema(self) -> None:
         self._conn.executescript(_SCHEMA)
+        self._migrate_schema()
         self._conn.commit()
+
+    def _migrate_schema(self) -> None:
+        """Add columns introduced after initial schema creation."""
+        existing = {row[1] for row in self._conn.execute("PRAGMA table_info(event_clusters)").fetchall()}
+        if "entity_list" not in existing:
+            self._conn.execute("ALTER TABLE event_clusters ADD COLUMN entity_list TEXT DEFAULT '[]'")
+        if "unique_author_count" not in existing:
+            self._conn.execute("ALTER TABLE event_clusters ADD COLUMN unique_author_count INTEGER DEFAULT 0")
 
     def close(self) -> None:
         self._conn.close()
@@ -323,12 +334,15 @@ class Database:
     def upsert_cluster(self, cluster: EventCluster) -> None:
         sql = """
             INSERT INTO event_clusters
-            (cluster_id, post_uris, summary, corroboration_score,
-             escalation_trajectory, temporal_start, temporal_end, detected_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?)
+            (cluster_id, post_uris, summary, entity_list, unique_author_count,
+             corroboration_score, escalation_trajectory,
+             temporal_start, temporal_end, detected_at)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(cluster_id) DO UPDATE SET
                 post_uris=excluded.post_uris,
                 summary=excluded.summary,
+                entity_list=excluded.entity_list,
+                unique_author_count=excluded.unique_author_count,
                 corroboration_score=excluded.corroboration_score,
                 escalation_trajectory=excluded.escalation_trajectory,
                 temporal_start=excluded.temporal_start,
@@ -342,6 +356,8 @@ class Database:
                     cluster.cluster_id,
                     json.dumps(cluster.post_uris),
                     cluster.summary,
+                    json.dumps(cluster.entity_list),
+                    cluster.unique_author_count,
                     cluster.corroboration_score,
                     cluster.escalation_trajectory,
                     cluster.temporal_start.isoformat() if cluster.temporal_start else None,

@@ -148,3 +148,19 @@ class LLMClient:
         )
         # SDK returns items sorted by index — safe to extract in order
         return [item.embedding for item in sorted(response.data, key=lambda x: x.index)]
+
+    def summarize(self, system: str, user: str, max_tokens: int = 1024) -> str:
+        """Generate a short free-text completion (no structured output)."""
+        response = self._summarize_with_retry(system, user, max_tokens)
+        return (response.choices[0].message.content or "").strip()
+
+    @_RETRY_DECORATOR
+    def _summarize_with_retry(self, system: str, user: str, max_tokens: int):
+        return self._client.chat.completions.create(
+            model=self._extraction_model,
+            messages=[
+                {"role": "system", "content": system},
+                {"role": "user", "content": user},
+            ],
+            max_completion_tokens=max_tokens,
+        )

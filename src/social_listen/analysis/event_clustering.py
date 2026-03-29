@@ -1,0 +1,146 @@
+"""Event clustering via HDBSCAN over post embeddings.
+
+Groups semantically similar posts into EventCluster objects.
+Each cluster gets a GPT-generated one-line summary.
+"""
+
+from __future__ import annotations
+
+import numpy as np
+import structlog
+from sklearn.cluster import HDBSCAN
+
+from social_listen.config import Settings
+from social_listen.llm.client import LLMClient
+from social_listen.models import BlueskyPost, EventCluster, PostEnrichment
+from social_listen.storage.database import Database
+
+logger = structlog.get_logger()
+
+# Prompt for cluster summary — given the concatenated post texts,
+# produce a single-sentence intelligence summary.
+_SUMMARY_SYSTEM = (
+    "You are a geopolitical intelligence analyst. "
+    "Given the posts below, write ONE concise sentence summarising the event or theme they share. "
+    "Do not editorialize — state only what the posts collectively report."
+)
+
+
+def cluster_posts(
+    posts: list[BlueskyPost],
+    enrichments: dict[str, PostEnrichment],
+    embeddings: dict[str, np.ndarray],
+    llm_client: LLMClient,
+    db: Database,
+    settings: Settings,
+) -> list[EventCluster]:
+    """Run HDBSCAN on embeddings, build EventCluster objects, persist to DB.
+
+    Parameters
+    ----------
+    posts : list[BlueskyPost]
+        All posts that were embedded.
+    enrichments : dict[str, PostEnrichment]
+        URI → enrichment from Block 6 (used for entity list).
+    embeddings : dict[str, np.ndarray]
+        URI → float32 vector from Block 7A.
+    llm_client : LLMClient
+        For generating cluster summaries.
+    db : Database
+        Injected database.
+    settings : Settings
+        Pipeline settings (hdbscan_min_cluster_size).
+
+    Returns
+    -------
+    list[EventCluster]
+        Detected clusters (noise points are excluded).
+    """
+    # Build aligned arrays — only posts that have an embedding
+    ordered_posts = [p for p in posts if p.uri in embeddings]
+    if len(ordered_posts) < settings.hdbscan_min_cluster_size:
+        logger.warning("too_few_posts_for_clustering", count=len(ordered_posts))
+        return []
+
+    matrix = np.vstack([embeddings[p.uri] for p in ordered_posts])
+
+    clusterer = HDBSCAN(
+        min_cluster_size=settings.hdbscan_min_cluster_size,
+        metric="euclidean",
+    )
+    labels = clusterer.fit_predict(matrix)
+
+    # Group posts by cluster label (label -1 = noise, skip)
+    cluster_map: dict[int, list[BlueskyPost]] = {}
+    for post, label in zip(ordered_posts, labels, strict=True):
+        if label == -1:
+            continue
+        cluster_map.setdefault(int(label), []).append(post)
+
+    logger.info(
+        "clustering_done",
+        total_posts=len(ordered_posts),
+        clusters=len(cluster_map),
+        noise=int((labels == -1).sum()),
+    )
+
+    clusters: list[EventCluster] = []
+    for cluster_id, cluster_posts_list in sorted(cluster_map.items()):
+        cluster = _build_cluster(
+            cluster_id,
+            cluster_posts_list,
+            enrichments,
+            llm_client,
+        )
+        db.upsert_cluster(cluster)
+        clusters.append(cluster)
+
+    logger.info("clusters_persisted", count=len(clusters))
+    return clusters
+
+
+def _build_cluster(
+    cluster_id: int,
+    posts: list[BlueskyPost],
+    enrichments: dict[str, PostEnrichment],
+    llm_client: LLMClient,
+) -> EventCluster:
+    """Assemble an EventCluster from its member posts."""
+    uris = [p.uri for p in posts]
+
+    # Collect unique entities across cluster members
+    entity_names: set[str] = set()
+    for p in posts:
+        enr = enrichments.get(p.uri)
+        if enr:
+            entity_names.update(e.name for e in enr.entities)
+
+    # Temporal bounds
+    sorted_dates = sorted(p.created_at for p in posts)
+
+    # Unique authors
+    unique_authors = len({p.author_did for p in posts})
+
+    # GPT summary
+    summary = _summarise_cluster(posts, llm_client)
+
+    return EventCluster(
+        cluster_id=cluster_id,
+        post_uris=uris,
+        summary=summary,
+        entity_list=sorted(entity_names),
+        unique_author_count=unique_authors,
+        temporal_start=sorted_dates[0],
+        temporal_end=sorted_dates[-1],
+    )
+
+
+def _summarise_cluster(posts: list[BlueskyPost], llm_client: LLMClient) -> str:
+    """Generate a one-sentence cluster summary via GPT."""
+    # Concatenate up to 10 post texts to stay within context window
+    combined = "\n---\n".join(p.text[:500] for p in posts[:10])
+    try:
+        return llm_client.summarize(_SUMMARY_SYSTEM, combined)
+    except Exception as exc:
+        logger.warning("cluster_summary_failed", error=str(exc))
+        return ""
