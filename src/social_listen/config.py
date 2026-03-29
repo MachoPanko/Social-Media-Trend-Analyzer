@@ -40,14 +40,17 @@ class Settings(BaseSettings):
 
     # ── OpenAI ───────────────────────────────────────────────────────────
     openai_api_key: str = ""
-    openai_extraction_model: str = "gpt-4o-mini"
+    openai_extraction_model: str = "gpt-5-mini"
     openai_embedding_model: str = "text-embedding-3-small"
 
     # ── Ingestion ────────────────────────────────────────────────────────
-    # 78 queries x 4 posts = ~312 raw; dedup target is 250 unique posts per run
-    max_posts_per_run: int = 250
+    # 78 queries x 10 posts = ~780 raw; dedup target is 500 unique posts per run
+    max_posts_per_run: int = 500
     # en=English, fa=Farsi, ar=Arabic — primary languages for Iran-conflict OSINT
     search_languages: list[str] = Field(default_factory=lambda: ["en", "fa", "ar"])
+    # Fixed time window for deterministic, reproducible data collection
+    search_since: str = "2026-01-27T00:00:00Z"
+    search_until: str = "2026-03-27T23:59:59Z"
 
     # ── Filtering thresholds ─────────────────────────────────────────────
     # 15 chars drops ultra-short noise ("lol", "ok") while keeping concise intel notes

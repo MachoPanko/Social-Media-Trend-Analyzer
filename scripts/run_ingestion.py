@@ -21,9 +21,9 @@ logger = structlog.get_logger()
 
 # ── Constants ────────────────────────────────────────────────────────────────
 
-# Posts fetched per query — keep low so every query contributes to coverage
-# 78 queries x 4 = ~312 raw, dedup to max_posts_per_run (200)
-POSTS_PER_QUERY = 4
+# Posts fetched per query — moderate so every query contributes to coverage
+# 78 queries x 10 = ~780 raw, dedup to max_posts_per_run (500)
+POSTS_PER_QUERY = 5
 
 
 def _collect_posts(
@@ -60,6 +60,8 @@ def _collect_posts(
                 limit=page_size,
                 lang=query.lang,
                 domain=query.domain,
+                since=query.since,
+                until=query.until,
             )
 
             for post in posts:

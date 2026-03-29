@@ -27,6 +27,9 @@ class SearchQuery:
     domain: str | None = None
     # Which thematic group this query belongs to (for logging / diagnostics)
     group: str = ""
+    # ISO-8601 temporal bounds passed to Bluesky searchPosts
+    since: str | None = None
+    until: str | None = None
 
 
 # ── Thematic query terms ─────────────────────────────────────────────────────
@@ -93,15 +96,22 @@ def build_queries(settings: Settings) -> list[SearchQuery]:
     queries: list[SearchQuery] = []
 
     # Themed queries across all configured languages
+    since = settings.search_since or None
+    until = settings.search_until or None
+
     for group_name, terms in _ALL_GROUPS:
         for term in terms:
             for lang in settings.search_languages:
-                queries.append(SearchQuery(q=term, lang=lang, group=group_name))
+                queries.append(
+                    SearchQuery(q=term, lang=lang, group=group_name, since=since, until=until)
+                )
 
     # Domain-filtered lane: English only, one query per trusted domain
     # Uses a broad "Iran" query scoped to each high-confidence outlet
     for domain in TRUSTED_DOMAINS:
-        queries.append(SearchQuery(q="Iran", lang="en", domain=domain, group="domain"))
+        queries.append(
+            SearchQuery(q="Iran", lang="en", domain=domain, group="domain", since=since, until=until)
+        )
 
     logger.info(
         "queries_built",
