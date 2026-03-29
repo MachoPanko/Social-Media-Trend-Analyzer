@@ -13,6 +13,11 @@ import structlog
 from sklearn.cluster import HDBSCAN
 from umap import UMAP
 
+from social_listen.analysis.cluster_scoring import (
+    calibrate_confidence,
+    compute_escalation_trajectory,
+    score_corroboration,
+)
 from social_listen.config import Settings
 from social_listen.llm.client import LLMClient
 from social_listen.models import BlueskyPost, EventCluster, PostEnrichment
@@ -136,12 +141,20 @@ def _build_cluster(
     # GPT summary
     summary = _summarise_cluster(posts, llm_client)
 
+    # Scoring: corroboration, escalation trajectory, confidence
+    corroboration = score_corroboration(posts, enrichments)
+    trajectory = compute_escalation_trajectory(posts, enrichments)
+    confidence = calibrate_confidence(corroboration, posts, enrichments)
+
     return EventCluster(
         cluster_id=cluster_id,
         post_uris=uris,
         summary=summary,
         entity_list=sorted(entity_names),
         unique_author_count=unique_authors,
+        corroboration_score=corroboration,
+        escalation_trajectory=trajectory,
+        confidence_score=confidence,
         temporal_start=sorted_dates[0],
         temporal_end=sorted_dates[-1],
     )

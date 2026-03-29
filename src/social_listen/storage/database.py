@@ -91,6 +91,7 @@ CREATE TABLE IF NOT EXISTS event_clusters (
     unique_author_count INTEGER DEFAULT 0,
     corroboration_score REAL DEFAULT 0.0,
     escalation_trajectory TEXT DEFAULT '',
+    confidence_score REAL DEFAULT 0.0,
     temporal_start TEXT,
     temporal_end TEXT,
     detected_at TEXT NOT NULL
@@ -148,6 +149,8 @@ class Database:
             self._conn.execute("ALTER TABLE event_clusters ADD COLUMN entity_list TEXT DEFAULT '[]'")
         if "unique_author_count" not in existing:
             self._conn.execute("ALTER TABLE event_clusters ADD COLUMN unique_author_count INTEGER DEFAULT 0")
+        if "confidence_score" not in existing:
+            self._conn.execute("ALTER TABLE event_clusters ADD COLUMN confidence_score REAL DEFAULT 0.0")
 
     def close(self) -> None:
         self._conn.close()
@@ -335,9 +338,9 @@ class Database:
         sql = """
             INSERT INTO event_clusters
             (cluster_id, post_uris, summary, entity_list, unique_author_count,
-             corroboration_score, escalation_trajectory,
+             corroboration_score, escalation_trajectory, confidence_score,
              temporal_start, temporal_end, detected_at)
-            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
+            VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             ON CONFLICT(cluster_id) DO UPDATE SET
                 post_uris=excluded.post_uris,
                 summary=excluded.summary,
@@ -345,6 +348,7 @@ class Database:
                 unique_author_count=excluded.unique_author_count,
                 corroboration_score=excluded.corroboration_score,
                 escalation_trajectory=excluded.escalation_trajectory,
+                confidence_score=excluded.confidence_score,
                 temporal_start=excluded.temporal_start,
                 temporal_end=excluded.temporal_end,
                 detected_at=excluded.detected_at
@@ -360,6 +364,7 @@ class Database:
                     cluster.unique_author_count,
                     cluster.corroboration_score,
                     cluster.escalation_trajectory,
+                    cluster.confidence_score,
                     cluster.temporal_start.isoformat() if cluster.temporal_start else None,
                     cluster.temporal_end.isoformat() if cluster.temporal_end else None,
                     _now_iso(),

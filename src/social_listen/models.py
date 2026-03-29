@@ -191,6 +191,7 @@ class EventCluster(BaseModel):
     unique_author_count: int = 0
     corroboration_score: float = 0.0
     escalation_trajectory: str = ""  # "rising" | "stable" | "declining"
+    confidence_score: float = 0.0
     temporal_start: datetime | None = None
     temporal_end: datetime | None = None
 
