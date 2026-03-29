@@ -1,0 +1,221 @@
+{
+  "note": "OpenAI calls are MOCKED. Input text is real data from the DB.",
+  "post_count": 5,
+  "calls": [
+    {
+      "uri": "at://did:plc:f2ksub5zk7vdn45bjpeebqi2/app.bsky.feed.post/3mi3da6ypds2i",
+      "call": {
+        "model": "gpt-5-mini",
+        "response_format": "PostEnrichment",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You extract compact structured intelligence from social media posts about the Iran conflict and regional energy markets.\n\nReturn three things from the post:\n\n1. ENTITIES\n   - Extract all named entities explicitly mentioned in the text.\n   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.\n   - Do not omit an entity just because it seems obvious, generic, or repeated.\n   - Normalize aliases to canonical English names when possible.\n   - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.\n   - Return one object per entity type mention, deduplicated by canonical name.\n   - name: canonical English name only\n   - entity_type: person | organization | country | location | military_unit | weapon_system | event\n   - context: very short role/theme, 1-3 words max\n\n2. CLAIMS\n   - Extract only claims directly stated or clearly implied in the text. Do not infer beyond the post.\n   - claim_text: short claim theme in English, prefer one word; otherwise a compact 1-4 word label, not a sentence\n   - actor: canonical actor name only, no description\n   - action: single-word action tag when possible\n   - location: canonical place name only\n   - target: canonical target name only\n   - implication: short consequence theme, prefer one word; otherwise 1-3 words max\n   - source_quality: official_statement | multiple_reports | single_source | rumor | unverified\n   - time_reference: current | recent | historical\n\n3. CLASSIFICATION\n   - escalation_direction: escalatory | de-escalatory | neutral\n   - content_type: fact_claim | analysis | opinion | rumor | official_statement\n   - urgency: breaking | developing | background\n   - confidence: 0.0-1.0\n\nRules:\n- Extract in English even if the source post is in Farsi or Arabic.\n- Prefer compact labels over full sentences.\n- Keep actor, location, target, and entity names canonical and resolution-friendly.\n- Use empty string if a field is not stated.\n- If no entities are present, return an empty entities list.\n- If no claims are present, return an empty claims list.\n- Do not fabricate information.\n- Classify based on what the author is asserting, not your external knowledge.\n- Entity extraction should maximize recall. When uncertain, include the entity rather than omitting it.\n"
+          },
+          {
+            "role": "user",
+            "content": "Hopelessly devoted to himself:\n\nPolitical Wire, quoting NY Post - “President Trump is prioritizing taking control of the Strait of Hormuz. And once Trump ends Iran’s reign of terror over the global shipping route, he’s considering rechristening it the ‘Strait of America’ or even after himself.”"
+          }
+        ]
+      },
+      "output": {
+        "entities": [],
+        "claims": [
+          {
+            "claim_text": "Hopelessly devoted to himself:\n\nPolitical Wire, quoting NY Post - “President Trump is prioritizing taking control of the",
+            "actor": "",
+            "action": "",
+            "location": "",
+            "target": "",
+            "implication": "",
+            "source_quality": "unverified",
+            "time_reference": "current"
+          }
+        ],
+        "classification": {
+          "escalation_direction": "neutral",
+          "content_type": "opinion",
+          "urgency": "background",
+          "confidence": 0.5
+        }
+      },
+      "cost_usd": 9.9e-05,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 120
+      }
+    },
+    {
+      "uri": "at://did:plc:ep4xvak3olsc6pchlketp2sk/app.bsky.feed.post/3mi3da4f3ks2h",
+      "call": {
+        "model": "gpt-5-mini",
+        "response_format": "PostEnrichment",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You extract compact structured intelligence from social media posts about the Iran conflict and regional energy markets.\n\nReturn three things from the post:\n\n1. ENTITIES\n   - Extract all named entities explicitly mentioned in the text.\n   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.\n   - Do not omit an entity just because it seems obvious, generic, or repeated.\n   - Normalize aliases to canonical English names when possible.\n   - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.\n   - Return one object per entity type mention, deduplicated by canonical name.\n   - name: canonical English name only\n   - entity_type: person | organization | country | location | military_unit | weapon_system | event\n   - context: very short role/theme, 1-3 words max\n\n2. CLAIMS\n   - Extract only claims directly stated or clearly implied in the text. Do not infer beyond the post.\n   - claim_text: short claim theme in English, prefer one word; otherwise a compact 1-4 word label, not a sentence\n   - actor: canonical actor name only, no description\n   - action: single-word action tag when possible\n   - location: canonical place name only\n   - target: canonical target name only\n   - implication: short consequence theme, prefer one word; otherwise 1-3 words max\n   - source_quality: official_statement | multiple_reports | single_source | rumor | unverified\n   - time_reference: current | recent | historical\n\n3. CLASSIFICATION\n   - escalation_direction: escalatory | de-escalatory | neutral\n   - content_type: fact_claim | analysis | opinion | rumor | official_statement\n   - urgency: breaking | developing | background\n   - confidence: 0.0-1.0\n\nRules:\n- Extract in English even if the source post is in Farsi or Arabic.\n- Prefer compact labels over full sentences.\n- Keep actor, location, target, and entity names canonical and resolution-friendly.\n- Use empty string if a field is not stated.\n- If no entities are present, return an empty entities list.\n- If no claims are present, return an empty claims list.\n- Do not fabricate information.\n- Classify based on what the author is asserting, not your external knowledge.\n- Entity extraction should maximize recall. When uncertain, include the entity rather than omitting it.\n"
+          },
+          {
+            "role": "user",
+            "content": "Its not even close. Trump's 'Diplomacy' is archaic and toxic to the rest of the world. He may be the most expensive president ever and his war with Iran demonstrates his incompetence."
+          }
+        ]
+      },
+      "output": {
+        "entities": [],
+        "claims": [
+          {
+            "claim_text": "Its not even close. Trump's 'Diplomacy' is archaic and toxic to the rest of the world. He may be the most expensive pres",
+            "actor": "",
+            "action": "",
+            "location": "",
+            "target": "",
+            "implication": "",
+            "source_quality": "unverified",
+            "time_reference": "current"
+          }
+        ],
+        "classification": {
+          "escalation_direction": "neutral",
+          "content_type": "opinion",
+          "urgency": "background",
+          "confidence": 0.5
+        }
+      },
+      "cost_usd": 9.9e-05,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 120
+      }
+    },
+    {
+      "uri": "at://did:plc:3rqh5bgggdhfpezmztzq5p2r/app.bsky.feed.post/3mi3da455ns2x",
+      "call": {
+        "model": "gpt-5-mini",
+        "response_format": "PostEnrichment",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You extract compact structured intelligence from social media posts about the Iran conflict and regional energy markets.\n\nReturn three things from the post:\n\n1. ENTITIES\n   - Extract all named entities explicitly mentioned in the text.\n   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.\n   - Do not omit an entity just because it seems obvious, generic, or repeated.\n   - Normalize aliases to canonical English names when possible.\n   - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.\n   - Return one object per entity type mention, deduplicated by canonical name.\n   - name: canonical English name only\n   - entity_type: person | organization | country | location | military_unit | weapon_system | event\n   - context: very short role/theme, 1-3 words max\n\n2. CLAIMS\n   - Extract only claims directly stated or clearly implied in the text. Do not infer beyond the post.\n   - claim_text: short claim theme in English, prefer one word; otherwise a compact 1-4 word label, not a sentence\n   - actor: canonical actor name only, no description\n   - action: single-word action tag when possible\n   - location: canonical place name only\n   - target: canonical target name only\n   - implication: short consequence theme, prefer one word; otherwise 1-3 words max\n   - source_quality: official_statement | multiple_reports | single_source | rumor | unverified\n   - time_reference: current | recent | historical\n\n3. CLASSIFICATION\n   - escalation_direction: escalatory | de-escalatory | neutral\n   - content_type: fact_claim | analysis | opinion | rumor | official_statement\n   - urgency: breaking | developing | background\n   - confidence: 0.0-1.0\n\nRules:\n- Extract in English even if the source post is in Farsi or Arabic.\n- Prefer compact labels over full sentences.\n- Keep actor, location, target, and entity names canonical and resolution-friendly.\n- Use empty string if a field is not stated.\n- If no entities are present, return an empty entities list.\n- If no claims are present, return an empty claims list.\n- Do not fabricate information.\n- Classify based on what the author is asserting, not your external knowledge.\n- Entity extraction should maximize recall. When uncertain, include the entity rather than omitting it.\n"
+          },
+          {
+            "role": "user",
+            "content": "Families across the nation are skipping meals to stretch their groceries out because they simply can’t afford them.\n\nWhat’s even worse, President Trump’s war in Iran is costing Americans billions of dollars when those dollars could be used here at home to give real financial relief to folks."
+          }
+        ]
+      },
+      "output": {
+        "entities": [],
+        "claims": [
+          {
+            "claim_text": "Families across the nation are skipping meals to stretch their groceries out because they simply can’t afford them.\n\nWha",
+            "actor": "",
+            "action": "",
+            "location": "",
+            "target": "",
+            "implication": "",
+            "source_quality": "unverified",
+            "time_reference": "current"
+          }
+        ],
+        "classification": {
+          "escalation_direction": "neutral",
+          "content_type": "opinion",
+          "urgency": "background",
+          "confidence": 0.5
+        }
+      },
+      "cost_usd": 9.9e-05,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 120
+      }
+    },
+    {
+      "uri": "at://did:plc:h2gdpmptiher2hanuys4yz5k/app.bsky.feed.post/3mi3d7zo3f22a",
+      "call": {
+        "model": "gpt-5-mini",
+        "response_format": "PostEnrichment",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You extract compact structured intelligence from social media posts about the Iran conflict and regional energy markets.\n\nReturn three things from the post:\n\n1. ENTITIES\n   - Extract all named entities explicitly mentioned in the text.\n   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.\n   - Do not omit an entity just because it seems obvious, generic, or repeated.\n   - Normalize aliases to canonical English names when possible.\n   - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.\n   - Return one object per entity type mention, deduplicated by canonical name.\n   - name: canonical English name only\n   - entity_type: person | organization | country | location | military_unit | weapon_system | event\n   - context: very short role/theme, 1-3 words max\n\n2. CLAIMS\n   - Extract only claims directly stated or clearly implied in the text. Do not infer beyond the post.\n   - claim_text: short claim theme in English, prefer one word; otherwise a compact 1-4 word label, not a sentence\n   - actor: canonical actor name only, no description\n   - action: single-word action tag when possible\n   - location: canonical place name only\n   - target: canonical target name only\n   - implication: short consequence theme, prefer one word; otherwise 1-3 words max\n   - source_quality: official_statement | multiple_reports | single_source | rumor | unverified\n   - time_reference: current | recent | historical\n\n3. CLASSIFICATION\n   - escalation_direction: escalatory | de-escalatory | neutral\n   - content_type: fact_claim | analysis | opinion | rumor | official_statement\n   - urgency: breaking | developing | background\n   - confidence: 0.0-1.0\n\nRules:\n- Extract in English even if the source post is in Farsi or Arabic.\n- Prefer compact labels over full sentences.\n- Keep actor, location, target, and entity names canonical and resolution-friendly.\n- Use empty string if a field is not stated.\n- If no entities are present, return an empty entities list.\n- If no claims are present, return an empty claims list.\n- Do not fabricate information.\n- Classify based on what the author is asserting, not your external knowledge.\n- Entity extraction should maximize recall. When uncertain, include the entity rather than omitting it.\n"
+          },
+          {
+            "role": "user",
+            "content": "AI got the blame for the Iran school bombing. The truth is far more worrying www.theguardian.com/news/2026/ma..."
+          }
+        ]
+      },
+      "output": {
+        "entities": [],
+        "claims": [
+          {
+            "claim_text": "AI got the blame for the Iran school bombing. The truth is far more worrying www.theguardian.com/news/2026/ma...",
+            "actor": "",
+            "action": "",
+            "location": "",
+            "target": "",
+            "implication": "",
+            "source_quality": "unverified",
+            "time_reference": "current"
+          }
+        ],
+        "classification": {
+          "escalation_direction": "neutral",
+          "content_type": "opinion",
+          "urgency": "background",
+          "confidence": 0.5
+        }
+      },
+      "cost_usd": 9.9e-05,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 120
+      }
+    },
+    {
+      "uri": "at://did:plc:jhl5blv5ru2rfw6y7urtjefx/app.bsky.feed.post/3mi3d7ytmpc2z",
+      "call": {
+        "model": "gpt-5-mini",
+        "response_format": "PostEnrichment",
+        "messages": [
+          {
+            "role": "system",
+            "content": "You extract compact structured intelligence from social media posts about the Iran conflict and regional energy markets.\n\nReturn three things from the post:\n\n1. ENTITIES\n   - Extract all named entities explicitly mentioned in the text.\n   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.\n   - Do not omit an entity just because it seems obvious, generic, or repeated.\n   - Normalize aliases to canonical English names when possible.\n   - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.\n   - Return one object per entity type mention, deduplicated by canonical name.\n   - name: canonical English name only\n   - entity_type: person | organization | country | location | military_unit | weapon_system | event\n   - context: very short role/theme, 1-3 words max\n\n2. CLAIMS\n   - Extract only claims directly stated or clearly implied in the text. Do not infer beyond the post.\n   - claim_text: short claim theme in English, prefer one word; otherwise a compact 1-4 word label, not a sentence\n   - actor: canonical actor name only, no description\n   - action: single-word action tag when possible\n   - location: canonical place name only\n   - target: canonical target name only\n   - implication: short consequence theme, prefer one word; otherwise 1-3 words max\n   - source_quality: official_statement | multiple_reports | single_source | rumor | unverified\n   - time_reference: current | recent | historical\n\n3. CLASSIFICATION\n   - escalation_direction: escalatory | de-escalatory | neutral\n   - content_type: fact_claim | analysis | opinion | rumor | official_statement\n   - urgency: breaking | developing | background\n   - confidence: 0.0-1.0\n\nRules:\n- Extract in English even if the source post is in Farsi or Arabic.\n- Prefer compact labels over full sentences.\n- Keep actor, location, target, and entity names canonical and resolution-friendly.\n- Use empty string if a field is not stated.\n- If no entities are present, return an empty entities list.\n- If no claims are present, return an empty claims list.\n- Do not fabricate information.\n- Classify based on what the author is asserting, not your external knowledge.\n- Entity extraction should maximize recall. When uncertain, include the entity rather than omitting it.\n"
+          },
+          {
+            "role": "user",
+            "content": "with their terms the war can't really end, he's just pretending the war is about to end to calm people down, this isn't going to be over any time soon, you don't change out the government of a country as large iran in just a few weeks,"
+          }
+        ]
+      },
+      "output": {
+        "entities": [],
+        "claims": [
+          {
+            "claim_text": "with their terms the war can't really end, he's just pretending the war is about to end to calm people down, this isn't ",
+            "actor": "",
+            "action": "",
+            "location": "",
+            "target": "",
+            "implication": "",
+            "source_quality": "unverified",
+            "time_reference": "current"
+          }
+        ],
+        "classification": {
+          "escalation_direction": "neutral",
+          "content_type": "opinion",
+          "urgency": "background",
+          "confidence": 0.5
+        }
+      },
+      "cost_usd": 9.9e-05,
+      "usage": {
+        "prompt_tokens": 180,
+        "completion_tokens": 120
+      }
+    }
+  ]
+}
