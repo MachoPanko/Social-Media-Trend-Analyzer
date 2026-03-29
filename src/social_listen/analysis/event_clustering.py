@@ -1,7 +1,9 @@
-"""Event clustering via HDBSCAN over post embeddings.
+"""Event clustering via UMAP + HDBSCAN over post embeddings.
 
-Groups semantically similar posts into EventCluster objects.
-Each cluster gets a GPT-generated one-line summary.
+1. UMAP reduces 1536-d OpenAI vectors to a low-dimensional manifold
+   (preserves local neighbourhood structure, makes density estimation viable).
+2. HDBSCAN finds variable-density clusters in the reduced space.
+3. Each cluster gets a GPT-generated one-line summary.
 """
 
 from __future__ import annotations
@@ -9,6 +11,7 @@ from __future__ import annotations
 import numpy as np
 import structlog
 from sklearn.cluster import HDBSCAN
+from umap import UMAP
 
 from social_listen.config import Settings
 from social_listen.llm.client import LLMClient
@@ -64,11 +67,20 @@ def cluster_posts(
 
     matrix = np.vstack([embeddings[p.uri] for p in ordered_posts])
 
+    # UMAP: reduce 1536-d → low-d manifold so HDBSCAN can estimate density.
+    # cosine metric is natural for text embeddings; n_components=15 keeps
+    # enough structure for nuanced cluster separation.
+    reduced = UMAP(
+        n_components=settings.umap_n_components,
+        metric="cosine",
+        random_state=42,
+    ).fit_transform(matrix)
+
     clusterer = HDBSCAN(
         min_cluster_size=settings.hdbscan_min_cluster_size,
         metric="euclidean",
     )
-    labels = clusterer.fit_predict(matrix)
+    labels = clusterer.fit_predict(reduced)
 
     # Group posts by cluster label (label -1 = noise, skip)
     cluster_map: dict[int, list[BlueskyPost]] = {}

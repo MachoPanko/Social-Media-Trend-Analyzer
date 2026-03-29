@@ -29,7 +29,7 @@ OUTPUT_DIR = Path("tests/outputs")
 OUTPUT_FILE = OUTPUT_DIR / "step7_clustering_live.json"
 
 DB_PATH = Path("data/social_listen.db")
-POST_LIMIT = 50
+POST_LIMIT = 300  # Cover all ~270 enriched posts
 
 
 @pytest.fixture(scope="module")

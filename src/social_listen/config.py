@@ -66,6 +66,9 @@ class Settings(BaseSettings):
     # ── Clustering ───────────────────────────────────────────────────────
     # 3 = minimum posts to form a cluster; lower catches small events, higher reduces noise
     hdbscan_min_cluster_size: int = 3
+    # UMAP reduces 1536-d embeddings before HDBSCAN; 15 components balances
+    # cluster granularity vs noise — lower = fewer coarser clusters
+    umap_n_components: int = 15
 
 
 def get_settings() -> Settings:
