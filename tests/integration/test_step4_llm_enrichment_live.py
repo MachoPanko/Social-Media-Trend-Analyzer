@@ -144,7 +144,7 @@ class TestLLMEnrichmentLive:
         """enrich_posts() loop on the 5th post — verifies DB upsert callback."""
         post = live_posts[4] if len(live_posts) > 4 else live_posts[-1]
         db_mock = _NullDb()
-        results, total_cost = enrich_posts([post], llm_client, db_mock)
+        results, total_cost = enrich_posts([post], llm_client, db_mock)  # ty: ignore[invalid-argument-type]
 
         assert len(results) == 1
         assert total_cost > 0.0

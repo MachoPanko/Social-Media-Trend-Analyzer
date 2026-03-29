@@ -24,7 +24,8 @@ Return three things from the post:
 
 1. ENTITIES
    - Extract all named entities explicitly mentioned in the text.
-   - Entities include people, organizations, countries, locations, military units, weapon systems, events, and geopolitical actors.
+   - Entities include people, organizations, countries, locations,
+     military units, weapon systems, events, and geopolitical actors.
    - Do not omit an entity just because it seems obvious, generic, or repeated.
    - Normalize aliases to canonical English names when possible.
    - If only a last name is used and the referent is clear from context, resolve it to the full canonical name.
