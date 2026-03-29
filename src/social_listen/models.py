@@ -113,20 +113,42 @@ class AuthorReliabilityScore(BaseModel):
 class ExtractedEntity(BaseModel):
     """A named entity extracted from a post."""
 
-    name: str
+    name: str = Field(
+        description="Canonical English entity name only. No explanations or descriptive clauses.",
+    )
     entity_type: EntityType
-    context: str = ""
+    context: str = Field(
+        default="",
+        description="Very short role or theme label. Prefer one word; otherwise keep it to a few words.",
+    )
 
 
 class IntelligenceClaim(BaseModel):
     """A structured intelligence claim extracted from a post."""
 
-    claim_text: str
-    actor: str = ""
-    action: str = ""
-    location: str = ""
-    target: str = ""
-    implication: str = ""
+    claim_text: str = Field(
+        description="Short claim theme in English. Prefer one word; compact 1-4 word label.",
+    )
+    actor: str = Field(
+        default="",
+        description="Canonical actor name only. No descriptive clauses.",
+    )
+    action: str = Field(
+        default="",
+        description="Single-word action tag when possible, for example strike, close, threaten, mediate, deploy.",
+    )
+    location: str = Field(
+        default="",
+        description="Canonical place name only.",
+    )
+    target: str = Field(
+        default="",
+        description="Canonical target name only. Keep it short and resolution-friendly.",
+    )
+    implication: str = Field(
+        default="",
+        description="Short consequence theme. Prefer one word; otherwise keep it to a few words.",
+    )
     source_quality: SourceQuality = SourceQuality.UNVERIFIED
     time_reference: TimeReference = TimeReference.CURRENT
 
