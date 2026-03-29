@@ -205,4 +205,4 @@ def write_output_file(output_data: dict) -> Generator[None]:
     """Write accumulated results to JSON after all tests complete."""
     yield
     OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-    OUTPUT_FILE.write_text(json.dumps(output_data, indent=2, default=str))
+    OUTPUT_FILE.write_text(json.dumps(output_data, indent=2, default=str), encoding="utf-8")

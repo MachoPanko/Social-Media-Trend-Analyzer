@@ -171,6 +171,14 @@ class TestPostEnrichment:
         assert enrichment.claims[0].source_quality == SourceQuality.MULTIPLE_REPORTS
         assert enrichment.classification.urgency == Urgency.BREAKING
 
+    def test_schema_guides_compact_extraction_fields(self) -> None:
+        entity_schema = ExtractedEntity.model_json_schema()
+        claim_schema = IntelligenceClaim.model_json_schema()
+
+        assert "prefer one word" in entity_schema["properties"]["context"]["description"].lower()
+        assert "1-4 word" in claim_schema["properties"]["claim_text"]["description"].lower()
+        assert "single-word action tag" in claim_schema["properties"]["action"]["description"].lower()
+
 
 class TestPostClassification:
     def test_confidence_bounds(self) -> None:
