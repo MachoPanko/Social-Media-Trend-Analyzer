@@ -24,6 +24,10 @@ uv run pytest -v
 ## Linting & Type Checking
 
 ```bash
-uvx ruff check src/ tests/    # lint
-uvx ty check                  # type check
+uvx ruff check          # lint
+uvx ruff format         # auto-format
+uvx ruff format --check # dry-run (CI)
+uvx ty check            # type check
 ```
+
+All tool config lives in `pyproject.toml` under `[tool.ruff]` and `[tool.ty]`.
