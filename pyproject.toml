@@ -25,6 +25,7 @@ dependencies = [
     "numpy>=1.26",
     "umap-learn>=0.5.11",
     "mlxtend>=0.24.0",
+    "networkx>=3.3",
 ]
 
 [project.optional-dependencies]
