@@ -17,6 +17,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import math
 import uuid
 from datetime import UTC, datetime
 from pathlib import Path
@@ -76,6 +77,17 @@ _MAX_PRECURSORS_OUTPUT = 30
 _SCORE_ROUNDING = 3
 # Rounding precision for cost in USD.
 _COST_ROUNDING = 4
+
+
+def _sanitize_floats(obj: object) -> object:
+    """Recursively replace float NaN/Infinity with None so the output is valid JSON."""
+    if isinstance(obj, dict):
+        return {k: _sanitize_floats(v) for k, v in obj.items()}
+    if isinstance(obj, list):
+        return [_sanitize_floats(v) for v in obj]
+    if isinstance(obj, float) and (math.isnan(obj) or math.isinf(obj)):
+        return None
+    return obj
 
 
 def _serialize_rules(rules_df: object) -> list[AssociationRuleOutput]:
@@ -379,7 +391,7 @@ def run_pipeline(*, skip_ingestion: bool = False) -> dict:
                 for p in precursors[:_MAX_PRECURSORS_OUTPUT]
             ],
         )
-        summary = payload.model_dump(mode="json")
+        summary = _sanitize_floats(payload.model_dump(mode="json"))
         (OUTPUT_DIR / "pipeline_output.json").write_text(json.dumps(summary, indent=2))
         logger.info("pipeline_output_written", path=str(OUTPUT_DIR / "pipeline_output.json"))
 
