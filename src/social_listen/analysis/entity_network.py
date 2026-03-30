@@ -14,7 +14,7 @@ from itertools import combinations
 
 import structlog
 
-from social_listen.models import PostEnrichment
+from social_listen.models import EntityCooccurrenceEdgeOutput, PostEnrichment
 
 logger = structlog.get_logger()
 
@@ -22,24 +22,10 @@ logger = structlog.get_logger()
 _MIN_EDGE_WEIGHT = 2
 
 
-class EntityEdge:
-    """A weighted undirected edge between two entities."""
-
-    __slots__ = ("entity_a", "entity_b", "weight")
-
-    def __init__(self, entity_a: str, entity_b: str, weight: int) -> None:
-        # Canonical ordering: alphabetical for consistent dedup
-        self.entity_a, self.entity_b = sorted([entity_a, entity_b])
-        self.weight = weight
-
-    def as_dict(self) -> dict[str, str | int]:
-        return {"entity_a": self.entity_a, "entity_b": self.entity_b, "weight": self.weight}
-
-
 def build_entity_cooccurrence(
     enrichments: dict[str, PostEnrichment],
     min_edge_weight: int = _MIN_EDGE_WEIGHT,
-) -> list[EntityEdge]:
+) -> list[EntityCooccurrenceEdgeOutput]:
     """Build a weighted undirected co-occurrence graph from enrichments.
 
     Parameters
@@ -51,7 +37,7 @@ def build_entity_cooccurrence(
 
     Returns
     -------
-    list[EntityEdge]
+    list[EntityCooccurrenceEdgeOutput]
         Edges sorted by descending weight.
     """
     pair_counts: Counter[tuple[str, str]] = Counter()
@@ -64,7 +50,11 @@ def build_entity_cooccurrence(
         for a, b in combinations(names, 2):
             pair_counts[(a, b)] += 1
 
-    edges = [EntityEdge(a, b, weight) for (a, b), weight in pair_counts.items() if weight >= min_edge_weight]
+    edges = [
+        EntityCooccurrenceEdgeOutput(entity_a=a, entity_b=b, weight=weight)
+        for (a, b), weight in pair_counts.items()
+        if weight >= min_edge_weight
+    ]
     edges.sort(key=lambda e: e.weight, reverse=True)
 
     logger.info(

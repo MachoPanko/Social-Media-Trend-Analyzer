@@ -10,39 +10,20 @@ Pure computation over Stage A outputs, $0 cost.
 from __future__ import annotations
 
 from collections import Counter
-from dataclasses import dataclass, field
 
 import structlog
 
-from social_listen.models import PostEnrichment
+from social_listen.models import ActorTargetRelationshipOutput, PostEnrichment
 
 logger = structlog.get_logger()
 
 _MIN_EDGE_WEIGHT = 2
 
 
-@dataclass(slots=True)
-class ActorTargetEdge:
-    """Directed weighted edge: actor → target."""
-
-    actor: str
-    target: str
-    actions: dict[str, int] = field(default_factory=dict)
-    total_weight: int = 0
-
-    def as_dict(self) -> dict[str, object]:
-        return {
-            "actor": self.actor,
-            "target": self.target,
-            "actions": self.actions,
-            "total_weight": self.total_weight,
-        }
-
-
 def build_actor_network(
     enrichments: dict[str, PostEnrichment],
     min_weight: int = _MIN_EDGE_WEIGHT,
-) -> list[ActorTargetEdge]:
+) -> list[ActorTargetRelationshipOutput]:
     """Build a directed actor → target graph from claim triples.
 
     Parameters
@@ -54,7 +35,7 @@ def build_actor_network(
 
     Returns
     -------
-    list[ActorTargetEdge]
+    list[ActorTargetRelationshipOutput]
         Edges sorted by total_weight descending.
     """
     # Count (actor, target, action) triples
@@ -70,11 +51,11 @@ def build_actor_network(
             triple_counts[(actor, target, action)] += 1
 
     # Aggregate into edges keyed by (actor, target)
-    edge_map: dict[tuple[str, str], ActorTargetEdge] = {}
+    edge_map: dict[tuple[str, str], ActorTargetRelationshipOutput] = {}
     for (actor, target, action), count in triple_counts.items():
         key = (actor, target)
         if key not in edge_map:
-            edge_map[key] = ActorTargetEdge(actor=actor, target=target)
+            edge_map[key] = ActorTargetRelationshipOutput(actor=actor, target=target)
         edge = edge_map[key]
         edge.actions[action] = edge.actions.get(action, 0) + count
         edge.total_weight += count
