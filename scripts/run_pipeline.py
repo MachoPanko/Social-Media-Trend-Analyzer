@@ -27,10 +27,15 @@ from social_listen.analysis.actor_network import build_actor_network
 from social_listen.analysis.association_rules import mine_association_rules
 from social_listen.analysis.embeddings import embed_posts
 from social_listen.analysis.entity_network import build_entity_cooccurrence
+from social_listen.analysis.entity_resolver import resolve_enrichment
 from social_listen.analysis.event_clustering import cluster_posts
 from social_listen.analysis.llm_enrichment import enrich_posts
 from social_listen.analysis.relevance_scoring import score_cluster_relevance
-from social_listen.analysis.sequential_patterns import build_entity_timeseries, detect_precursors
+from social_listen.analysis.sequential_patterns import (
+    EntityTimeseries,
+    build_entity_timeseries,
+    detect_precursors,
+)
 from social_listen.config import Settings
 from social_listen.filtering.author_scorer import score_authors
 from social_listen.filtering.label_filter import filter_by_labels
@@ -38,13 +43,95 @@ from social_listen.filtering.post_filter import filter_posts
 from social_listen.ingestion.bluesky_client import BlueskyClient
 from social_listen.ingestion.queries import build_queries
 from social_listen.llm.client import LLMClient
-from social_listen.models import BlueskyPost, PipelineRunMetadata, PostEnrichment
+from social_listen.models import (
+    ActorTargetRelationshipOutput,
+    AssociationRuleOutput,
+    BlueskyPost,
+    ConcernMatch,
+    EntityCooccurrenceEdgeOutput,
+    EntityTrendPoint,
+    EntityTrendSeriesOutput,
+    NarrativeClusterOutput,
+    PipelinePresentationOutput,
+    PipelineRunMetadata,
+    PostEnrichment,
+    PrecursorSignalOutput,
+)
 from social_listen.storage.database import Database
 
 logger = structlog.get_logger()
 
 POSTS_PER_QUERY = 5
 OUTPUT_DIR = Path("data/outputs")
+
+# Maximum association rules to include in dashboard output.
+_MAX_ASSOCIATION_RULES_OUTPUT = 30
+# Maximum entity trend series to include (top-N by mentions).
+_MAX_ENTITY_TRENDS_OUTPUT = 8
+# Maximum entity/actor edges to include in dashboard output.
+_MAX_EDGES_OUTPUT = 50
+# Maximum precursor patterns to include in dashboard output.
+_MAX_PRECURSORS_OUTPUT = 30
+# Rounding precision for cosine similarity / relevance scores.
+_SCORE_ROUNDING = 3
+# Rounding precision for cost in USD.
+_COST_ROUNDING = 4
+
+
+def _serialize_rules(rules_df: object) -> list[AssociationRuleOutput]:
+    """Convert association rules DataFrame to typed, JSON-safe results."""
+    import pandas as pd
+
+    if not isinstance(rules_df, pd.DataFrame) or rules_df.empty:
+        return []
+    df = rules_df.head(_MAX_ASSOCIATION_RULES_OUTPUT).copy()
+    results: list[AssociationRuleOutput] = []
+    for row in df.itertuples(index=False):
+        antecedents = sorted(str(item) for item in getattr(row, "antecedents", []))
+        consequents = sorted(str(item) for item in getattr(row, "consequents", []))
+        results.append(
+            AssociationRuleOutput(
+                antecedents=antecedents,
+                consequents=consequents,
+                support=float(getattr(row, "support", 0.0)),
+                confidence=float(getattr(row, "confidence", 0.0)),
+                lift=float(getattr(row, "lift", 0.0)),
+            )
+        )
+    return results
+
+
+def _serialize_entity_trends(timeseries: list[EntityTimeseries]) -> list[EntityTrendSeriesOutput]:
+    """Keep the most informative entity trends for the dashboard."""
+    if not timeseries:
+        return []
+
+    ranked = sorted(
+        timeseries,
+        key=lambda ts: (
+            sum(ts.counts),
+            len(ts.spike_windows),
+            max(ts.counts) if ts.counts else 0,
+        ),
+        reverse=True,
+    )
+    serialized: list[EntityTrendSeriesOutput] = []
+    for ts in ranked[:_MAX_ENTITY_TRENDS_OUTPUT]:
+        spike_windows = set(ts.spike_windows)
+        points = [
+            EntityTrendPoint(window_start=window, count=count, is_spike=window in spike_windows)
+            for window, count in zip(ts.windows, ts.counts, strict=True)
+        ]
+        serialized.append(
+            EntityTrendSeriesOutput(
+                entity=ts.entity,
+                total_mentions=sum(ts.counts),
+                peak_mentions=max(ts.counts) if ts.counts else 0,
+                spike_count=len(ts.spike_windows),
+                points=points,
+            )
+        )
+    return serialized
 
 
 def _collect_posts(
@@ -189,6 +276,18 @@ def run_pipeline(*, skip_ingestion: bool = False) -> dict:
                 existing[uri] = enr
             run.total_cost_usd += cost
 
+        # Resolve entity aliases on ALL enrichments (including DB-loaded ones)
+        # and backfill canonical names to DB so other code paths see them too.
+        resolved_count = 0
+        for uri, enr in existing.items():
+            resolved = resolve_enrichment(enr)
+            if resolved != enr:
+                db.upsert_enrichment(uri, resolved)
+                resolved_count += 1
+            existing[uri] = resolved
+        if resolved_count:
+            logger.info("entity_resolution_backfill", updated=resolved_count)
+
         enrichments = existing
         run.posts_enriched = len(enrichments)
         logger.info("phase3_done", enriched=len(enrichments))
@@ -228,44 +327,60 @@ def run_pipeline(*, skip_ingestion: bool = False) -> dict:
 
         # Write outputs for dashboard
         OUTPUT_DIR.mkdir(parents=True, exist_ok=True)
-        summary = {
-            "run_id": run.run_id,
-            "started_at": run.started_at.isoformat(),
-            "completed_at": run.completed_at.isoformat(),
-            "posts_ingested": run.posts_ingested,
-            "posts_filtered": run.posts_filtered,
-            "posts_enriched": run.posts_enriched,
-            "clusters_found": run.clusters_found,
-            "total_cost_usd": round(run.total_cost_usd, 4),
-            "clusters": [
-                {
-                    "cluster_id": c.cluster_id,
-                    "post_count": len(c.post_uris),
-                    "summary": c.summary,
-                    "corroboration": c.corroboration_score,
-                    "trajectory": c.escalation_trajectory,
-                    "confidence": c.confidence_score,
-                    "entities": c.entity_list,
-                    "relevance": [
-                        {"concern": r.matched_concern, "score": round(r.cosine_similarity, 3)}
-                        for r in relevance.get(c.cluster_id, [])
+        payload = PipelinePresentationOutput(
+            run_id=run.run_id,
+            started_at=run.started_at,
+            completed_at=run.completed_at,
+            posts_ingested=run.posts_ingested,
+            posts_filtered=run.posts_filtered,
+            posts_enriched=run.posts_enriched,
+            clusters_found=run.clusters_found,
+            total_cost_usd=round(run.total_cost_usd, _COST_ROUNDING),
+            clusters=[
+                NarrativeClusterOutput(
+                    cluster_id=c.cluster_id,
+                    post_count=len(c.post_uris),
+                    summary=c.summary,
+                    corroboration=c.corroboration_score,
+                    confidence=c.confidence_score,
+                    trajectory=c.escalation_trajectory,
+                    unique_authors=c.unique_author_count,
+                    temporal_start=c.temporal_start,
+                    temporal_end=c.temporal_end,
+                    entities=c.entity_list,
+                    relevance=[
+                        ConcernMatch(
+                            concern=r.matched_concern,
+                            score=round(r.cosine_similarity, _SCORE_ROUNDING),
+                            description=r.concern_description,
+                        )
+                        for r in sorted(
+                            relevance.get(c.cluster_id, []),
+                            key=lambda rel: rel.cosine_similarity,
+                            reverse=True,
+                        )
                     ],
-                }
+                )
                 for c in clusters
             ],
-            "entity_network": [e.as_dict() for e in entity_edges[:50]],
-            "actor_network": [e.as_dict() for e in actor_edges[:50]],
-            "association_rules": rules_df.head(30).to_dict(orient="records") if not rules_df.empty else [],
-            "precursors": [
-                {
-                    "entity": p.entity,
-                    "lag_hours": p.lag_hours,
-                    "precision": round(p.precision, 3),
-                }
-                for p in precursors[:30]
+            entity_network=entity_edges[:_MAX_EDGES_OUTPUT],
+            actor_network=actor_edges[:_MAX_EDGES_OUTPUT],
+            association_rules=_serialize_rules(rules_df),
+            entity_trends=_serialize_entity_trends(timeseries),
+            precursors=[
+                PrecursorSignalOutput(
+                    entity=p.entity,
+                    lag_windows=p.lag_windows,
+                    lag_hours=int(p.lag_hours),
+                    precision=round(p.precision, 3),
+                    co_occurrence_count=p.co_occurrence_count,
+                    escalation_spike_count=p.escalation_spike_count,
+                )
+                for p in precursors[:_MAX_PRECURSORS_OUTPUT]
             ],
-        }
-        (OUTPUT_DIR / "pipeline_output.json").write_text(json.dumps(summary, indent=2, default=str))
+        )
+        summary = payload.model_dump(mode="json")
+        (OUTPUT_DIR / "pipeline_output.json").write_text(json.dumps(summary, indent=2))
         logger.info("pipeline_output_written", path=str(OUTPUT_DIR / "pipeline_output.json"))
 
     finally:
@@ -275,7 +390,7 @@ def run_pipeline(*, skip_ingestion: bool = False) -> dict:
         "pipeline_complete",
         run_id=run.run_id,
         clusters=run.clusters_found,
-        cost=round(run.total_cost_usd, 4),
+        cost=round(run.total_cost_usd, _COST_ROUNDING),
     )
     return summary
 

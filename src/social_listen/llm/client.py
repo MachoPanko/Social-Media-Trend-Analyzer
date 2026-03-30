@@ -14,7 +14,7 @@ from __future__ import annotations
 
 import structlog
 from openai import OpenAI
-from openai.types.chat import ParsedChatCompletion
+from openai.types.chat import ChatCompletion, ParsedChatCompletion
 from tenacity import RetryCallState, retry, stop_after_attempt, wait_exponential
 
 from social_listen.config import Settings
@@ -155,7 +155,7 @@ class LLMClient:
         return (response.choices[0].message.content or "").strip()
 
     @_RETRY_DECORATOR
-    def _summarize_with_retry(self, system: str, user: str, max_tokens: int):
+    def _summarize_with_retry(self, system: str, user: str, max_tokens: int) -> ChatCompletion:
         return self._client.chat.completions.create(
             model=self._extraction_model,
             messages=[
