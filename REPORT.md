@@ -113,7 +113,7 @@ The result is faster situational awareness, better analyst efficiency, and stron
 
 ### Cost Efficiency
 
-At roughly $0.08-0.10 per pipeline run, the prototype is cheap enough to run repeatedly during a live crisis. The downstream analysis modules operate on already materialised data, so several of the most useful intelligence views have effectively zero marginal API cost.
+At roughly $0.50-$1.00 per pipeline run, the prototype is cheap enough to run repeatedly during a live crisis. The downstream analysis modules operate on already materialised data, so several of the most useful intelligence views have effectively zero marginal API cost.
 
 ---
 ### Suggested Dashboard Screenshots
@@ -184,7 +184,6 @@ In the MVP, this is implemented as a sequential orchestrator in `scripts/run_pip
 - **Extensibility** - New analysis methods can be added without redesigning ingestion or storage.
 - **Auditability** - Intermediate outputs are typed, persisted, and inspectable rather than hidden inside a single opaque model call.
 - **Near-real-time usefulness** - The architecture is optimized for turning fresh posts into usable signals quickly, even in a prototype setting.
-- **Human-in-the-loop decision support** - The system is built to support analysts, not automate strategic judgement.
 
 ### Technology Stack
 
@@ -241,7 +240,7 @@ The implementation follows a modern Python workflow:
 - Static type checking with `ty`
 - Pydantic models at data boundaries to reduce schema drift
 - Deterministic settings where possible, including fixed random seeds in clustering
-- Clear module boundaries instead of a monolithic notebook-style pipeline
+- Clear module boundaries
 
 ---
 
@@ -256,8 +255,7 @@ A production version of this system would need to:
 - Deliver low-latency updates during active geopolitical events
 - Preserve auditability and traceability for downstream decision support
 
-### Proposed Infrastructure
-
+### Proposed Infrastructure & Scaling Strategy
 One realistic production shape would look like this:
 
 - **Ingestion** - Kafka or AWS Kinesis for real-time stream intake, with Bluesky Jetstream for complete coverage and `searchPosts` retained as historical backfill.
@@ -267,13 +265,12 @@ One realistic production shape would look like this:
 - **API layer** - FastAPI service in front of the pipeline for run triggering, status inspection, alert delivery, and dashboard consumption.
 - **Frontend** - Streamlit for the prototype, with the option to move to a dedicated frontend hosted behind CloudFront or Vercel if product requirements expand.
 
-### Scaling Strategy
 
+#### These infrastructure would enable and support the following methods for scaling:
 - **Horizontal scaling** - Add workers for ingestion, enrichment, and analysis independently.
 - **Stream partitioning** - Split workloads by source, language, or time window.
 - **Async model workloads** - Decouple heavy NLP and embedding work from ingestion so bursts do not block collection.
 - **Caching** - Reuse embeddings, enrichments, and concern-vector calculations wherever possible.
-- **Cross-run state** - Track entity histories, recurring events, and analyst feedback across runs rather than treating each execution as isolated.
 
 ### Reliability Considerations
 
