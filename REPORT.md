@@ -116,7 +116,46 @@ The result is faster situational awareness, better analyst efficiency, and stron
 At roughly $0.08-0.10 per pipeline run, the prototype is cheap enough to run repeatedly during a live crisis. The downstream analysis modules operate on already materialised data, so several of the most useful intelligence views have effectively zero marginal API cost.
 
 ---
+### Suggested Dashboard Screenshots
 
+Because the available visuals come from the dashboard, the strongest approach is to present them as a single evidence set showing how the product delivers value to analysts and decision-makers. The screenshots work best here, in the business-value section, because they demonstrate what the user actually receives.
+
+
+<img width="1851" height="928" alt="image" src="https://github.com/user-attachments/assets/af9b1b74-38ef-4810-b2a2-17f38081e694" />
+
+*Figure 1. Dashboard overview. The main intelligence briefing interface presents the full set of analysis panels in one place, giving decision-makers a fast, structured view of the current signal landscape.*
+
+<img width="1793" height="886" alt="image" src="https://github.com/user-attachments/assets/0edffaac-d90d-4cce-b6bb-804de22dff49" />
+
+
+*Figure 2. Detected Events panel. Event clustering compresses a large volume of raw posts into a manageable set of coherent developments, reducing analyst triage time and highlighting which narratives are escalating.*
+
+<img width="1460" height="975" alt="image" src="https://github.com/user-attachments/assets/61833a56-d9a3-418d-8ccd-ae509caa688e" />
+
+
+*Figure 3. Key Actors panel. Actor-target extraction surfaces who is doing what to whom, helping analysts move from unstructured discussion to operationally relevant conflict relationships.*
+
+<img width="1572" height="844" alt="image" src="https://github.com/user-attachments/assets/eaa28165-e259-4428-8f29-24e4577f1af1" />
+
+
+*Figure 4. Recurring Patterns panel. Association-rule analysis identifies recurring combinations of entities, urgency, and escalation signals that would be difficult to detect by manual reading alone.*
+
+<img width="621" height="606" alt="image" src="https://github.com/user-attachments/assets/9d80b212-e2a0-462f-b127-9a886fa83a01" />
+
+
+*Figure 5. Early Warnings panel. Temporal precursor analysis highlights entities and signals that tend to appear before escalation spikes, giving analysts a structured early-warning view rather than a reactive feed.*
+
+<img width="1794" height="828" alt="image" src="https://github.com/user-attachments/assets/7294373e-be78-424c-89e7-1aa94039d9e6" />
+
+
+*Figure 6. Entity Links panel. The co-occurrence network reveals which actors, countries, and organisations repeatedly appear together, exposing structural relationships across the conversation.*
+
+<img width="1749" height="734" alt="image" src="https://github.com/user-attachments/assets/a511552c-4439-43c6-a28a-c83addc4bb04" />
+
+
+*Figure 7. Risk Overview panel. Relevance scoring maps detected thematic events to TotalEnergies-specific concern areas, showing which business risks are highest.*
+
+---
 ## 3. Architecture Choices
 
 ### High-Level Architecture
