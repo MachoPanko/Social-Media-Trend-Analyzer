@@ -36,6 +36,14 @@ WEIGHT_ENGAGEMENT_PROXY = 0.10
 LOG_CAP = 100_000
 # Account age (days) at which the age feature saturates.
 AGE_SATURATION_DAYS = 365
+# High followers, zero follows — likely noteworthy account.
+_FF_RATIO_HIGH_FOLLOWERS_SCORE = 0.8
+# Sigmoid steepness for ff-ratio scoring curve.
+_FF_RATIO_SIGMOID_STEEPNESS = 1.5
+# Sigmoid centering offset (log-space); ratio=1 maps to this.
+_FF_RATIO_SIGMOID_CENTER = 0.5
+# Max combined feedgens + lists before the associated feature saturates.
+_ASSOCIATED_FEATURE_MAX = 3.0
 
 
 def _log_scale(value: int, cap: int = LOG_CAP) -> float:
@@ -55,11 +63,11 @@ def _ff_ratio_score(followers: int, follows: int) -> float:
         return 0.0
     if follows == 0:
         # High followers, zero follows — likely noteworthy account
-        return 0.8
+        return _FF_RATIO_HIGH_FOLLOWERS_SCORE
     ratio = followers / follows
     # Logistic-style sigmoid centered around ratio=1.0
     # ratio=1 → 0.73, ratio=0.1 → 0.27, ratio=10 → 0.95
-    return 1.0 / (1.0 + math.exp(-1.5 * (math.log1p(ratio) - 0.5)))
+    return 1.0 / (1.0 + math.exp(-_FF_RATIO_SIGMOID_STEEPNESS * (math.log1p(ratio) - _FF_RATIO_SIGMOID_CENTER)))
 
 
 def _account_age_score(created_at: datetime | None) -> float:
@@ -84,7 +92,7 @@ def score_author(profile: AuthorProfile, settings: Settings) -> AuthorReliabilit
         "post_count": _log_scale(profile.posts_count),
         "account_age": _account_age_score(profile.created_at),
         "has_bio": 1.0 if len(profile.description.strip()) > 0 else 0.0,
-        "associated": min((profile.associated_feedgens + profile.associated_lists) / 3.0, 1.0),
+        "associated": min((profile.associated_feedgens + profile.associated_lists) / _ASSOCIATED_FEATURE_MAX, 1.0),
         "engagement_proxy": _log_scale(profile.followers_count + profile.posts_count),
     }
 
