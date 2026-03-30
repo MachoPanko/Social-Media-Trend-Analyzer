@@ -89,7 +89,7 @@ class TestAnalysisLive:
             "posts_with_enrichments": len(enrichments),
             "entity_cooccurrence": {
                 "edges": len(entity_edges),
-                "top_10": [e.as_dict() for e in entity_edges[:10]],
+                "top_10": [e.model_dump() for e in entity_edges[:10]],
             },
             "association_rules": {
                 "rules_found": len(rules_df),
@@ -97,7 +97,7 @@ class TestAnalysisLive:
             },
             "actor_network": {
                 "edges": len(actor_edges),
-                "top_10": [e.as_dict() for e in actor_edges[:10]],
+                "top_10": [e.model_dump() for e in actor_edges[:10]],
             },
             "sequential_patterns": {
                 "entities_tracked": len(timeseries),
