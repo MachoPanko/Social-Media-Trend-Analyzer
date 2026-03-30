@@ -15,6 +15,8 @@ precursor signals — all presented in a Streamlit intelligence briefing dashboa
 |---|---|
 | Python 3.12+ | Managed via `uv` |
 | [`uv`](https://docs.astral.sh/uv/getting-started/installation/) | Fast Python package manager |
+| [`ruff`](https://docs.astral.sh/ruff/) | Linting & formatting (run via `uvx`) |
+| [`ty`](https://docs.astral.sh/ty/) | Type checking (run via `uvx`) |
 | Bluesky account + app password | <https://bsky.app/settings/app-passwords> |
 | OpenAI API key | gpt-5-mini + text-embedding-3-small |
 

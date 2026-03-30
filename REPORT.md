@@ -4,6 +4,46 @@
 
 ---
 
+## Table of Contents
+
+1. [Problem Understanding & Breakdown](#1-problem-understanding--breakdown)
+   - [The Core Misconception to Avoid](#the-core-misconception-to-avoid)
+   - [The Actual Problem](#the-actual-problem)
+   - [Our Positioning](#our-positioning)
+   - [What We Actually Deliver](#what-we-actually-deliver)
+   - [Functional Breakdown of the System](#functional-breakdown-of-the-system)
+   - [Key Scoping Decisions](#key-scoping-decisions)
+2. [Mapping to TotalEnergies Business Value](#2-mapping-to-totalenergies-business-value)
+   - [Why This Matters to Energy Companies](#why-this-matters-to-energy-companies)
+   - [Value Proposition](#value-proposition)
+   - [How Each Pipeline Stage Delivers Value](#how-each-pipeline-stage-delivers-value)
+   - [Concrete Business Impact](#concrete-business-impact)
+   - [Cost Efficiency](#cost-efficiency)
+   - [Dashboard Screenshots](#suggested-dashboard-screenshots)
+3. [Architecture Choices](#3-architecture-choices)
+   - [High-Level Architecture](#high-level-architecture)
+   - [Design Principles](#design-principles)
+   - [Technology Stack](#technology-stack)
+   - [Pipeline Architecture](#pipeline-architecture)
+   - [Analysis Layer](#analysis-layer)
+   - [Engineering Best Practices](#engineering-best-practices)
+4. [Plan for Scaling to Production](#4-plan-for-scaling-to-production)
+   - [Production Requirements](#production-requirements)
+   - [Proposed Infrastructure & Scaling Strategy](#proposed-infrastructure--scaling-strategy)
+   - [Reliability Considerations](#reliability-considerations)
+   - [Recommended Production Enhancements](#recommended-production-enhancements)
+5. [Implementation Challenges & Proposed Workarounds](#5-implementation-challenges--proposed-workarounds)
+   - [UMAP + HDBSCAN: Dimensionality Trade-off](#umap--hdbscan-dimensionality-trade-off)
+   - [Entity Canonicalisation](#entity-canonicalisation-post-initial-implementation)
+   - [Association Rule Quality: High-Frequency Entity Stoplist](#association-rule-quality-high-frequency-entity-stoplist)
+   - [Precursor Precision vs. Corpus Size](#precursor-precision-vs-corpus-size)
+   - [`conviction` Field = NaN when confidence = 1.0](#conviction-field--nan-when-confidence--10)
+   - [searchPosts Completeness](#searchposts-completeness)
+   - [Author Reliability Cold Start](#author-reliability-cold-start)
+   - [Multilingual Extraction Quality](#multilingual-extraction-quality)
+
+---
+
 ## 1. Problem Understanding & Breakdown
 
 ### The Core Misconception to Avoid
