@@ -21,6 +21,30 @@ _SOURCE_QUALITY_WEIGHT: dict[SourceQuality, float] = {
     SourceQuality.UNVERIFIED: 0.1,
 }
 
+# Corroboration sub-score weights (must sum to 1.0).
+_CORROBORATION_AUTHOR_WEIGHT = 0.5
+_CORROBORATION_QUALITY_WEIGHT = 0.3
+_CORROBORATION_DIVERSITY_WEIGHT = 0.2
+
+# 5+ unique authors saturates the author-diversity factor.
+_AUTHOR_DIVERSITY_SATURATION = 5
+# 3+ distinct source-quality levels saturates the diversity bonus.
+_QUALITY_TYPE_SATURATION = 3
+# Fallback when a cluster has no claims to average over.
+_DEFAULT_SOURCE_QUALITY = 0.3
+
+# Confidence calibration weights (must sum to 1.0).
+_CONFIDENCE_CORROBORATION_WEIGHT = 0.40
+_CONFIDENCE_LLM_WEIGHT = 0.30
+_CONFIDENCE_RECENCY_WEIGHT = 0.15
+_CONFIDENCE_VOLUME_WEIGHT = 0.15
+# Fallback when no LLM classification confidences are available.
+_DEFAULT_LLM_CONFIDENCE = 0.3
+# Posts within the most recent 48 h of the cluster span count as "recent".
+_RECENCY_WINDOW_SECONDS = 48 * 3600
+# 10+ posts saturates the volume factor.
+_VOLUME_SATURATION = 10
+
 
 def score_corroboration(
     posts: list[BlueskyPost],
@@ -50,17 +74,22 @@ def score_corroboration(
                 quality_types.add(claim.source_quality)
                 quality_weights.append(_SOURCE_QUALITY_WEIGHT.get(claim.source_quality, 0.1))
 
-    # Author diversity: diminishing returns — 5+ unique authors saturates
-    author_factor = min(1.0, unique_authors / 5)
+    # Author diversity: diminishing returns after saturation point
+    author_factor = min(1.0, unique_authors / _AUTHOR_DIVERSITY_SATURATION)
 
-    # Source quality: average weight of claims (0 if no claims)
-    avg_quality = sum(quality_weights) / len(quality_weights) if quality_weights else 0.3
+    # Source quality: average weight of claims (fallback if no claims)
+    avg_quality = sum(quality_weights) / len(quality_weights) if quality_weights else _DEFAULT_SOURCE_QUALITY
 
     # Source type diversity bonus: more distinct quality levels = better
-    diversity_bonus = min(1.0, len(quality_types) / 3) if quality_types else 0.0
+    diversity_bonus = min(1.0, len(quality_types) / _QUALITY_TYPE_SATURATION) if quality_types else 0.0
 
-    # Combine: 50% author diversity + 30% quality + 20% diversity
-    return round(0.5 * author_factor + 0.3 * avg_quality + 0.2 * diversity_bonus, 3)
+    # Weighted combination of the three factors
+    return round(
+        _CORROBORATION_AUTHOR_WEIGHT * author_factor
+        + _CORROBORATION_QUALITY_WEIGHT * avg_quality
+        + _CORROBORATION_DIVERSITY_WEIGHT * diversity_bonus,
+        3,
+    )
 
 
 def compute_escalation_trajectory(
@@ -137,14 +166,14 @@ def calibrate_confidence(
         if enr and enr.classification:
             confidences.append(enr.classification.confidence)
 
-    avg_confidence = sum(confidences) / len(confidences) if confidences else 0.3
+    avg_confidence = sum(confidences) / len(confidences) if confidences else _DEFAULT_LLM_CONFIDENCE
 
-    # Recency: fraction of posts from the most recent 48h of the cluster span
+    # Recency: fraction of posts from the most recent window of the cluster span
     if len(posts) >= _MIN_POSTS_FOR_RECENCY:
         sorted_posts = sorted(posts, key=lambda p: p.created_at)
         span = (sorted_posts[-1].created_at - sorted_posts[0].created_at).total_seconds()
         if span > 0:
-            cutoff = sorted_posts[-1].created_at.timestamp() - 48 * 3600
+            cutoff = sorted_posts[-1].created_at.timestamp() - _RECENCY_WINDOW_SECONDS
             recent_count = sum(1 for p in sorted_posts if p.created_at.timestamp() >= cutoff)
             recency_factor = recent_count / len(posts)
         else:
@@ -152,8 +181,13 @@ def calibrate_confidence(
     else:
         recency_factor = 0.5
 
-    # Volume: diminishing returns — 10+ posts saturates
-    volume_factor = min(1.0, len(posts) / 10)
+    # Volume: diminishing returns after saturation point
+    volume_factor = min(1.0, len(posts) / _VOLUME_SATURATION)
 
-    score = 0.40 * corroboration_score + 0.30 * avg_confidence + 0.15 * recency_factor + 0.15 * volume_factor
+    score = (
+        _CONFIDENCE_CORROBORATION_WEIGHT * corroboration_score
+        + _CONFIDENCE_LLM_WEIGHT * avg_confidence
+        + _CONFIDENCE_RECENCY_WEIGHT * recency_factor
+        + _CONFIDENCE_VOLUME_WEIGHT * volume_factor
+    )
     return round(min(1.0, max(0.0, score)), 3)
