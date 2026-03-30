@@ -16,7 +16,7 @@ precursor signals — all presented in a Streamlit intelligence briefing dashboa
 | Python 3.12+ | Managed via `uv` |
 | [`uv`](https://docs.astral.sh/uv/getting-started/installation/) | Fast Python package manager |
 | Bluesky account + app password | <https://bsky.app/settings/app-passwords> |
-| OpenAI API key | gpt-4o-mini + text-embedding-3-small |
+| OpenAI API key | gpt-5-mini + text-embedding-3-small |
 
 ### 2. Install dependencies
 
@@ -58,7 +58,7 @@ This executes all six phases in sequence and writes `data/outputs/pipeline_outpu
 | 2 — Filtering | Label filter, post filter, author credibility scoring | No |
 | 3 — Enrichment | LLM entity extraction + entity resolution | OpenAI ($) |
 | 4 — Embedding | Semantic embeddings (text-embedding-3-small) | OpenAI ($) |
-| 5 — Clustering | UMAP + HDBSCAN, cluster scoring, relevance scoring | OpenAI ($, summaries) |
+| 5 — Clustering | UMAP + HDBSCAN, cluster scoring, relevance scoring | No |
 | 6 — Analytics | Entity network, association rules, actor network, precursor signals | No |
 
 **Skip ingestion** (re-use already-stored posts, saves Bluesky API calls):
