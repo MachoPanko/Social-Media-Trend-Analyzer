@@ -8,7 +8,7 @@ passes through one of these models.
 from datetime import datetime
 from enum import StrEnum
 
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, Field, field_validator
 
 # ── Enums ────────────────────────────────────────────────────────────────────
 
@@ -220,3 +220,106 @@ class PipelineRunMetadata(BaseModel):
     posts_enriched: int = 0
     clusters_found: int = 0
     total_cost_usd: float = 0.0
+
+
+# ── Presentation / Output Models ────────────────────────────────────────────
+# Typed contracts for pipeline_output.json — consumed by the dashboard.
+
+
+class ConcernMatch(BaseModel):
+    """A single TotalEnergies concern matched to a cluster."""
+
+    concern: str
+    score: float = Field(default=0.0, ge=0.0, le=1.0)
+    description: str = ""
+
+
+class NarrativeClusterOutput(BaseModel):
+    """Dashboard-ready representation of a narrative cluster."""
+
+    cluster_id: int
+    post_count: int = 0
+    summary: str = ""
+    corroboration: float = 0.0
+    confidence: float = 0.0
+    trajectory: str = ""
+    unique_authors: int = 0
+    temporal_start: datetime | None = None
+    temporal_end: datetime | None = None
+    entities: list[str] = Field(default_factory=list)
+    relevance: list[ConcernMatch] = Field(default_factory=list)
+
+
+class EntityCooccurrenceEdgeOutput(BaseModel):
+    """A weighted undirected edge between two co-occurring entities."""
+
+    entity_a: str
+    entity_b: str
+    weight: int = 0
+
+
+class ActorTargetRelationshipOutput(BaseModel):
+    """A directed actor → target edge with action breakdown."""
+
+    actor: str
+    target: str
+    actions: dict[str, int] = Field(default_factory=dict)
+    total_weight: int = 0
+
+
+class AssociationRuleOutput(BaseModel):
+    """A single FP-Growth association rule."""
+
+    antecedents: list[str] = Field(default_factory=list)
+    consequents: list[str] = Field(default_factory=list)
+    support: float = 0.0
+    confidence: float = 0.0
+    lift: float = 0.0
+
+
+class EntityTrendPoint(BaseModel):
+    """A single time-window data point in an entity trend series."""
+
+    window_start: str = ""
+    count: int = 0
+    is_spike: bool = False
+
+
+class EntityTrendSeriesOutput(BaseModel):
+    """Time-series trend data for a single entity."""
+
+    entity: str
+    total_mentions: int = 0
+    peak_mentions: int = 0
+    spike_count: int = 0
+    points: list[EntityTrendPoint] = Field(default_factory=list)
+
+
+class PrecursorSignalOutput(BaseModel):
+    """An entity that appeared before escalation spikes."""
+
+    entity: str
+    lag_windows: int = 0
+    lag_hours: int = 0
+    precision: float = 0.0
+    co_occurrence_count: int = 0
+    escalation_spike_count: int = 0
+
+
+class PipelinePresentationOutput(BaseModel):
+    """Top-level output model written to pipeline_output.json."""
+
+    run_id: str
+    started_at: datetime
+    completed_at: datetime | None = None
+    posts_ingested: int = 0
+    posts_filtered: int = 0
+    posts_enriched: int = 0
+    clusters_found: int = 0
+    total_cost_usd: float = 0.0
+    clusters: list[NarrativeClusterOutput] = Field(default_factory=list)
+    entity_network: list[EntityCooccurrenceEdgeOutput] = Field(default_factory=list)
+    actor_network: list[ActorTargetRelationshipOutput] = Field(default_factory=list)
+    association_rules: list[AssociationRuleOutput] = Field(default_factory=list)
+    entity_trends: list[EntityTrendSeriesOutput] = Field(default_factory=list)
+    precursors: list[PrecursorSignalOutput] = Field(default_factory=list)
