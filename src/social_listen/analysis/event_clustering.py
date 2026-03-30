@@ -25,6 +25,15 @@ from social_listen.storage.database import Database
 
 logger = structlog.get_logger()
 
+# UMAP distance metric — cosine is the natural choice for text embeddings.
+_UMAP_METRIC = "cosine"
+# Fixed random seed for reproducible UMAP projections.
+_UMAP_RANDOM_STATE = 42
+# Maximum posts to include in a single cluster summary prompt.
+_MAX_POSTS_FOR_SUMMARY = 10
+# Maximum characters per post text included in summary prompt.
+_MAX_TEXT_PER_POST = 500
+
 # Prompt for cluster summary — given the concatenated post texts,
 # produce a single-sentence intelligence summary.
 _SUMMARY_SYSTEM = (
@@ -77,8 +86,8 @@ def cluster_posts(
     # enough structure for nuanced cluster separation.
     reduced = UMAP(
         n_components=settings.umap_n_components,
-        metric="cosine",
-        random_state=42,
+        metric=_UMAP_METRIC,
+        random_state=_UMAP_RANDOM_STATE,
     ).fit_transform(matrix)
 
     clusterer = HDBSCAN(
@@ -163,7 +172,7 @@ def _build_cluster(
 def _summarise_cluster(posts: list[BlueskyPost], llm_client: LLMClient) -> str:
     """Generate a one-sentence cluster summary via GPT."""
     # Concatenate up to 10 post texts to stay within context window
-    combined = "\n---\n".join(p.text[:500] for p in posts[:10])
+    combined = "\n---\n".join(p.text[:_MAX_TEXT_PER_POST] for p in posts[:_MAX_POSTS_FOR_SUMMARY])
     try:
         return llm_client.summarize(_SUMMARY_SYSTEM, combined)
     except Exception as exc:
