@@ -1,0 +1,3329 @@
+{
+  "run_id": "a6ff6ead-4cda-4e38-98ef-ff07de76235d",
+  "started_at": "2026-03-29T16:22:36.694070+00:00",
+  "completed_at": "2026-03-29T16:25:46.337971+00:00",
+  "posts_ingested": 270,
+  "posts_filtered": 265,
+  "posts_enriched": 265,
+  "clusters_found": 28,
+  "total_cost_usd": 0.0,
+  "clusters": [
+    {
+      "cluster_id": 0,
+      "post_count": 3,
+      "summary": "The posts report breaking news of a fatal helicopter crash in Hawaii and escalating\u2014but intermittently calm\u2014regional tensions around Iran, including U.S./Israeli strikes, Houthi threats, attacks and GPS jamming in the Strait of Hormuz, and an approximate eight-hour pause in Iranian missile activity.",
+      "corroboration": 0.543,
+      "trajectory": "declining",
+      "confidence": 0.532,
+      "temporal_start": "2026-03-01T23:01:04.511000+00:00",
+      "temporal_end": "2026-03-27T17:31:12.912000+00:00",
+      "entities": [
+        "Attacks on ships",
+        "Cyber warfare",
+        "Donald Trump",
+        "GPS",
+        "Hawaii",
+        "Helicopter crash",
+        "Houthis",
+        "Iran",
+        "Israel",
+        "Strait of Hormuz",
+        "United States",
+        "missile strikes",
+        "regional tensions",
+        "temporary calm"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.486
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.463
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.383
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.421
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.329
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.442
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.371
+        }
+      ]
+    },
+    {
+      "cluster_id": 1,
+      "post_count": 3,
+      "summary": "Posts report that during US\u2013Israeli military action against Iran, Israel struck the South Pars gas field (shared with Qatar), Iran retaliated by damaging Qatari gas infrastructure, and the attacks caused major disruptions to Gulf LNG supplies and global energy markets amid conflicting Israeli statements about whether the US was notified.",
+      "corroboration": 0.682,
+      "trajectory": "stable",
+      "confidence": 0.538,
+      "temporal_start": "2026-03-18T13:37:17.717000+00:00",
+      "temporal_end": "2026-03-27T15:52:02.573000+00:00",
+      "entities": [
+        "Benjamin Netanyahu",
+        "Bloomberg",
+        "Donald Trump",
+        "Energy price spike",
+        "Global energy market",
+        "Iran",
+        "Iran War",
+        "Israel",
+        "Israeli officials",
+        "Liquefied natural gas",
+        "Persian Gulf",
+        "Qatar",
+        "Qatar gas infrastructure",
+        "South Pars",
+        "United States",
+        "energy infrastructure",
+        "oil depots"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.447
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.536
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.426
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.381
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.596
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.489
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.321
+        }
+      ]
+    },
+    {
+      "cluster_id": 2,
+      "post_count": 3,
+      "summary": "The posts report that Obama-era sanctions and the JCPOA, criticized by Trump as conceding to Iran, coincided with a harder-line Iranian leadership that has gained leverage over global shipping and the Strait of Hormuz, and that Israel strongly influences U.S. policy toward Iran.",
+      "corroboration": 0.386,
+      "trajectory": "declining",
+      "confidence": 0.439,
+      "temporal_start": "2026-03-13T21:50:06.557000+00:00",
+      "temporal_end": "2026-03-27T22:47:16.172000+00:00",
+      "entities": [
+        "Barack Obama",
+        "Donald Trump",
+        "Global shipping",
+        "Iran",
+        "Iranian hardliners",
+        "Israel",
+        "JCPOA",
+        "Obama administration",
+        "Sanctions on Iran",
+        "Strait of Hormuz",
+        "United States"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.439
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.387
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.555
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.29
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.192
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.459
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.296
+        }
+      ]
+    },
+    {
+      "cluster_id": 3,
+      "post_count": 16,
+      "summary": "The posts collectively report Iranian/IRGC missile, drone and naval attacks on U.S. military forces and assets in the Gulf region\u2014including AP reports of 10 U.S. troops wounded at Prince Sultan Air Base and IRGC claims of sunken U.S. vessels and casualties at Dubai/Al Shuyukh and on an island near Kuwait\u2014alongside imagery of U.S. munitions and calls to remove U.S. bases.",
+      "corroboration": 0.873,
+      "trajectory": "stable",
+      "confidence": 0.777,
+      "temporal_start": "2026-03-08T04:45:57.697000+00:00",
+      "temporal_end": "2026-03-27T23:56:39.222000+00:00",
+      "entities": [
+        "AP",
+        "Al Shiyukh Port",
+        "Americans",
+        "Attack on Prince Sultan Air Base",
+        "Australia",
+        "Australian Defence Force",
+        "BLU-91/B",
+        "Bluesky",
+        "Civilians",
+        "Dezful",
+        "Diego Garcia",
+        "Drones",
+        "Dubai",
+        "Europe",
+        "EuropeSays",
+        "European and NATO airspace",
+        "Executions of young people",
+        "GATOR mine-scattering system",
+        "God",
+        "Hezbollah",
+        "IRGC",
+        "Instagram",
+        "Iran",
+        "Iran drone and missile strikes",
+        "Iran war",
+        "Iranian missile attack",
+        "Island of Kuwait",
+        "Israel",
+        "Israeli assets",
+        "Just Retaliatory Attack",
+        "Kuwait",
+        "Landing Craft Utility",
+        "Missile launchers",
+        "Missiles",
+        "Musaed Al Mughnem",
+        "NATO",
+        "NATO member states",
+        "Operation True Promise IV",
+        "Persian Gulf",
+        "Prince Sultan Air Base",
+        "Residents of Dezful",
+        "Russia",
+        "Safiabad",
+        "Saudi Arabia",
+        "Saudi air base",
+        "Sdot Micha",
+        "Sdot Micha Satellite Communications Center",
+        "Shamsabad",
+        "Tel Aviv",
+        "The New York Times",
+        "The Washington Post",
+        "US military",
+        "Ukraine",
+        "United Kingdom",
+        "United Kingdom Armed Forces",
+        "United States",
+        "United States military aircraft",
+        "United States military bases",
+        "United States military personnel",
+        "War on Iran",
+        "Ya ManHuwa Shadid al-Iqab",
+        "aircraft",
+        "artists and celebrities",
+        "attack on base",
+        "experts",
+        "military base",
+        "missile",
+        "msja",
+        "suicide drone",
+        "tactical vessels",
+        "the Revolution",
+        "young people"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.396
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.448
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.311
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.527
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.354
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.488
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.285
+        }
+      ]
+    },
+    {
+      "cluster_id": 4,
+      "post_count": 3,
+      "summary": "The posts report that, amid a regional power struggle, Israel and the US have recently struck Iranian pharmaceutical factories and warehouses, while Iran has targeted Gulf economic hubs and oil facilities and employed proxies in Yemen and Iraq against Gulf nations.",
+      "corroboration": 0.297,
+      "trajectory": "stable",
+      "confidence": 0.484,
+      "temporal_start": "2026-03-14T11:22:41.514000+00:00",
+      "temporal_end": "2026-03-14T14:06:23.489000+00:00",
+      "entities": [
+        "Gulf nations",
+        "Gulf states",
+        "Iran",
+        "Iraq",
+        "Israel",
+        "Pharmaceutical factories",
+        "Proxy warfare",
+        "Regional influence",
+        "Sanctions",
+        "Saudi Arabia",
+        "US-led sanctions",
+        "United Arab Emirates",
+        "United States",
+        "Warehouses",
+        "Yemen",
+        "oil facilities"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.388
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.434
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.38
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.439
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.3
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.615
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.389
+        }
+      ]
+    },
+    {
+      "cluster_id": 5,
+      "post_count": 4,
+      "summary": "In four weeks of war with Iran the U.S. military fired more than 850 Tomahawk cruise missiles, significantly depleting stockpiles and prompting concerns about ammunition burn rates\u2019 effects on deterrence and weapons deliveries (including to Taiwan) while the White House offered inconsistent rationales for the strikes.",
+      "corroboration": 0.617,
+      "trajectory": "stable",
+      "confidence": 0.637,
+      "temporal_start": "2026-03-08T16:26:59.932000+00:00",
+      "temporal_end": "2026-03-27T23:58:48.634000+00:00",
+      "entities": [
+        "BGM-109 Tomahawk",
+        "Bloomberg",
+        "Cuba",
+        "East Asia",
+        "Greenland",
+        "Iran",
+        "Iran War",
+        "Iran war",
+        "Pentagon",
+        "President of the United States",
+        "Strikes on Iran",
+        "Taiwan",
+        "The Economist",
+        "The Washington Post",
+        "Tomahawk cruise missile",
+        "US military",
+        "United States",
+        "War with Iran",
+        "White House",
+        "White House aides",
+        "ammunition",
+        "missile interceptors",
+        "precision weapons"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.319
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.342
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.314
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.392
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.204
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.346
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.321
+        }
+      ]
+    },
+    {
+      "cluster_id": 6,
+      "post_count": 12,
+      "summary": "The posts allege that Trump eased sanctions on Russia and Iran and that recent US/Israeli actions against Iran have raised oil prices, boosted Russian revenues and Russia\u2013Iran cooperation, and drawn criticism and varied responses from Europe and Ukraine.",
+      "corroboration": 0.833,
+      "trajectory": "stable",
+      "confidence": 0.781,
+      "temporal_start": "2026-03-03T07:01:05.122000+00:00",
+      "temporal_end": "2026-03-27T23:56:13.256000+00:00",
+      "entities": [
+        "Attack on Iran",
+        "Bluesky",
+        "Canada",
+        "China",
+        "Donald Trump",
+        "Donbas",
+        "Eastern Ukraine",
+        "Epstein War",
+        "Europe",
+        "Financial Times",
+        "France",
+        "Global energy markets",
+        "Iran",
+        "Iranian people",
+        "Israel",
+        "JCPOA",
+        "Japan",
+        "Jeffrey Epstein",
+        "Kyiv",
+        "Middle East",
+        "Politico Europe",
+        "Retaliation against Russia",
+        "Reuters",
+        "Russia",
+        "Russian invasion of Ukraine",
+        "Russian military",
+        "Russian-speaking population",
+        "Sergey Lavrov",
+        "Shahed drone",
+        "South Korea",
+        "Strait of Hormuz",
+        "Tehran",
+        "U.S.-Israeli strikes",
+        "US military",
+        "US politics",
+        "US\u2013Israel war against Iran",
+        "Ukraine",
+        "United Kingdom",
+        "United States",
+        "United24",
+        "Venezuela",
+        "Vladimir Putin",
+        "Volodymyr Zelensky",
+        "War in Iran",
+        "War of Aggression",
+        "Western security officials",
+        "reporters"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.356
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.479
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.548
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.318
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.264
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.423
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.348
+        }
+      ]
+    },
+    {
+      "cluster_id": 7,
+      "post_count": 4,
+      "summary": "A US envoy said talks with Iran may occur this week while Iran reported that strikes, which it blamed on Israel, hit its nuclear facilities.",
+      "corroboration": 0.517,
+      "trajectory": "rising",
+      "confidence": 0.612,
+      "temporal_start": "2026-03-27T22:25:15.553000+00:00",
+      "temporal_end": "2026-03-27T23:52:13.093809+00:00",
+      "entities": [
+        "BBC",
+        "Donald Trump",
+        "Iran",
+        "Iran talks",
+        "Iran war",
+        "Israel",
+        "Tehran",
+        "United States",
+        "United States envoy",
+        "nuclear facilities",
+        "nuclear sites"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.233
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.262
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.307
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.303
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.161
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.32
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.378
+        }
+      ]
+    },
+    {
+      "cluster_id": 8,
+      "post_count": 5,
+      "summary": "The posts report concerns that Iran and the IRGC exert influence in Western institutions and politics (including colleges and Canada), raising fears of proxy attacks on political targets and leaving Iranian immigrants feeling unsafe and critical of government responses.",
+      "corroboration": 0.678,
+      "trajectory": "declining",
+      "confidence": 0.604,
+      "temporal_start": "2026-03-23T00:55:52.693000+00:00",
+      "temporal_end": "2026-03-27T21:16:46.348000+00:00",
+      "entities": [
+        "Canada",
+        "Canadians",
+        "Embassy of Iran in Ottawa",
+        "Financial Times",
+        "Government of Canada",
+        "Government of Iran",
+        "IRGC",
+        "IRGC affiliates",
+        "Iran",
+        "Iran war",
+        "Iranian Canadian",
+        "Iranian immigrants",
+        "Iranian nationals",
+        "Iranian politicians",
+        "Islamic Canadian",
+        "Israel",
+        "Liberal Party of Canada",
+        "Next election",
+        "Ottawa",
+        "Republican Party",
+        "Western countries",
+        "colleges"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.311
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.343
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.414
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.419
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.205
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.506
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.334
+        }
+      ]
+    },
+    {
+      "cluster_id": 9,
+      "post_count": 9,
+      "summary": "Reports describe Iran-linked activity both abroad \u2014 MI5-tracked plots, alleged use of criminal proxies, and cyberattacks on a U.S. official\u2019s personal email \u2014 and at home, including increased checkpoints and armed deployments, blocking Starlink users\u2019 bank accounts, and a reported lowering of the minimum age for war-related support roles.",
+      "corroboration": 0.853,
+      "trajectory": "rising",
+      "confidence": 0.818,
+      "temporal_start": "2026-03-22T18:22:17.363000+00:00",
+      "temporal_end": "2026-03-27T23:49:02.800000+00:00",
+      "entities": [
+        "Armed deployments",
+        "BBC",
+        "Checkpoints",
+        "Disposable agents",
+        "Federal Bureau of Investigation",
+        "Gmail",
+        "Handala Hack Team",
+        "Hells Angels Motorcycle Club",
+        "IRGC",
+        "Internet",
+        "Iran",
+        "Iran International",
+        "Iran-backed hackers",
+        "Iran-linked hackers",
+        "Iranian police",
+        "Iranian state media",
+        "Kash Patel",
+        "MI5",
+        "Multiple cities",
+        "Nightly gatherings",
+        "Progressives",
+        "Residents",
+        "Reuters",
+        "Russian organized crime",
+        "Signalgate",
+        "Starlink",
+        "The Guardian",
+        "Yazd",
+        "attack"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.365
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.369
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.409
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.473
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.213
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.539
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.36
+        }
+      ]
+    },
+    {
+      "cluster_id": 10,
+      "post_count": 8,
+      "summary": "Multiple reports describe the ongoing war involving Iran, assessing its propaganda battle, military-strategic strengths and setbacks, international reactions (including China, Turkey, and the US), and concerns that diplomacy may be used to buy time before further military action.",
+      "corroboration": 0.807,
+      "trajectory": "rising",
+      "confidence": 0.722,
+      "temporal_start": "2026-02-02T17:57:34.520000+00:00",
+      "temporal_end": "2026-03-27T23:59:42.913000+00:00",
+      "entities": [
+        "Bayraktar TB2",
+        "Beijing",
+        "China",
+        "Ethiopia",
+        "Ethiopian civil war",
+        "Financial Times",
+        "International Crisis Group",
+        "International Institute for Strategic Studies",
+        "Iran",
+        "Iran war",
+        "Israel",
+        "Johnmenadue.com",
+        "Peiman Salehi",
+        "Persian Empire",
+        "The New York Times",
+        "Turkey",
+        "US-Israel war",
+        "United States",
+        "Wall Street Journal",
+        "War on Iran",
+        "YouTube"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.321
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.341
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.371
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.347
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.151
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.445
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.328
+        }
+      ]
+    },
+    {
+      "cluster_id": 11,
+      "post_count": 3,
+      "summary": "The posts report that the Iran war and related Strait of Hormuz energy disruptions are exposing vulnerabilities in fossil-fuel supplies, complicating the transition to renewable energy and raising questions about U.S. influence.",
+      "corroboration": 0.568,
+      "trajectory": "declining",
+      "confidence": 0.632,
+      "temporal_start": "2026-03-27T23:19:41.563000+00:00",
+      "temporal_end": "2026-03-27T23:39:08.469000+00:00",
+      "entities": [
+        "Alfred McCoy",
+        "Best of Talk",
+        "Democracy Now",
+        "Iran",
+        "Iran War",
+        "Renewable Energy Transition",
+        "Strait of Hormuz",
+        "Strait of Hormuz Energy Crisis",
+        "The New York Times",
+        "United States",
+        "WIDE-LP 99.1 FM"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.54
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.577
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.536
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.376
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.436
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.457
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.334
+        }
+      ]
+    },
+    {
+      "cluster_id": 12,
+      "post_count": 3,
+      "summary": "The posts report on Donald Trump's energy and sanctions policies \u2014 including moves to ease oil sanctions on Russia \u2014 and on ongoing U.S. and allied efforts to counter Iran's influence and activity in the Middle East.",
+      "corroboration": 0.317,
+      "trajectory": "declining",
+      "confidence": 0.402,
+      "temporal_start": "2026-03-03T22:54:46.389000+00:00",
+      "temporal_end": "2026-03-25T12:56:48.788000+00:00",
+      "entities": [
+        "Benjamin Netanyahu",
+        "Donald Trump",
+        "Hezbollah",
+        "Iran",
+        "Iranian Revolutionary Council",
+        "Israel",
+        "Lebanon",
+        "Mars Hill Blog",
+        "Middle East",
+        "NATO",
+        "Paul Burgin",
+        "Russia",
+        "Saudi Arabia",
+        "The Mystery Oil Bet",
+        "Ukraine",
+        "United Kingdom",
+        "United States",
+        "Vladimir Putin",
+        "paulburgin.blogspot.com"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.372
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.458
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.577
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.384
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.267
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.389
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.335
+        }
+      ]
+    },
+    {
+      "cluster_id": 13,
+      "post_count": 4,
+      "summary": "Marco Rubio told allies the U.S. expects to finish its war with Iran within a few weeks and urged other countries to step up, while Iran has been stopping shipments through the Straits and analysts warn the conflict could have severe global economic consequences.",
+      "corroboration": 0.774,
+      "trajectory": "declining",
+      "confidence": 0.745,
+      "temporal_start": "2026-03-27T21:11:36.967000+00:00",
+      "temporal_end": "2026-03-27T23:57:08.430000+00:00",
+      "entities": [
+        "BBC",
+        "Cuba",
+        "Foreign Policy",
+        "G7",
+        "Global economy",
+        "Iran",
+        "Iran war",
+        "Israel",
+        "Marco Rubio",
+        "Strait of Hormuz",
+        "United States",
+        "United States blockade of Cuba",
+        "United States\u2013Iran war",
+        "War"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.39
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.361
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.392
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.314
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.245
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.408
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.272
+        }
+      ]
+    },
+    {
+      "cluster_id": 14,
+      "post_count": 8,
+      "summary": "The posts report a proposed Iran \"exit\"/peace plan and related statements outlining Tehran\u2019s demands to end the war\u2014including dismantling its nuclear and long\u2011range missile capabilities, a new legal regime/opening of the Strait of Hormuz, an end to regional hostilities and US bases, financial compensation and other conditions\u2014along with international commentary and diplomatic responses.",
+      "corroboration": 0.837,
+      "trajectory": "rising",
+      "confidence": 0.764,
+      "temporal_start": "2026-01-29T18:56:34.676000+00:00",
+      "temporal_end": "2026-03-27T22:13:00.416000+00:00",
+      "entities": [
+        "15-point plan",
+        "Abbas Araqchi",
+        "Affordable Care Act",
+        "Al-Mayadeen",
+        "Diplomacy",
+        "Dominique de Villepin",
+        "Donald Trump",
+        "Embassy of Iran in Spain",
+        "Europe",
+        "Financial Times",
+        "Foreign Policy",
+        "France",
+        "Gaza",
+        "Gaza deal",
+        "Infrastructure plan",
+        "Iran",
+        "Iran Exit Plan",
+        "Iran War",
+        "Iranian government",
+        "Iranian official",
+        "Israel",
+        "Lebanon",
+        "Madrid",
+        "Oil",
+        "Spain",
+        "Strait of Hormuz",
+        "Tehran",
+        "US military",
+        "US military bases",
+        "United States",
+        "War",
+        "X",
+        "hostile media",
+        "long-range missiles",
+        "nuclear program",
+        "proxy militant groups"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.393
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.348
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.44
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.331
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.22
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.407
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.393
+        }
+      ]
+    },
+    {
+      "cluster_id": 15,
+      "post_count": 9,
+      "summary": "The posts report escalating US\u2013Iran\u2013Israel tensions centered on the Strait of Hormuz, including President Trump issuing and briefly delaying an ultimatum for Iran to reopen the strait, Israeli strikes reportedly on Tehran, Iranian missile strikes and threats to target regional energy and infrastructure, and allied frictions such as Spain barring U.S. aircraft use of its bases.",
+      "corroboration": 0.849,
+      "trajectory": "declining",
+      "confidence": 0.769,
+      "temporal_start": "2026-03-14T00:12:16.566000+00:00",
+      "temporal_end": "2026-03-27T23:50:07+00:00",
+      "entities": [
+        "Bloomberg",
+        "China",
+        "Donald Trump",
+        "EuropeSays",
+        "Gulf Arab nation",
+        "Gulf officials",
+        "IT infrastructure",
+        "Iran",
+        "Israel",
+        "Kharg Island",
+        "Miami",
+        "NBC New York",
+        "Peace negotiations",
+        "Russia",
+        "Spain",
+        "Spanish military bases",
+        "Strait of Hormuz",
+        "Tehran",
+        "Trump administration",
+        "U.S. bombing of Iran",
+        "United Kingdom",
+        "United States",
+        "United States aircraft",
+        "desalination infrastructure",
+        "energy infrastructure",
+        "missiles",
+        "power plants",
+        "pre-war reset",
+        "techtimesofficial",
+        "trade embargo",
+        "unnamed people"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.515
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.498
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.451
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.47
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.325
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.477
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.455
+        }
+      ]
+    },
+    {
+      "cluster_id": 16,
+      "post_count": 3,
+      "summary": "The posts report that, while Republicans previously criticized a $1.7 billion JCPOA payment to Iran, ongoing purchases/payments for Iranian oil and shipping are alleged to be generating Iran roughly $50 million per day \u2014 even as the U.S. takes hostile actions against Iran.",
+      "corroboration": 0.653,
+      "trajectory": "declining",
+      "confidence": 0.631,
+      "temporal_start": "2026-03-21T17:02:38.095000+00:00",
+      "temporal_end": "2026-03-27T23:57:01.660000+00:00",
+      "entities": [
+        "Barack Obama",
+        "Iran",
+        "JCPOA",
+        "Republican Party"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.322
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.363
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.466
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.226
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.18
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.412
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.244
+        }
+      ]
+    },
+    {
+      "cluster_id": 17,
+      "post_count": 15,
+      "summary": "The posts collectively report escalating tensions and rhetoric around a possible or ongoing Israel\u2013Iran conflict \u2014 including claims that Israel assassinated Iranian official Ali Larijani \u2014 intensified U.S.\u2013Israel alignment and political debate (AIPAC, U.S. politicians), and broader fears of a wider regional war and shifting public opinion.",
+      "corroboration": 0.823,
+      "trajectory": "stable",
+      "confidence": 0.723,
+      "temporal_start": "2026-02-07T16:03:51.483000+00:00",
+      "temporal_end": "2026-03-27T23:59:16.826000+00:00",
+      "entities": [
+        "AIPAC",
+        "Al-Aqsa Mosque",
+        "Ali Larijani",
+        "Americans",
+        "Benjamin Netanyahu",
+        "CIA",
+        "Danny Citrinowicz",
+        "Democracy Now",
+        "Donald Trump",
+        "EU snapback sanctions",
+        "Epstein",
+        "Epstein Files",
+        "Foundation for Defense of Democracies",
+        "Gallup",
+        "Gaza",
+        "Gulf states",
+        "Hail Mary",
+        "Hamas",
+        "Hezbollah",
+        "Immanuel Kant",
+        "Institute for National Security Studies",
+        "International Crisis Group",
+        "International Institute for Strategic Studies",
+        "Iran",
+        "Iran Branch (Research and Analysis Division)",
+        "Iran War",
+        "Iran nuclear program",
+        "Iran war",
+        "Israel",
+        "JCPOA",
+        "January protestors massacre",
+        "January protests",
+        "Jared Kushner",
+        "Jeffrey Epstein",
+        "Lawrence Wilkerson",
+        "Military Intelligence Directorate (Aman)",
+        "Modern Day Roman Army",
+        "Nuclear talks",
+        "ODNI annual briefing",
+        "October 7, 2023 attacks",
+        "Office of the Director of National Intelligence",
+        "Research and Analysis Division",
+        "Short Cuts",
+        "Steve Witkoff",
+        "The Economist",
+        "TrackAIPAC",
+        "Tulsi Gabbard",
+        "US\u2013Israel war",
+        "United States",
+        "United States Congress",
+        "United States-Israel relationship",
+        "War for Oil",
+        "War on Iran",
+        "War with Iran",
+        "YouTube",
+        "Zionist project",
+        "nuclear weapons",
+        "the war"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.316
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.419
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.373
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.392
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.234
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.467
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.44
+        }
+      ]
+    },
+    {
+      "cluster_id": 18,
+      "post_count": 12,
+      "summary": "The war with Iran has disrupted oil and energy supplies\u2014 including reported Strait of Hormuz blockages\u2014driving oil-price volatility, global stock-market declines, and warnings of fuel and food shortages.",
+      "corroboration": 0.747,
+      "trajectory": "rising",
+      "confidence": 0.743,
+      "temporal_start": "2026-03-16T10:51:24.278000+00:00",
+      "temporal_end": "2026-03-27T23:40:07.729559+00:00",
+      "entities": [
+        "AP",
+        "Australia",
+        "Bloomberg",
+        "CNN",
+        "China",
+        "Crematoriums",
+        "Donald Trump",
+        "Dow Jones Industrial Average",
+        "Energy crisis",
+        "Energy lockdowns",
+        "Energy sector",
+        "Facilities",
+        "Financial Times",
+        "Freedom of Information request",
+        "Global fertilizer disruptions",
+        "Global markets",
+        "Global oil market",
+        "Global supply shock",
+        "Government",
+        "Helium supply disruption",
+        "India",
+        "Investors",
+        "Iran",
+        "Iran War",
+        "Iran war",
+        "Israel",
+        "Largest supply disruption in history",
+        "Late February",
+        "Market system",
+        "Matcha supply problem",
+        "Michael West Media",
+        "National Liquid Fuel Emergency Response Plan",
+        "Oil fields",
+        "Restaurants (India)",
+        "Shut-in damage",
+        "South Asia",
+        "Stocks",
+        "Strait of Hormuz",
+        "Sulphur supply disruption",
+        "Supply buffers",
+        "Taiwan",
+        "Technology sector",
+        "The New York Times",
+        "United States",
+        "United States\u2013Israel war on Iran",
+        "Wall Street",
+        "Wall Street Week",
+        "War damage",
+        "War with Iran",
+        "oil market"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.606
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.651
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.476
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.389
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.45
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.459
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.288
+        }
+      ]
+    },
+    {
+      "cluster_id": 19,
+      "post_count": 12,
+      "summary": "The posts report that President Trump has ordered or is considering aggressive military actions against Iran\u2014including strikes, deploying thousands of additional U.S. troops, and efforts to secure the Strait of Hormuz\u2014and is facing widespread domestic and international criticism.",
+      "corroboration": 0.845,
+      "trajectory": "declining",
+      "confidence": 0.797,
+      "temporal_start": "2026-03-15T18:45:18.623000+00:00",
+      "temporal_end": "2026-03-27T23:59:57.172000+00:00",
+      "entities": [
+        "Allies",
+        "Caribbean",
+        "Donald Trump",
+        "Fareed Zakaria",
+        "Foreign Policy",
+        "Global shipping route",
+        "Government of Iran",
+        "Ground invasion",
+        "Iran",
+        "Iranian civilians",
+        "Kharg Island",
+        "Leader of Venezuela",
+        "Middle East",
+        "NATO",
+        "New York Post",
+        "Persian Taco",
+        "Political Wire",
+        "Republican Party",
+        "Rest of the world",
+        "Reuters",
+        "Strait of America",
+        "Strait of Hormuz",
+        "Trump administration",
+        "Trumpistan",
+        "US military",
+        "United States",
+        "United States Congress",
+        "United States politics",
+        "Venezuela",
+        "Wall Street",
+        "War on Iran",
+        "War with Iran",
+        "White House",
+        "court",
+        "military bases",
+        "nuclear arsenal",
+        "strikes",
+        "war crimes"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.383
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.391
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.364
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.437
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.19
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.394
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.34
+        }
+      ]
+    },
+    {
+      "cluster_id": 20,
+      "post_count": 3,
+      "summary": "The posts report that Iran's capability\u2014including strikes and mining of shipping in the Strait of Hormuz and attacks on neighboring oil facilities, advanced via its OWA program\u2014is seen as an essential, resilient tool to control Persian Gulf oil flows and survive sustained U.S. air assaults.",
+      "corroboration": 0.517,
+      "trajectory": "stable",
+      "confidence": 0.602,
+      "temporal_start": "2026-03-27T17:24:57.297000+00:00",
+      "temporal_end": "2026-03-27T23:11:46.437000+00:00",
+      "entities": [
+        "Government of Iran",
+        "Iran",
+        "Naval mines",
+        "OWA program",
+        "Persian Gulf",
+        "Strait of Hormuz",
+        "United States",
+        "commercial shipping",
+        "oil facilities"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.575
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.467
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.455
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.437
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.329
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.553
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.362
+        }
+      ]
+    },
+    {
+      "cluster_id": 21,
+      "post_count": 9,
+      "summary": "The posts collectively allege that former President Trump has provoked or initiated an unlawful or politically motivated military action against Iran\u2014linked by commentators to the Epstein files and to purges of military leadership\u2014and express public outrage, calls for the 25th Amendment, and accusations of incompetence and corruption.",
+      "corroboration": 0.796,
+      "trajectory": "rising",
+      "confidence": 0.783,
+      "temporal_start": "2026-03-13T00:35:35.814000+00:00",
+      "temporal_end": "2026-03-27T23:59:48.254000+00:00",
+      "entities": [
+        "25th Amendment",
+        "American liberals",
+        "Armageddon",
+        "Donald Trump",
+        "Epstein Fury",
+        "Epstein War",
+        "Epstein files",
+        "High-ranking U.S. military officers",
+        "Iran",
+        "JCPOA",
+        "Jeffrey Epstein",
+        "Jeffrey Epstein files",
+        "Jesus",
+        "Our military",
+        "Pete Hegseth",
+        "President of the United States",
+        "Trump loyalists",
+        "US military",
+        "United States",
+        "United States Department of Defense",
+        "United States military leaders",
+        "United States troops",
+        "Vladimir Putin",
+        "War on Iran",
+        "White House",
+        "World",
+        "current administration",
+        "missiles",
+        "nuclear weapons",
+        "troops"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.272
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.321
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.3
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.338
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.159
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.318
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.337
+        }
+      ]
+    },
+    {
+      "cluster_id": 22,
+      "post_count": 5,
+      "summary": "Posts report that one month after the conflict with Iran began on Feb 28, President Trump has declared victory and predicted a quick end, while analysts and commentators warn the war is likely to continue, is escalating, and lacks a clear endgame.",
+      "corroboration": 0.778,
+      "trajectory": "declining",
+      "confidence": 0.698,
+      "temporal_start": "2026-03-22T17:27:52.775000+00:00",
+      "temporal_end": "2026-03-27T23:59:50.693000+00:00",
+      "entities": [
+        "CNN",
+        "Donald Trump",
+        "Foreign Policy",
+        "Government of Iran",
+        "Iran",
+        "Iran War",
+        "Iran conflict",
+        "Iraq",
+        "Lindsey Graham",
+        "Middle East",
+        "Military-Industrial Complex",
+        "South Carolina",
+        "United States presidents",
+        "War with Iran"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.247
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.322
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.285
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.269
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.134
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.329
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.26
+        }
+      ]
+    },
+    {
+      "cluster_id": 23,
+      "post_count": 10,
+      "summary": "The posts describe a regional escalation in which Israel has deployed thousands of troops into southern Lebanon and carried out strikes across Syria and into Iran amid ongoing ground clashes with Iran-backed Hezbollah and other proxy groups, producing significant casualties.",
+      "corroboration": 0.813,
+      "trajectory": "stable",
+      "confidence": 0.738,
+      "temporal_start": "2026-03-02T00:18:53.576000+00:00",
+      "temporal_end": "2026-03-27T23:49:39.305000+00:00",
+      "entities": [
+        "2023 Israel\u2013Hamas war",
+        "AP",
+        "Al Jazeera",
+        "Arab countries",
+        "Assassination of Hamas political leader (July 2024)",
+        "Assassination of Hassan Nasrallah",
+        "Assassinations of Iranian nuclear scientists (2010s)",
+        "Beirut",
+        "Cabinet of Lebanon",
+        "Egypt",
+        "Gaza",
+        "Hamas",
+        "Hamas political leader",
+        "Hassan Nasrallah",
+        "Hezbollah",
+        "Houthis",
+        "IDF",
+        "Iran",
+        "Israel",
+        "Lebanon",
+        "Litani River",
+        "Military aircraft",
+        "Military corridor",
+        "Minab",
+        "Minab massacre",
+        "October 7, 2023 attacks",
+        "Palestinian Islamic Jihad",
+        "Residents",
+        "Southern Lebanon",
+        "Southern Syria",
+        "Syria",
+        "Syrian airspace",
+        "UN Security Council Resolution 1701",
+        "United Nations Security Council",
+        "United States",
+        "civilian nuclear scientists",
+        "missiles"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.324
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.367
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.308
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.448
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.253
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.569
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.467
+        }
+      ]
+    },
+    {
+      "cluster_id": 24,
+      "post_count": 12,
+      "summary": "The posts report that Israel\u2014said by some to have acted in coordination with the U.S.\u2014attacked major Iranian industrial, power and nuclear sites (including steel plants and areas near Bushehr), while Iran reported projectiles near Bushehr, a strike on Israel\u2019s Dimona facility, and threatened retaliatory measures.",
+      "corroboration": 0.873,
+      "trajectory": "stable",
+      "confidence": 0.793,
+      "temporal_start": "2026-03-13T04:47:52.714000+00:00",
+      "temporal_end": "2026-03-27T23:52:04.681000+00:00",
+      "entities": [
+        "Abbas Araqchi",
+        "Al Jazeera",
+        "Al Jazeera English",
+        "Attack on Bushehr Nuclear Power Plant",
+        "Bushehr",
+        "Dimona",
+        "DropsiteNews",
+        "Emergency alert",
+        "Epstein War",
+        "Industrial facility",
+        "International Atomic Energy Agency",
+        "Iran",
+        "Iranian civilian nuclear sites",
+        "Iranian missile",
+        "Iranian power plant",
+        "Iranian steel factories",
+        "Iranians",
+        "Isfahan",
+        "Israel",
+        "Khuzestan Steel Company",
+        "Middle East Eye",
+        "Mobarakeh Steel Company",
+        "Natanz",
+        "President of the United States",
+        "Safety warning",
+        "Strike on Dimona",
+        "Telegram",
+        "United States",
+        "War Crime",
+        "War of Aggression",
+        "War on Iran",
+        "Water production plant",
+        "X",
+        "X (social media)",
+        "civilian sites",
+        "civilians",
+        "dirty nuclear bomb",
+        "industrial sites",
+        "nuclear issue",
+        "nuclear sites",
+        "projectile",
+        "world"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.319
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.329
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.316
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.388
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.235
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.453
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.388
+        }
+      ]
+    },
+    {
+      "cluster_id": 25,
+      "post_count": 8,
+      "summary": "Yemen's Iran-aligned Houthis warned they are prepared to intervene militarily in support of Iran and to disrupt shipping in the Red Sea, including possibly closing the Bab al-Mandab Strait, if the United States, Israel or other countries escalate attacks on Iran or use the Red Sea to launch strikes.",
+      "corroboration": 0.857,
+      "trajectory": "stable",
+      "confidence": 0.817,
+      "temporal_start": "2026-03-27T09:34:33.264000+00:00",
+      "temporal_end": "2026-03-27T23:55:38.209000+00:00",
+      "entities": [
+        "Al Jazeera",
+        "Bab al-Mandeb Strait",
+        "Benjamin Netanyahu",
+        "BigEarthData.ai",
+        "CNN",
+        "Donald Trump",
+        "Houthi attacks on Saudi Arabia",
+        "Houthis",
+        "Iran",
+        "Iran War",
+        "Israel",
+        "Mahmoud Masnuri",
+        "Red Sea",
+        "Reuters",
+        "Saudi Arabia",
+        "US-Israeli war on Iran",
+        "United States",
+        "Yemen",
+        "war"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.504
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.365
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.36
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.387
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.303
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.611
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.354
+        }
+      ]
+    },
+    {
+      "cluster_id": 26,
+      "post_count": 7,
+      "summary": "The posts report that Iran and Iran-aligned Houthi forces are threatening or disrupting key maritime chokepoints\u2014the Strait of Hormuz and a Red Sea passage\u2014causing ship turnarounds, Saudi rerouting of crude to Red Sea ports, and heightened concerns about global oil supply and prices.",
+      "corroboration": 0.854,
+      "trajectory": "declining",
+      "confidence": 0.727,
+      "temporal_start": "2026-03-05T12:26:45.741000+00:00",
+      "temporal_end": "2026-03-27T23:57:20.123000+00:00",
+      "entities": [
+        "Bloomberg",
+        "COSCO Shipping",
+        "COSCO-linked container ships",
+        "China",
+        "Donald Trump",
+        "Global markets",
+        "Houthis",
+        "India",
+        "Iran",
+        "Iran war",
+        "Persian Gulf",
+        "Politico",
+        "Red Sea",
+        "Russia",
+        "Russian oil",
+        "Saudi Arabia",
+        "Scott Bessent",
+        "Strait of Hormuz",
+        "United States",
+        "United States Department of the Treasury",
+        "Yemen"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.672
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.565
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.497
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.428
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.451
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.626
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.365
+        }
+      ]
+    },
+    {
+      "cluster_id": 27,
+      "post_count": 4,
+      "summary": "The posts report that Houthi forces have threatened to close the Bab al\u2011Mandeb/Red Sea shipping route in response to escalations involving Iran and its adversaries, a move that could disrupt global energy supplies and container shipping and compound risks from conflicts affecting the Strait of Hormuz and other regional sea lanes.",
+      "corroboration": 0.503,
+      "trajectory": "stable",
+      "confidence": 0.572,
+      "temporal_start": "2026-03-26T16:18:26.050000+00:00",
+      "temporal_end": "2026-03-27T23:46:53.601000+00:00",
+      "entities": [
+        "Attack on Iran",
+        "Bab al-Mandeb Strait",
+        "Conflict in Ethiopia",
+        "Ethiopia",
+        "Ground invasion",
+        "Gulf of Aden",
+        "Horn of Africa",
+        "Houthis",
+        "Iran",
+        "Iran War",
+        "Israel",
+        "LNG",
+        "Northern Iraq",
+        "Politico",
+        "Red Sea",
+        "Strait of Hormuz",
+        "United States",
+        "War in Iran",
+        "Yemen",
+        "YouTube",
+        "proxy fighter coalition"
+      ],
+      "relevance": [
+        {
+          "concern": "hormuz_shipping",
+          "score": 0.618
+        },
+        {
+          "concern": "oil_price_volatility",
+          "score": 0.461
+        },
+        {
+          "concern": "sanctions_risk",
+          "score": 0.434
+        },
+        {
+          "concern": "personnel_safety",
+          "score": 0.4
+        },
+        {
+          "concern": "gas_supply_stability",
+          "score": 0.411
+        },
+        {
+          "concern": "proxy_conflict_spread",
+          "score": 0.581
+        },
+        {
+          "concern": "nuclear_escalation",
+          "score": 0.357
+        }
+      ]
+    }
+  ],
+  "entity_network": [
+    {
+      "entity_a": "Iran",
+      "entity_b": "United States",
+      "weight": 96
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Israel",
+      "weight": 72
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "Iran",
+      "weight": 63
+    },
+    {
+      "entity_a": "Israel",
+      "entity_b": "United States",
+      "weight": 48
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Strait of Hormuz",
+      "weight": 33
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "United States",
+      "weight": 24
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "Strait of Hormuz",
+      "weight": 17
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Russia",
+      "weight": 17
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Iran War",
+      "weight": 15
+    },
+    {
+      "entity_a": "Russia",
+      "entity_b": "United States",
+      "weight": 15
+    },
+    {
+      "entity_a": "Houthis",
+      "entity_b": "Iran",
+      "weight": 15
+    },
+    {
+      "entity_a": "Strait of Hormuz",
+      "entity_b": "United States",
+      "weight": 14
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "War on Iran",
+      "weight": 13
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Iran war",
+      "weight": 13
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "US military",
+      "weight": 13
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "Israel",
+      "weight": 13
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Middle East",
+      "weight": 13
+    },
+    {
+      "entity_a": "Benjamin Netanyahu",
+      "entity_b": "Iran",
+      "weight": 11
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Lebanon",
+      "weight": 11
+    },
+    {
+      "entity_a": "IRGC",
+      "entity_b": "Iran",
+      "weight": 10
+    },
+    {
+      "entity_a": "Houthis",
+      "entity_b": "Israel",
+      "weight": 10
+    },
+    {
+      "entity_a": "Houthis",
+      "entity_b": "United States",
+      "weight": 10
+    },
+    {
+      "entity_a": "Hezbollah",
+      "entity_b": "Iran",
+      "weight": 10
+    },
+    {
+      "entity_a": "Hezbollah",
+      "entity_b": "Israel",
+      "weight": 10
+    },
+    {
+      "entity_a": "Bloomberg",
+      "entity_b": "Iran",
+      "weight": 10
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Tehran",
+      "weight": 9
+    },
+    {
+      "entity_a": "Israel",
+      "entity_b": "Lebanon",
+      "weight": 9
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "JCPOA",
+      "weight": 9
+    },
+    {
+      "entity_a": "US military",
+      "entity_b": "United States",
+      "weight": 8
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "Russia",
+      "weight": 8
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Ukraine",
+      "weight": 8
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Red Sea",
+      "weight": 8
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Saudi Arabia",
+      "weight": 8
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Jeffrey Epstein",
+      "weight": 7
+    },
+    {
+      "entity_a": "Israel",
+      "entity_b": "Strait of Hormuz",
+      "weight": 7
+    },
+    {
+      "entity_a": "Israel",
+      "entity_b": "Russia",
+      "weight": 7
+    },
+    {
+      "entity_a": "Russia",
+      "entity_b": "Ukraine",
+      "weight": 7
+    },
+    {
+      "entity_a": "Ukraine",
+      "entity_b": "United States",
+      "weight": 7
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Reuters",
+      "weight": 7
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "Yemen",
+      "weight": 7
+    },
+    {
+      "entity_a": "Middle East",
+      "entity_b": "United States",
+      "weight": 7
+    },
+    {
+      "entity_a": "Al Jazeera",
+      "entity_b": "Iran",
+      "weight": 7
+    },
+    {
+      "entity_a": "Benjamin Netanyahu",
+      "entity_b": "Donald Trump",
+      "weight": 7
+    },
+    {
+      "entity_a": "Iran",
+      "entity_b": "War with Iran",
+      "weight": 6
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "Jeffrey Epstein",
+      "weight": 6
+    },
+    {
+      "entity_a": "Donald Trump",
+      "entity_b": "War on Iran",
+      "weight": 6
+    },
+    {
+      "entity_a": "United States",
+      "entity_b": "War on Iran",
+      "weight": 6
+    },
+    {
+      "entity_a": "Benjamin Netanyahu",
+      "entity_b": "Israel",
+      "weight": 6
+    },
+    {
+      "entity_a": "Benjamin Netanyahu",
+      "entity_b": "United States",
+      "weight": 6
+    },
+    {
+      "entity_a": "IRGC",
+      "entity_b": "United States",
+      "weight": 6
+    }
+  ],
+  "actor_network": [
+    {
+      "actor": "Donald Trump",
+      "target": "Iran",
+      "actions": {
+        "end": 1,
+        "wage": 3,
+        "attack": 3,
+        "unique": 1,
+        "result": 1,
+        "cancel": 1,
+        "bomb": 1,
+        "remove": 1,
+        "back_down": 1,
+        "hope": 1,
+        "state": 1,
+        "negotiate": 1,
+        "fragment": 1,
+        "accused": 1,
+        "threaten": 3,
+        "set": 1,
+        "claim": 3,
+        "demand": 1,
+        "weigh": 1,
+        "criticize": 1,
+        "demolish": 1,
+        "fail": 1,
+        "aggress": 1
+      },
+      "total_weight": 31
+    },
+    {
+      "actor": "United States",
+      "target": "Iran",
+      "actions": {
+        "frame": 1,
+        "use": 2,
+        "consume": 1,
+        "attack": 3,
+        "expect": 1,
+        "wage": 1,
+        "fight": 1,
+        "control": 1,
+        "lack": 1,
+        "cause": 1,
+        "exploit": 1,
+        "pay": 2,
+        "bomb": 1,
+        "damage": 1,
+        "seek": 1,
+        "strike": 1
+      },
+      "total_weight": 20
+    },
+    {
+      "actor": "Israel",
+      "target": "Iran",
+      "actions": {
+        "frame": 1,
+        "attack": 3,
+        "escalate": 1,
+        "wage": 1,
+        "kill": 1,
+        "damage": 1,
+        "strike": 1
+      },
+      "total_weight": 9
+    },
+    {
+      "actor": "Iran",
+      "target": "Israel",
+      "actions": {
+        "fire": 1,
+        "retaliate": 1,
+        "threaten": 2,
+        "propagate": 1,
+        "claim": 1,
+        "avoid": 1,
+        "strike": 1,
+        "equate": 1
+      },
+      "total_weight": 9
+    },
+    {
+      "actor": "Iran",
+      "target": "United States",
+      "actions": {
+        "kill": 1,
+        "reject": 1,
+        "rely": 1,
+        "pressure": 1,
+        "threaten": 1,
+        "seek": 1,
+        "fear": 1
+      },
+      "total_weight": 7
+    },
+    {
+      "actor": "Israel",
+      "target": "Lebanon",
+      "actions": {
+        "move": 1,
+        "kill": 1,
+        "deploy": 1,
+        "cause": 1,
+        "cease": 1
+      },
+      "total_weight": 5
+    },
+    {
+      "actor": "Iran",
+      "target": "Hezbollah",
+      "actions": {
+        "back": 1,
+        "fund": 1,
+        "support": 3
+      },
+      "total_weight": 5
+    },
+    {
+      "actor": "IRGC",
+      "target": "United States",
+      "actions": {
+        "threaten": 1,
+        "attack": 2,
+        "believe": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "Russia",
+      "actions": {
+        "ease": 2,
+        "remove": 1,
+        "help": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Houthis",
+      "target": "Iran",
+      "actions": {
+        "intervene": 1,
+        "align": 1,
+        "proxy": 1,
+        "prepare": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Iran",
+      "target": "US military",
+      "actions": {
+        "attack": 1,
+        "injure": 1,
+        "kill": 1,
+        "demand": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Hezbollah",
+      "target": "Israel",
+      "actions": {
+        "attack": 2,
+        "launch": 2
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Iran",
+      "target": "Strait of Hormuz",
+      "actions": {
+        "secure": 1,
+        "threaten": 1,
+        "tighten": 1,
+        "block": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "Iran",
+      "target": "Iranian population",
+      "actions": {
+        "increase": 1,
+        "deploy": 1,
+        "organize": 1,
+        "aim": 1
+      },
+      "total_weight": 4
+    },
+    {
+      "actor": "IRGC",
+      "target": "Israel",
+      "actions": {
+        "threaten": 1,
+        "attack": 2
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "Iran",
+      "target": "United States military bases",
+      "actions": {
+        "strike": 2,
+        "punish": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "Houthis",
+      "target": "Bab al-Mandeb Strait",
+      "actions": {
+        "threaten": 1,
+        "attack": 1,
+        "close": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "Iran",
+      "target": "oil",
+      "actions": {
+        "ship": 1,
+        "increase": 1,
+        "sell": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "JCPOA",
+      "actions": {
+        "terminate": 1,
+        "destroy": 1,
+        "prevent": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "United States",
+      "target": "Russia",
+      "actions": {
+        "push": 1,
+        "prevent": 1,
+        "waive": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "IRGC",
+      "target": "US military",
+      "actions": {
+        "strike": 1,
+        "deploy": 1,
+        "cause": 1
+      },
+      "total_weight": 3
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "Americans",
+      "actions": {
+        "cost": 1,
+        "redirect": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "oil",
+      "actions": {
+        "rule": 1,
+        "face": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "United States",
+      "target": "Tomahawk cruise missile",
+      "actions": {
+        "expended": 1,
+        "replace": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Marco Rubio",
+      "target": "G7",
+      "actions": {
+        "inform": 1,
+        "tell": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran",
+      "target": "everything",
+      "actions": {
+        "launch": 1,
+        "lack": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Russia",
+      "target": "Ukraine",
+      "actions": {
+        "attack": 1,
+        "invaded": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "Cuba",
+      "actions": {
+        "threaten": 1,
+        "retract": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Handala Hack Team",
+      "target": "Kash Patel",
+      "actions": {
+        "breach": 1,
+        "publish": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Israel",
+      "target": "United States",
+      "actions": {
+        "coordinate": 1,
+        "influence": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Ukraine",
+      "target": "Russia",
+      "actions": {
+        "retaliate": 1,
+        "degrade": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "IRGC",
+      "target": "Americans",
+      "actions": {
+        "kill": 1,
+        "threaten": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "experts",
+      "target": "BLU-91/B",
+      "actions": {
+        "identify": 1,
+        "released": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "sanctions",
+      "actions": {
+        "lift": 2
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "China",
+      "target": "oil",
+      "actions": {
+        "import": 2
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran War",
+      "target": "Renewable Energy Transition",
+      "actions": {
+        "reveal": 2
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Russia",
+      "target": "Iran",
+      "actions": {
+        "share": 1,
+        "ship": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "United States and Israel",
+      "target": "Iran",
+      "actions": {
+        "escalate": 1,
+        "launch": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Houthis",
+      "target": "shipping",
+      "actions": {
+        "disrupt": 1,
+        "attack": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "IRGC",
+      "target": "children",
+      "actions": {
+        "allow": 1,
+        "lower": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "Israel",
+      "actions": {
+        "protest": 1,
+        "start": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "BBC",
+      "target": "Donald Trump",
+      "actions": {
+        "warn": 1,
+        "label": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran",
+      "target": "oil facilities",
+      "actions": {
+        "possess": 1,
+        "target": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran",
+      "target": "Hamas",
+      "actions": {
+        "fund": 1,
+        "support": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran-linked hackers",
+      "target": "Kash Patel",
+      "actions": {
+        "breach": 1,
+        "publish": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Donald Trump",
+      "target": "Barack Obama",
+      "actions": {
+        "criticize": 1,
+        "spite": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "JCPOA",
+      "target": "Iran",
+      "actions": {
+        "concede": 1,
+        "give": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "Iran",
+      "target": "Bushehr",
+      "actions": {
+        "hit": 1,
+        "claim": 1
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "United States",
+      "target": "Taiwan",
+      "actions": {
+        "expend": 2
+      },
+      "total_weight": 2
+    },
+    {
+      "actor": "US military",
+      "target": "BGM-109 Tomahawk",
+      "actions": {
+        "launch": 1,
+        "deplete": 1
+      },
+      "total_weight": 2
+    }
+  ],
+  "association_rules": [
+    {
+      "antecedents": "entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.1509433962264151,
+      "support": 0.045283018867924525,
+      "confidence": 0.7058823529411764,
+      "lift": 4.6764705882352935,
+      "representativity": 1.0,
+      "leverage": 0.03559985760056959,
+      "conviction": 2.8867924528301883,
+      "zhangs_metric": 0.84005376344086,
+      "jaccard": 0.2666666666666666,
+      "certainty": 0.65359477124183,
+      "kulczynski": 0.5029411764705882
+    },
+    {
+      "antecedents": "entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.13962264150943396,
+      "support": 0.04150943396226415,
+      "confidence": 0.6470588235294117,
+      "lift": 4.634340222575516,
+      "representativity": 1.0,
+      "leverage": 0.03255250978996084,
+      "conviction": 2.4377358490566032,
+      "zhangs_metric": 0.8379765395894428,
+      "jaccard": 0.25581395348837205,
+      "certainty": 0.5897832817337461,
+      "kulczynski": 0.47217806041335453
+    },
+    {
+      "antecedents": "entity:Iran, entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.1509433962264151,
+      "support": 0.04150943396226415,
+      "confidence": 0.6875,
+      "lift": 4.5546875,
+      "representativity": 1.0,
+      "leverage": 0.032395870416518334,
+      "conviction": 2.716981132075472,
+      "zhangs_metric": 0.8305951077035415,
+      "jaccard": 0.2444444444444444,
+      "certainty": 0.6319444444444444,
+      "kulczynski": 0.48125
+    },
+    {
+      "antecedents": "entity:United States, escalation:escalatory, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.1509433962264151,
+      "support": 0.04150943396226415,
+      "confidence": 0.6875,
+      "lift": 4.5546875,
+      "representativity": 1.0,
+      "leverage": 0.032395870416518334,
+      "conviction": 2.716981132075472,
+      "zhangs_metric": 0.8305951077035415,
+      "jaccard": 0.2444444444444444,
+      "certainty": 0.6319444444444444,
+      "kulczynski": 0.48125
+    },
+    {
+      "antecedents": "entity:Iran, entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.13962264150943396,
+      "support": 0.03773584905660377,
+      "confidence": 0.625,
+      "lift": 4.476351351351352,
+      "representativity": 1.0,
+      "leverage": 0.02930580277678889,
+      "conviction": 2.2943396226415094,
+      "zhangs_metric": 0.8265060240963854,
+      "jaccard": 0.2325581395348837,
+      "certainty": 0.5641447368421053,
+      "kulczynski": 0.44763513513513514
+    },
+    {
+      "antecedents": "entity:Iran, entity:United States, escalation:escalatory, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Israel",
+      "antecedent support": 0.05660377358490566,
+      "consequent support": 0.1509433962264151,
+      "support": 0.03773584905660377,
+      "confidence": 0.6666666666666666,
+      "lift": 4.416666666666667,
+      "representativity": 1.0,
+      "leverage": 0.029191883232467068,
+      "conviction": 2.5471698113207544,
+      "zhangs_metric": 0.82,
+      "jaccard": 0.22222222222222218,
+      "certainty": 0.6074074074074074,
+      "kulczynski": 0.4583333333333333
+    },
+    {
+      "antecedents": "entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Iran, entity:Israel",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.1471698113207547,
+      "support": 0.04150943396226415,
+      "confidence": 0.6470588235294117,
+      "lift": 4.396681749622926,
+      "representativity": 1.0,
+      "leverage": 0.03206835172659309,
+      "conviction": 2.4163522012578613,
+      "zhangs_metric": 0.8255131964809385,
+      "jaccard": 0.2444444444444444,
+      "certainty": 0.586153045288912,
+      "kulczynski": 0.46455505279034687
+    },
+    {
+      "antecedents": "entity:United States, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Iran, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.13584905660377358,
+      "support": 0.03773584905660377,
+      "confidence": 0.5882352941176471,
+      "lift": 4.330065359477125,
+      "representativity": 1.0,
+      "leverage": 0.029021003915984334,
+      "conviction": 2.0986522911051213,
+      "zhangs_metric": 0.8217741935483871,
+      "jaccard": 0.2325581395348837,
+      "certainty": 0.5235037246339584,
+      "kulczynski": 0.43300653594771243
+    },
+    {
+      "antecedents": "entity:United States, escalation:escalatory, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Iran, entity:Israel",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.1471698113207547,
+      "support": 0.03773584905660377,
+      "confidence": 0.625,
+      "lift": 4.246794871794872,
+      "representativity": 1.0,
+      "leverage": 0.0288501245995016,
+      "conviction": 2.2742138364779874,
+      "zhangs_metric": 0.8136546184738954,
+      "jaccard": 0.22222222222222218,
+      "certainty": 0.5602876106194691,
+      "kulczynski": 0.4407051282051282
+    },
+    {
+      "antecedents": "entity:Hezbollah",
+      "consequents": "entity:Iran, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.23773584905660378,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 4.2063492063492065,
+      "representativity": 1.0,
+      "leverage": 0.028764684941260235,
+      "conviction": null,
+      "zhangs_metric": 0.7921568627450981,
+      "jaccard": 0.15873015873015872,
+      "certainty": 1.0,
+      "kulczynski": 0.5793650793650793
+    },
+    {
+      "antecedents": "entity:Hezbollah, entity:Iran",
+      "consequents": "entity:Israel, escalation:escalatory",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.24150943396226415,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 4.140625,
+      "representativity": 1.0,
+      "leverage": 0.028622285510857957,
+      "conviction": null,
+      "zhangs_metric": 0.7882352941176471,
+      "jaccard": 0.15625,
+      "certainty": 1.0,
+      "kulczynski": 0.578125
+    },
+    {
+      "antecedents": "entity:Hezbollah",
+      "consequents": "entity:Israel, escalation:escalatory",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.24150943396226415,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 4.140625,
+      "representativity": 1.0,
+      "leverage": 0.028622285510857957,
+      "conviction": null,
+      "zhangs_metric": 0.7882352941176471,
+      "jaccard": 0.15625,
+      "certainty": 1.0,
+      "kulczynski": 0.578125
+    },
+    {
+      "antecedents": "entity:Houthis, entity:Iran",
+      "consequents": "entity:Israel, escalation:escalatory, urgency:developing",
+      "antecedent support": 0.05660377358490566,
+      "consequent support": 0.13584905660377358,
+      "support": 0.03018867924528302,
+      "confidence": 0.5333333333333333,
+      "lift": 3.925925925925926,
+      "representativity": 1.0,
+      "leverage": 0.022499110003559985,
+      "conviction": 1.8517520215633423,
+      "zhangs_metric": 0.7899999999999999,
+      "jaccard": 0.18604651162790695,
+      "certainty": 0.45997088791848617,
+      "kulczynski": 0.37777777777777777
+    },
+    {
+      "antecedents": "entity:Houthis, entity:Iran",
+      "consequents": "content:fact_claim, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.05660377358490566,
+      "consequent support": 0.13962264150943396,
+      "support": 0.03018867924528302,
+      "confidence": 0.5333333333333333,
+      "lift": 3.81981981981982,
+      "representativity": 1.0,
+      "leverage": 0.02228551085795657,
+      "conviction": 1.84366576819407,
+      "zhangs_metric": 0.7825,
+      "jaccard": 0.1818181818181818,
+      "certainty": 0.45760233918128657,
+      "kulczynski": 0.3747747747747748
+    },
+    {
+      "antecedents": "entity:Israel, urgency:breaking",
+      "consequents": "content:fact_claim, entity:United States, escalation:escalatory",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.16981132075471697,
+      "support": 0.04150943396226415,
+      "confidence": 0.6470588235294117,
+      "lift": 3.810457516339869,
+      "representativity": 1.0,
+      "leverage": 0.030615877536489852,
+      "conviction": 2.3522012578616347,
+      "zhangs_metric": 0.7881231671554252,
+      "jaccard": 0.2156862745098039,
+      "certainty": 0.5748663101604278,
+      "kulczynski": 0.4457516339869281
+    },
+    {
+      "antecedents": "entity:Israel, urgency:breaking",
+      "consequents": "content:fact_claim, entity:United States",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.18867924528301888,
+      "support": 0.045283018867924525,
+      "confidence": 0.7058823529411764,
+      "lift": 3.741176470588235,
+      "representativity": 1.0,
+      "leverage": 0.033179067283730865,
+      "conviction": 2.7584905660377355,
+      "zhangs_metric": 0.7829301075268817,
+      "jaccard": 0.21818181818181814,
+      "certainty": 0.6374829001367989,
+      "kulczynski": 0.4729411764705882
+    },
+    {
+      "antecedents": "entity:Houthis",
+      "consequents": "entity:Israel, escalation:escalatory, urgency:developing",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.13584905660377358,
+      "support": 0.03018867924528302,
+      "confidence": 0.5,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.021986472054111784,
+      "conviction": 1.728301886792453,
+      "zhangs_metric": 0.7751004016064257,
+      "jaccard": 0.1818181818181818,
+      "certainty": 0.4213973799126638,
+      "kulczynski": 0.3611111111111111
+    },
+    {
+      "antecedents": "entity:Houthis",
+      "consequents": "content:fact_claim, entity:Iran, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.13584905660377358,
+      "support": 0.03018867924528302,
+      "confidence": 0.5,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.021986472054111784,
+      "conviction": 1.728301886792453,
+      "zhangs_metric": 0.7751004016064257,
+      "jaccard": 0.1818181818181818,
+      "certainty": 0.4213973799126638,
+      "kulczynski": 0.3611111111111111
+    },
+    {
+      "antecedents": "entity:Hezbollah",
+      "consequents": "entity:Iran, entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27169811320754716,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.02748309006763973,
+      "conviction": null,
+      "zhangs_metric": 0.7568627450980392,
+      "jaccard": 0.1388888888888889,
+      "certainty": 1.0,
+      "kulczynski": 0.5694444444444444
+    },
+    {
+      "antecedents": "entity:Iran, entity:Israel, urgency:breaking",
+      "consequents": "content:fact_claim, entity:United States, escalation:escalatory",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.16981132075471697,
+      "support": 0.03773584905660377,
+      "confidence": 0.625,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.02748309006763973,
+      "conviction": 2.2138364779874213,
+      "zhangs_metric": 0.7751004016064257,
+      "jaccard": 0.196078431372549,
+      "certainty": 0.5482954545454546,
+      "kulczynski": 0.4236111111111111
+    },
+    {
+      "antecedents": "entity:Hezbollah, escalation:escalatory",
+      "consequents": "entity:Iran, entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27169811320754716,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.02748309006763973,
+      "conviction": null,
+      "zhangs_metric": 0.7568627450980392,
+      "jaccard": 0.1388888888888889,
+      "certainty": 1.0,
+      "kulczynski": 0.5694444444444444
+    },
+    {
+      "antecedents": "entity:Houthis",
+      "consequents": "entity:Iran, entity:Israel, escalation:escalatory, urgency:developing",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.13584905660377358,
+      "support": 0.03018867924528302,
+      "confidence": 0.5,
+      "lift": 3.680555555555556,
+      "representativity": 1.0,
+      "leverage": 0.021986472054111784,
+      "conviction": 1.728301886792453,
+      "zhangs_metric": 0.7751004016064257,
+      "jaccard": 0.1818181818181818,
+      "certainty": 0.4213973799126638,
+      "kulczynski": 0.3611111111111111
+    },
+    {
+      "antecedents": "entity:Iran, entity:Israel, urgency:breaking",
+      "consequents": "content:fact_claim, entity:United States",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.18867924528301888,
+      "support": 0.04150943396226415,
+      "confidence": 0.6875,
+      "lift": 3.64375,
+      "representativity": 1.0,
+      "leverage": 0.030117479530081877,
+      "conviction": 2.59622641509434,
+      "zhangs_metric": 0.7721796276013143,
+      "jaccard": 0.19999999999999998,
+      "certainty": 0.6148255813953488,
+      "kulczynski": 0.45375
+    },
+    {
+      "antecedents": "entity:Israel, escalation:escalatory, urgency:breaking",
+      "consequents": "content:fact_claim, entity:United States",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.18867924528301888,
+      "support": 0.04150943396226415,
+      "confidence": 0.6875,
+      "lift": 3.64375,
+      "representativity": 1.0,
+      "leverage": 0.030117479530081877,
+      "conviction": 2.59622641509434,
+      "zhangs_metric": 0.7721796276013143,
+      "jaccard": 0.19999999999999998,
+      "certainty": 0.6148255813953488,
+      "kulczynski": 0.45375
+    },
+    {
+      "antecedents": "entity:Hezbollah, entity:Iran",
+      "consequents": "entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27547169811320754,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.6301369863013697,
+      "representativity": 1.0,
+      "leverage": 0.02734069063723745,
+      "conviction": null,
+      "zhangs_metric": 0.7529411764705882,
+      "jaccard": 0.136986301369863,
+      "certainty": 1.0,
+      "kulczynski": 0.5684931506849316
+    },
+    {
+      "antecedents": "entity:Hezbollah, entity:Iran, escalation:escalatory",
+      "consequents": "entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27547169811320754,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.6301369863013697,
+      "representativity": 1.0,
+      "leverage": 0.02734069063723745,
+      "conviction": null,
+      "zhangs_metric": 0.7529411764705882,
+      "jaccard": 0.136986301369863,
+      "certainty": 1.0,
+      "kulczynski": 0.5684931506849316
+    },
+    {
+      "antecedents": "entity:Hezbollah, escalation:escalatory",
+      "consequents": "entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27547169811320754,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.6301369863013697,
+      "representativity": 1.0,
+      "leverage": 0.02734069063723745,
+      "conviction": null,
+      "zhangs_metric": 0.7529411764705882,
+      "jaccard": 0.136986301369863,
+      "certainty": 1.0,
+      "kulczynski": 0.5684931506849316
+    },
+    {
+      "antecedents": "entity:Hezbollah",
+      "consequents": "entity:Israel",
+      "antecedent support": 0.03773584905660377,
+      "consequent support": 0.27547169811320754,
+      "support": 0.03773584905660377,
+      "confidence": 1.0,
+      "lift": 3.6301369863013697,
+      "representativity": 1.0,
+      "leverage": 0.02734069063723745,
+      "conviction": null,
+      "zhangs_metric": 0.7529411764705882,
+      "jaccard": 0.136986301369863,
+      "certainty": 1.0,
+      "kulczynski": 0.5684931506849316
+    },
+    {
+      "antecedents": "entity:Israel, urgency:breaking",
+      "consequents": "content:fact_claim, entity:Iran, entity:United States, escalation:escalatory",
+      "antecedent support": 0.06415094339622641,
+      "consequent support": 0.16226415094339622,
+      "support": 0.03773584905660377,
+      "confidence": 0.5882352941176471,
+      "lift": 3.625170998632011,
+      "representativity": 1.0,
+      "leverage": 0.027326450694197223,
+      "conviction": 2.034501347708895,
+      "zhangs_metric": 0.7737903225806452,
+      "jaccard": 0.19999999999999998,
+      "certainty": 0.5084790673025967,
+      "kulczynski": 0.4103967168262654
+    },
+    {
+      "antecedents": "entity:Houthis",
+      "consequents": "content:fact_claim, entity:Israel, escalation:escalatory",
+      "antecedent support": 0.06037735849056604,
+      "consequent support": 0.13962264150943396,
+      "support": 0.03018867924528302,
+      "confidence": 0.5,
+      "lift": 3.581081081081081,
+      "representativity": 1.0,
+      "leverage": 0.021758632965468136,
+      "conviction": 1.7207547169811321,
+      "zhangs_metric": 0.7670682730923694,
+      "jaccard": 0.17777777777777776,
+      "certainty": 0.41885964912280704,
+      "kulczynski": 0.3581081081081081
+    }
+  ],
+  "precursors": [
+    {
+      "entity": "Iran",
+      "lag_hours": 72,
+      "precision": 0.792
+    },
+    {
+      "entity": "Iran",
+      "lag_hours": 24,
+      "precision": 0.792
+    },
+    {
+      "entity": "Iran",
+      "lag_hours": 48,
+      "precision": 0.708
+    },
+    {
+      "entity": "United States",
+      "lag_hours": 24,
+      "precision": 0.625
+    },
+    {
+      "entity": "Israel",
+      "lag_hours": 24,
+      "precision": 0.542
+    },
+    {
+      "entity": "Israel",
+      "lag_hours": 48,
+      "precision": 0.458
+    },
+    {
+      "entity": "United States",
+      "lag_hours": 48,
+      "precision": 0.458
+    },
+    {
+      "entity": "Israel",
+      "lag_hours": 72,
+      "precision": 0.458
+    },
+    {
+      "entity": "United States",
+      "lag_hours": 72,
+      "precision": 0.417
+    },
+    {
+      "entity": "Donald Trump",
+      "lag_hours": 24,
+      "precision": 0.417
+    },
+    {
+      "entity": "Donald Trump",
+      "lag_hours": 72,
+      "precision": 0.375
+    },
+    {
+      "entity": "Donald Trump",
+      "lag_hours": 48,
+      "precision": 0.375
+    },
+    {
+      "entity": "Strait of Hormuz",
+      "lag_hours": 48,
+      "precision": 0.333
+    },
+    {
+      "entity": "Strait of Hormuz",
+      "lag_hours": 24,
+      "precision": 0.333
+    },
+    {
+      "entity": "Russia",
+      "lag_hours": 24,
+      "precision": 0.292
+    },
+    {
+      "entity": "IRGC",
+      "lag_hours": 72,
+      "precision": 0.292
+    },
+    {
+      "entity": "Tehran",
+      "lag_hours": 24,
+      "precision": 0.25
+    },
+    {
+      "entity": "Strait of Hormuz",
+      "lag_hours": 72,
+      "precision": 0.25
+    },
+    {
+      "entity": "IRGC",
+      "lag_hours": 24,
+      "precision": 0.25
+    },
+    {
+      "entity": "War on Iran",
+      "lag_hours": 24,
+      "precision": 0.25
+    },
+    {
+      "entity": "Ukraine",
+      "lag_hours": 24,
+      "precision": 0.208
+    },
+    {
+      "entity": "Benjamin Netanyahu",
+      "lag_hours": 48,
+      "precision": 0.208
+    },
+    {
+      "entity": "Russia",
+      "lag_hours": 48,
+      "precision": 0.208
+    },
+    {
+      "entity": "IRGC",
+      "lag_hours": 48,
+      "precision": 0.208
+    },
+    {
+      "entity": "US military",
+      "lag_hours": 24,
+      "precision": 0.208
+    },
+    {
+      "entity": "War on Iran",
+      "lag_hours": 48,
+      "precision": 0.208
+    },
+    {
+      "entity": "Lebanon",
+      "lag_hours": 24,
+      "precision": 0.208
+    },
+    {
+      "entity": "Middle East",
+      "lag_hours": 24,
+      "precision": 0.208
+    },
+    {
+      "entity": "Epstein War",
+      "lag_hours": 24,
+      "precision": 0.208
+    },
+    {
+      "entity": "Iran war",
+      "lag_hours": 48,
+      "precision": 0.167
+    }
+  ]
+}
