@@ -6,156 +6,251 @@
 
 ## 1. Problem Understanding & Breakdown
 
-### The Brief
+### The Core Misconception to Avoid
 
-An energy company — TotalEnergies — needs geopolitical situational awareness around the Iran conflict. Open-source intelligence (OSINT) from social media can surface signals before they hit traditional news wires: troop movements reported by local journalists, sanctions chatter from policy analysts, shipping disruption rumours from maritime watchers. The task: build a pipeline that ingests this raw signal from Bluesky, separates signal from noise, extracts structured intelligence, and presents it in a form that a board-level audience can act on.
+A naive interpretation of this problem would be: use social media data to predict market movements such as whether oil prices will rise or fall.
 
-### Decomposition
+That is not the goal. It would be unreliable, high-risk, and misaligned with how large energy companies actually operate. Social media is not ground truth, and this system should not be positioned as a forecasting or trading engine.
 
-I broke the problem into five discrete stages, each with a clear contract boundary:
+### The Actual Problem
 
-1. **Ingestion** — Pull posts from Bluesky's AT Protocol `searchPosts` API using themed keyword queries across five risk dimensions (military/conflict, energy/shipping, sanctions/diplomacy, proxy/regional, market impact) plus a trusted-domain lane scoped to 15 vetted news outlets. Queries are issued across English, Farsi, and Arabic. Target: ~500 unique posts per run.
+Large energy companies operate in high-uncertainty geopolitical environments. Conflict, sanctions, shipping disruption, proxy activity, and energy infrastructure risk can change quickly, and the operational impact often appears before a clean consensus forms in traditional reporting.
 
-2. **Noise Filtering** — Three deterministic tiers (moderation labels → post-level rules → author reliability scoring) that discard spam, ultra-short content, near-duplicates, and low-credibility authors *without* spending LLM tokens.
+These firms already have internal analysts, macro models, and proprietary data. What they often lack is a real-time, structured understanding of emerging narratives and weak signals from open-source intelligence, especially social media.
 
-3. **Per-Post Enrichment (Stage A)** — A single structured LLM call per surviving post extracts named entities, intelligence claims (actor → action → target triples with source quality ratings), and a classification tuple (escalation direction, content type, urgency, confidence).
+This is the gap the system addresses.
 
-4. **Cross-Post Analysis (Stage B)** — Embedding-based event clustering (UMAP + HDBSCAN), temporal escalation tracking, multi-source corroboration scoring, semantic relevance mapping, entity co-occurrence network, association rule mining, actor-target directed graph, and temporal precursor detection.
+### Our Positioning
 
-5. **Presentation (Stage C)** — A read-only Streamlit intelligence briefing dashboard. No LLM-generated recommendations — the system acts as a data-science team providing processed intelligence, not a strategy advisor.
+The system is not a predictor. It is an OSINT intelligence layer that transforms noisy, high-volume social media into structured, digestible situational awareness.
+
+The clearest framing is this:
+
+- Social media is fast and real-time, but noisy.
+- Traditional news is more accurate, but slower.
+- This system operates in the middle ground: it processes fast signals, removes noise, and turns early chatter into analyst-ready context.
+
+In other words, it is the bleeding edge between speed and reliability.
+
+### What We Actually Deliver
+
+The output is not a market prediction such as "oil prices will increase."
+
+The output is an intelligence statement such as: "Mentions of Strait of Hormuz disruption increased sharply in the past 6 hours, driven by maritime analysts and regional journalists, with corroborating discussion across multiple sources."
+
+That distinction matters. We are not giving answers. We are giving structured context. Or more sharply: we give them the dots, their analysts connect them.
+
+### Functional Breakdown of the System
+
+The system performs automated intelligence distillation in five stages:
+
+1. **Data ingestion** - Pull live and recent posts from Bluesky using themed keyword queries across five risk dimensions: military conflict, energy and shipping, sanctions and diplomacy, proxy and regional activity, and market impact. A trusted-domain lane covers vetted news outlets, and queries span English, Farsi, and Arabic.
+
+2. **Noise filtering** - Apply three deterministic layers: moderation label filtering, post-level filtering, and author reliability scoring. This removes spam, repost noise, ultra-short content, and weak-signal accounts before any LLM spend.
+
+3. **Signal extraction** - Run structured per-post enrichment to extract named entities, actor-action-target claims, source quality, escalation direction, urgency, content type, and model confidence.
+
+4. **Cross-post analysis** - Use multiple analysis methods to turn isolated posts into intelligence: event clustering, corroboration scoring, temporal escalation tracking, relevance scoring against TotalEnergies concern vectors, entity co-occurrence analysis, actor-target graph construction, association rule mining, and temporal precursor detection.
+
+5. **Insight aggregation and presentation** - Convert raw OSINT signals into summaries, ranked event clusters, network views, trend indicators, and dashboard-ready outputs that analysts can review quickly.
 
 ### Key Scoping Decisions
 
 | Decision | Choice | Why |
 |---|---|---|
-| Ingestion API | `searchPosts` (not Jetstream firehose) | Simpler, returns engagement metadata, supports historical queries. Firehose streams hundreds of events/sec — overkill for an MVP. |
-| LLM for filtering | None | Every token spent filtering is a token not spent analysing. Deterministic rules handle noise at zero marginal cost. |
-| Language scope | Multilingual (en, fa, ar) | Farsi and Arabic sources carry higher OSINT value as primary-language reporting. The LLM handles translation implicitly during extraction. |
-| Author reliability | Composite score, hard threshold | Below-threshold authors are dropped. Score breakdown is stored for auditability and threshold tuning. |
-| AI role | Insights, not directives | We present "escalation velocity increased 40% in the last 6 hours." We do not say "TotalEnergies should divest from Qatar." |
+| System role | Intelligence support, not prediction | Keeps the product aligned with board-level risk awareness rather than speculative forecasting. |
+| Ingestion API | `searchPosts` for MVP | Simple historical search with engagement metadata, sufficient for a prototype without firehose complexity. |
+| LLM use | Extraction and structuring, not filtering | Deterministic filters handle noise cheaply; model budget is reserved for higher-value intelligence extraction. |
+| Language scope | Multilingual (`en`, `fa`, `ar`) | Primary-language reporting often surfaces signals before English-language coverage. |
+| AI output | Context, not directives | The system surfaces escalation, corroboration, and relevance. Human analysts remain responsible for operational decisions. |
 
 ---
 
-## 2. Architectural Choices
+## 2. Mapping to TotalEnergies Business Value
 
-### Technology Stack
+### Why This Matters to Energy Companies
 
-| Layer | Choice | Rationale |
-|---|---|---|
-| Language | Python 3.12 | Ecosystem maturity for NLP/data pipelines. Modern type syntax. |
-| Toolchain | uv + ruff + ty (all Astral/Rust) | Fast, modern, zero-config. ty gives type safety without mypy's startup cost. |
-| Bluesky SDK | `atproto` | Official AT Protocol Python SDK. Covers `searchPosts`, `getProfiles`, `getFollowers` with typed responses. |
-| LLM | gpt-4o-mini (extraction), text-embedding-3-small (embeddings) | Cost-effective models sufficient for structured extraction and clustering. ~$0.08–0.10 per full pipeline run. |
-| Storage | SQLite | Zero-dependency, single-file, sufficient for MVP. Tables for posts, authors, enrichments, clusters, relevance scores, and pipeline run metadata. The DB file is intentionally excluded from version control — it is regenerated on each run. |
-| Data models | Pydantic v2 + pydantic-settings | Runtime validation, serialisation, and `.env` config loading in one dependency. Every data boundary has a typed model defined in `models.py`. |
-| Dimensionality reduction | UMAP (1536d → 15d, cosine) | Reduces high-dimensional embedding space before clustering. See § 5 for limitations. |
-| Clustering | sklearn HDBSCAN | Density-based — no need to pre-specify cluster count. Handles noise points naturally. |
-| Pattern mining | mlxtend FP-Growth | Efficient frequent itemset mining over the enrichment transaction database. |
-| Dashboard | Streamlit | Fastest path to an interactive read-only dashboard. No frontend build step. |
+Energy companies are highly sensitive to geopolitical instability, sanctions, shipping disruption, infrastructure threats, and public narrative shifts. TotalEnergies in particular has exposure across the Middle East, LNG infrastructure, shipping lanes, and commodity price volatility tied to Persian Gulf escalation.
 
-### Pipeline Architecture
+The business problem is not lack of information. It is the mismatch between speed and usability:
 
-The pipeline is a sequential orchestrator (`scripts/run_pipeline.py`) that chains six phases with typed intermediate contracts:
+- News is relatively accurate, but slow.
+- Social media is immediate, but chaotic.
+- Analysts can be overwhelmed by volume before they can extract what matters.
 
-```
-Phase 1  searchPosts × 115 queries → [BlueskyPost] → SQLite
-Phase 2  label_filter → post_filter → author_scorer → [filtered posts]
-Phase 3  llm_enrichment (per-post) + entity_resolver → [PostEnrichment] → SQLite
-Phase 4  embed_posts → UMAP → HDBSCAN → cluster_scoring → [EventCluster] → SQLite
-Phase 5  relevance_scoring (cosine sim vs concern vectors) → [TotalEnergiesRelevance]
-Phase 6  entity_network + association_rules + actor_network + sequential_patterns
-         → pipeline_output.json → Streamlit dashboard
-```
+The value of this system is that it closes that gap.
 
-Phases 1–5 persist results to SQLite incrementally (resumable). Phase 3 enrichment is memoised — re-running with `--skip-ingestion` re-uses persisted enrichments and skips all OpenAI calls except for any new posts.
+### Value Proposition
 
-### Analysis Layer — Module-by-Module
+This pipeline augments, not replaces, existing analytical teams by surfacing high-signal intelligence from open-source data.
 
-The analysis folder (`src/social_listen/analysis/`) contains eight modules. Each was designed to answer one discrete intelligence question at zero marginal API cost after Stage A enrichment.
-
-#### `embeddings.py` — Post Vectorisation
-Calls `text-embedding-3-small` on each post's text and maps the result to a 1536-d `float32` numpy array keyed by post URI. This single representation is consumed by both the clustering pipeline and the relevance scoring module, so the embedding cost is paid once.
-
-#### `event_clustering.py` — UMAP + HDBSCAN
-Transforms the 1536-d embedding matrix through UMAP (`n_components=15, metric="cosine", random_state=42`) before running HDBSCAN (`min_cluster_size=3, metric="euclidean"`). UMAP is required because HDBSCAN degrades badly in high-dimensional spaces due to the curse of dimensionality — distances become uniformly large, destroying local density structure. GPT generated a short one-sentence summary per cluster using up to ten representative posts.
-
-#### `cluster_scoring.py` — Corroboration, Trajectory, Confidence
-Three independent scoring passes over each cluster:
-- **Corroboration** — weighted three-factor composite: author diversity (50%, saturation at 5 unique authors), source quality average (30%, drawn from LLM-assigned `SourceQuality` enum), and quality-type diversity bonus (20%, bonus when ≥3 distinct quality levels are present).
-- **Escalation trajectory** — splits the cluster's posts into an early and late temporal half, computes the fraction of escalatory classifications in each half, and emits `rising` / `stable` / `declining` based on the direction and magnitude of the delta (threshold 0.2).
-- **Confidence calibration** — transparent 4-factor composite: 40% corroboration, 30% average LLM extraction confidence, 15% recency (fraction of posts in the last 48 hours), 15% volume (saturation at 10 posts). This is what appears on the dashboard as the "confidence" badge.
-
-#### `entity_resolver.py` — Name Canonicalisation
-A hardcoded alias dictionary (96 canonical entries, ~200 alias variants) resolves common spelling drift before any network analysis. "Trump", "Donald Trump", "D. Trump" all resolve to `Donald Trump`. This was added iteratively after observing that naive string matching in the co-occurrence graph created phantom duplicate nodes (see § 5). Resolved names are backfilled to the database so all downstream modules share the same canonical strings.
-
-#### `relevance_scoring.py` — TotalEnergies Concern Vectors
-Seven concern descriptions (Hormuz shipping disruption, oil price volatility, sanctions risk, personnel safety, gas supply stability, proxy conflict spread, nuclear escalation) are embedded with the same `text-embedding-3-small` model. Cosine similarity between each cluster's summary embedding and each concern embedding determines relevance. The result is a ranked list of concerns per event. This module was designed so that concern vectors are a *configuration input* — swapping in expert-curated vectors requires no code change.
-
-#### `entity_network.py` — Co-Occurrence Graph
-For each enriched post, all pairs of entity names are enumerated (using `combinations(sorted_names, 2)`) and their edge weight incremented. Edges with weight < 2 are discarded. The alphabetical pair sorting ensures that `(Iran, Israel)` and `(Israel, Iran)` are merged. The result is a ranked list of `EntityCooccurrenceEdgeOutput` objects consumed directly by the NetworkX graph panel on the dashboard.
-
-#### `actor_network.py` — Actor-Target Directed Graph
-Aggregates the `IntelligenceClaim` triples (actor, action, target) extracted by Stage A into a directed, labelled multigraph. For each unique (actor, target) pair, all action verbs are counted into a frequency dictionary. Edges with total weight < 2 are suppressed. Output is a ranked list of `ActorTargetRelationshipOutput` objects. This module was added to answer the question that entity co-occurrence cannot: not just *who appears together*, but *who does what to whom*.
-
-#### `association_rules.py` — FP-Growth Pattern Mining
-Constructs a transaction database where each "transaction" is one post's enrichment features: entity names, escalation direction label, content type label, and urgency label (prefixed with their dimension, e.g., `entity:Iran`, `escalation:escalatory`). FP-Growth with `min_support=0.03`, `min_confidence=0.5`, `min_lift=1.2` discovers frequent co-occurrence patterns. Example: `{entity:Hezbollah} → {entity:Iran, entity:Israel, escalation:escalatory}` with confidence=1.0, lift=4.2.
-
-#### `sequential_patterns.py` — Temporal Timeseries & Precursor Detection
-**Entity timeseries**: rolls a 24-hour sliding window over each entity's post appearances, counting frequency per window. Spikes are flagged when a window's count exceeds `mean × 2.0`.
-
-**Precursor detection**: identifies entities that systematically appear in windows *before* an escalation spike (defined as a window where >50% of posts are classified `escalatory`). For each candidate entity, the module tests lag windows of 24h, 48h, and 72h and computes precision = (windows where entity co-occurs with a subsequent spike / total spike windows). This answers the question: "what should we watch for as an early warning signal?"
-
----
-
-## 3. Mapping to TotalEnergies Business Value
-
-### Why This Matters to TotalEnergies
-
-TotalEnergies operates LNG infrastructure in Qatar, has joint ventures across the Middle East, and is exposed to oil price volatility driven by Persian Gulf escalation. Board-level decisions — hedging positions, personnel evacuation timelines, supply chain re-routing — depend on situational awareness that traditional news wires deliver hours late.
+| Problem | Our Solution |
+|---|---|
+| Too much unstructured data | Automated filtering, clustering, and summarisation reduce analyst triage effort. |
+| Hard to identify credible sources | Author reliability scoring and source-quality tagging help separate signal from speculation. |
+| Slow awareness of emerging events | Multilingual ingestion and near-real-time processing surface narratives before they consolidate into news coverage. |
+| Analysts overwhelmed by volume | Clustered event views, network graphs, and ranked relevance outputs provide pre-digested intelligence. |
+| Weak connection to company-specific risk | Concern-vector relevance scoring maps each event to TotalEnergies-specific operational exposure. |
 
 ### How Each Pipeline Stage Delivers Value
 
 | Stage | Business Value |
 |---|---|
-| Themed query ingestion | Coverage across the five risk dimensions that matter to an energy major. |
-| Multilingual ingestion | Farsi and Arabic sources surface primary-language reporting *before* English-language media picks it up. This is where the time advantage lives. |
-| Author reliability scoring | Separates a Reuters correspondent's thread from a random account's speculation. |
-| Structured claim extraction | Converts unstructured text into intelligence atoms: *who* did *what*, *where*, with what *implication*, at what *source quality*. |
-| Event clustering | Groups 270+ posts into ~35 coherent events — reduces analyst cognitive load by an order of magnitude. |
-| Temporal trajectory | Answers "is this getting worse?" with a quantified, auditable signal. |
-| Source corroboration | Answers "should we trust this?" Multiple independent authors filing on the same event boosts corroboration; single-source amplification is explicitly flagged. |
-| Semantic relevance scoring | Maps each event to TotalEnergies-specific concern vectors. The board sees which *of their* risks are currently active, not a generic news feed. |
-| Confidence calibration | Transparent 4-factor score (observable, auditable, not a black-box LLM opinion). Decision-makers can filter by confidence level. |
-| Entity co-occurrence network | Discovers structural relationships across posts — reveals that e.g. IRGC and Hormuz consistently appear together even before any single post makes that link explicit. |
-| Association rule mining | Surfaces statistical patterns: "when Iran + breaking urgency appear together, Israel and escalatory appear in 70% of cases." |
-| Actor-target graph | Identifies most active conflict actors, their targets, and the distribution of action verbs — enables tracking of initiative concentration. |
-| Precursor detection | Provides early-warning signals: entities that appear in the data consistently *before* an escalation spike, enabling proactive rather than reactive decisions. |
+| Themed query ingestion | Covers the risk dimensions that matter to an energy major rather than collecting a generic crisis feed. |
+| Multilingual ingestion | Captures earlier primary-language reporting from regional journalists and analysts. |
+| Author reliability scoring | Distinguishes credible domain voices from rumor-driven or low-quality accounts. |
+| Structured claim extraction | Converts posts into intelligence atoms: who did what to whom, where, and with what source quality. |
+| Event clustering | Compresses hundreds of posts into a manageable set of coherent events. |
+| Temporal trajectory | Quantifies whether a narrative is accelerating, stabilising, or fading. |
+| Corroboration scoring | Shows whether an event is supported by multiple independent sources or driven by a single amplifier. |
+| Relevance scoring | Connects each event to TotalEnergies concerns such as Hormuz disruption, sanctions exposure, or personnel safety. |
+| Entity and actor networks | Reveal persistent relationships and conflict structure that single posts do not show clearly. |
+| Sequential patterns | Surface possible early-warning signals that tend to appear before escalation spikes. |
+
+### Concrete Business Impact
+
+The result is faster situational awareness, better analyst efficiency, and stronger decision confidence. The platform does not replace expert judgement. It improves the speed and structure of the inputs feeding that judgement.
 
 ### Cost Efficiency
 
-At ~$0.08–0.10 per pipeline run, the system can run 50+ times within a $5 prototype budget. Analysis phases 6 (entity network, association rules, actor network, sequential patterns) cost $0 — all operate purely on data already materialized from Stage A.
+At roughly $0.08-0.10 per pipeline run, the prototype is cheap enough to run repeatedly during a live crisis. The downstream analysis modules operate on already materialised data, so several of the most useful intelligence views have effectively zero marginal API cost.
+
+---
+
+## 3. Architecture Choices
+
+### High-Level Architecture
+
+The system is designed as a modular pipeline:
+
+```
+[Data Sources]
+    ->
+[Ingestion Layer]
+    ->
+[Processing and Filtering]
+    ->
+[Analysis Engine]
+    ->
+[Storage]
+    ->
+[Dashboard]
+```
+
+In the MVP, this is implemented as a sequential orchestrator in `scripts/run_pipeline.py` with typed handoffs between stages and incremental persistence in SQLite.
+
+### Design Principles
+
+- **Modularity** - Each stage has a clear contract boundary, and each analysis method is implemented as an independent module.
+- **Extensibility** - New analysis methods can be added without redesigning ingestion or storage.
+- **Auditability** - Intermediate outputs are typed, persisted, and inspectable rather than hidden inside a single opaque model call.
+- **Near-real-time usefulness** - The architecture is optimized for turning fresh posts into usable signals quickly, even in a prototype setting.
+- **Human-in-the-loop decision support** - The system is built to support analysts, not automate strategic judgement.
+
+### Technology Stack
+
+| Layer | Choice | Rationale |
+|---|---|---|
+| Core language | Python 3.12 | Strong ecosystem for NLP, data processing, and pipeline orchestration. |
+| Package and env management | `uv` | Fast, reproducible dependency management. |
+| Linting and formatting | `ruff` | Fast quality checks with minimal tooling overhead. |
+| Type checking | `ty` | Lightweight static type validation consistent with the modern Python toolchain. |
+| Bluesky integration | `atproto` | Official SDK with typed responses for search and profile retrieval. |
+| LLM extraction | `gpt-4o-mini` | Cost-effective structured extraction for entities, claims, and classification. |
+| Embeddings | `text-embedding-3-small` | Shared vector representation for clustering and relevance scoring. |
+| Validation and config | Pydantic v2 + `pydantic-settings` | Typed data contracts and environment-backed settings. |
+| Storage | SQLite | Sufficient for a single-node MVP with resumable runs and simple persistence. |
+| Clustering stack | UMAP + HDBSCAN | Effective event discovery from dense social signal without predefining cluster counts. |
+| Pattern mining | `mlxtend` FP-Growth | Efficient discovery of frequent co-occurrence patterns. |
+| Presentation | Streamlit | Fastest way to ship an interactive read-only intelligence dashboard. |
+
+### Pipeline Architecture
+
+The pipeline currently runs in six phases:
+
+```
+Phase 1  searchPosts x themed queries -> [BlueskyPost] -> SQLite
+Phase 2  label_filter -> post_filter -> author_scorer -> [filtered posts]
+Phase 3  llm_enrichment + entity_resolver -> [PostEnrichment] -> SQLite
+Phase 4  embed_posts -> UMAP -> HDBSCAN -> cluster_scoring -> [EventCluster] -> SQLite
+Phase 5  relevance_scoring -> [TotalEnergiesRelevance]
+Phase 6  entity_network + association_rules + actor_network + sequential_patterns
+       -> pipeline_output.json -> Streamlit dashboard
+```
+
+Phases 1-5 persist results incrementally, which makes the workflow resumable. Enrichment is memoised, so reruns can reuse prior post analysis and avoid repeated LLM cost.
+
+### Analysis Layer
+
+The analysis engine is intentionally multi-method rather than single-model. Each module answers a different intelligence question:
+
+- **Embeddings and clustering** - What events are being discussed?
+- **Corroboration and confidence scoring** - Which events appear better supported?
+- **Temporal trajectory** - Is the situation escalating, stabilising, or declining?
+- **Entity resolution and co-occurrence** - Which actors, locations, and organisations consistently appear together?
+- **Actor-target graphing** - Who is doing what to whom?
+- **Association rule mining** - Which patterns recur more often than chance would suggest?
+- **Sequential patterns** - What tends to appear before escalation spikes?
+- **Relevance scoring** - Which events matter most to TotalEnergies specifically?
+
+### Engineering Best Practices
+
+The implementation follows a modern Python workflow:
+
+- Reproducible environments through `uv`
+- Fast linting and formatting with `ruff`
+- Static type checking with `ty`
+- Pydantic models at data boundaries to reduce schema drift
+- Deterministic settings where possible, including fixed random seeds in clustering
+- Clear module boundaries instead of a monolithic notebook-style pipeline
 
 ---
 
 ## 4. Plan for Scaling to Production
 
-### Ingestion Completeness
-- **Jetstream/Firehose integration**: `searchPosts` is best-effort and does not guarantee complete result sets. Production would add a Jetstream WebSocket consumer for continuous, complete coverage, with `searchPosts` as historical backfill.
-- **Multi-platform**: Extend ingestion to X/Twitter, Telegram channels, and RSS feeds. The filtering and analysis stages are platform-agnostic by design — they operate on Pydantic models, not Bluesky-specific objects.
-- **Expanded domain allowlist**: The MVP uses 15 domains. Production would maintain a curated, versioned allowlist of 50–100 high-value sources reviewed by the intelligence team.
+### Production Requirements
 
-### Storage & Infrastructure
-- **PostgreSQL** replaces SQLite: concurrent access, proper indexing, `pgvector` for native embedding storage and similarity search.
-- **Scheduled execution**: Celery or Prefect runs the pipeline at configurable intervals (hourly during active crisis, daily during calm periods).
-- **Containerisation**: Docker image for reproducible deployment. FastAPI wrapper in front of the pipeline for on-demand triggering, status queries, and webhook alerting.
-- **Alerting**: Push Slack/email notifications when a high-confidence, high-relevance, escalatory cluster is first detected.
+A production version of this system would need to:
 
-### Analysis Depth
-- **Expert-curated concern vectors**: Replace the MVP's generic TotalEnergies concern descriptions with vectors authored by the company's economic, legal, and operational risk teams. This is the highest-leverage production enhancement — it is a configuration change, not a code change.
-- **Cross-run temporal analysis**: Compare event clusters across runs. Track narrative persistence over weeks. Detect slow-burn escalation that single-run analysis misses.
-- **Author graph**: Build an author interaction graph from follower/following data across runs. Identify information propagation paths and key amplifier nodes.
-- **Fine-tuned classification**: The accumulated labeled enrichments (human-validated) can fine-tune a smaller, cheaper model for Stage A classification, replacing gpt-4o-mini for routine runs at lower latency and cost.
-- **Feedback loop**: Analysts mark events as "relevant" or "noise" in the dashboard. Feedback re-calibrates author scores and filter thresholds over time.
+- Handle higher-volume real-time streams reliably
+- Support concurrent analysts and consumers
+- Deliver low-latency updates during active geopolitical events
+- Preserve auditability and traceability for downstream decision support
+
+### Proposed Infrastructure
+
+One realistic production shape would look like this:
+
+- **Ingestion** - Kafka or AWS Kinesis for real-time stream intake, with Bluesky Jetstream for complete coverage and `searchPosts` retained as historical backfill.
+- **Processing** - Containerised workers in Docker, orchestrated with Kubernetes or AWS EKS, handling filtering, enrichment, and analysis asynchronously.
+- **Raw storage** - S3 for immutable raw payload retention and replay.
+- **Structured storage** - PostgreSQL for transactional metadata and `pgvector` or Elasticsearch for efficient similarity search and event retrieval.
+- **API layer** - FastAPI service in front of the pipeline for run triggering, status inspection, alert delivery, and dashboard consumption.
+- **Frontend** - Streamlit for the prototype, with the option to move to a dedicated frontend hosted behind CloudFront or Vercel if product requirements expand.
+
+### Scaling Strategy
+
+- **Horizontal scaling** - Add workers for ingestion, enrichment, and analysis independently.
+- **Stream partitioning** - Split workloads by source, language, or time window.
+- **Async model workloads** - Decouple heavy NLP and embedding work from ingestion so bursts do not block collection.
+- **Caching** - Reuse embeddings, enrichments, and concern-vector calculations wherever possible.
+- **Cross-run state** - Track entity histories, recurring events, and analyst feedback across runs rather than treating each execution as isolated.
+
+### Reliability Considerations
+
+- **Fault-tolerant ingestion** with replayable queues
+- **Retry mechanisms** around external APIs and model calls
+- **Monitoring and alerting** through CloudWatch, Prometheus, or equivalent
+- **Structured logging** for pipeline observability and incident debugging
+- **Access control and auditing** for any analyst-facing production deployment
+
+### Recommended Production Enhancements
+
+- **Multi-platform ingestion** - Extend beyond Bluesky to X, Telegram, RSS, and curated domain feeds.
+- **Expanded source curation** - Maintain a reviewed, versioned allowlist of high-value outlets and expert accounts.
+- **Expert-authored concern vectors** - Replace generic concern descriptions with risk definitions written by domain specialists.
+- **Feedback loop** - Let analysts mark clusters as useful or noisy, then use that signal to improve ranking, filtering, and author scoring.
+- **Alerting layer** - Trigger notifications when a cluster is simultaneously high-confidence, high-relevance, and escalatory.
 
 ---
 
@@ -217,26 +312,7 @@ At ~$0.08–0.10 per pipeline run, the system can run 50+ times within a $5 prot
 
 ---
 
-## 6. Implementation Status
-
-All 15 blocks from the development plan are implemented and tested:
-
-| Block | Module | Status |
-|---|---|---|
-| 0–3 | Ingestion, queries, Bluesky client | ✅ |
-| 4 | Label filter, post filter | ✅ |
-| 5 | Author reliability scoring | ✅ |
-| 6 | LLM enrichment + entity resolver | ✅ |
-| 7 | Embeddings + UMAP + HDBSCAN clustering | ✅ |
-| 8 | Temporal escalation tracking (cluster_scoring) | ✅ |
-| 9 | Multi-source corroboration + confidence calibration | ✅ |
-| 10 | Entity co-occurrence network | ✅ |
-| 11 | Association rule mining (FP-Growth) | ✅ |
-| 12 | Actor-action-target network | ✅ |
-| 13 | Sequential pattern mining + precursor detection | ✅ |
-| 14 | Pipeline orchestrator + Streamlit dashboard | ✅ |
-
-**Test coverage**: 122 unit tests + integration test scaffolds. All passing.  
+**Test coverage**: 122 unit tests + integration tests. All passing.  
 **Quality gates**: ruff lint + format, ty type checking — all clean.
 
-*Built with Python 3.12, the Astral toolchain (uv, ruff, ty), OpenAI gpt-4o-mini + text-embedding-3-small, UMAP, scikit-learn HDBSCAN, mlxtend FP-Growth, NetworkX, and the AT Protocol.*
+*Built with Python 3.12, the Astral toolchain (uv, ruff, ty), OpenAI gpt-5-mini + text-embedding-3-small, UMAP, scikit-learn HDBSCAN, mlxtend FP-Growth, NetworkX, and the AT Protocol.*
