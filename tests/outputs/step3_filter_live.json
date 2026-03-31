@@ -1,0 +1,465 @@
+{
+  "label_filter": {
+    "input_count": 29,
+    "kept_count": 29,
+    "dropped_count": 0,
+    "bot_dids": [],
+    "sample_labels": []
+  },
+  "post_filter": {
+    "input_count": 29,
+    "kept_count": 29,
+    "dropped_count": 0,
+    "surviving_texts": [
+      {
+        "uri": "at://did:plc:4aeinxjwao74le6dktiiyxg4/app.bsky.feed.post/3mi2f3ssvhr2h",
+        "text": "\ud83d\udee2\ufe0f #Oil\n\n\"Bob Michele, JPMorgan Asset Management Global Head of Fixed Income, joins Bloomberg Surveillance to discuss cu"
+      },
+      {
+        "uri": "at://did:plc:qrvmpos2dc5t7ywjgc6savlt/app.bsky.feed.post/3mi2f3q6jdp25",
+        "text": "Opinion: One-fifth of the world's oil flows through the Strait of Hormuz. Iran can block it until the economic pain forc"
+      },
+      {
+        "uri": "at://did:plc:ugvpgsga5ffwkh4ytzdzaojk/app.bsky.feed.post/3mi2f3n5wvp27",
+        "text": "\ud83d\udea8 Gulf markets are splintering as the Iran war continues. Here's what to know\n\nhttps://www.cnbc.com/2026/03/27/iran-war-"
+      },
+      {
+        "uri": "at://did:plc:iashoryyxboqbo5lxekf3hoh/app.bsky.feed.post/3mi2f35buds2n",
+        "text": "Stocks fall oil rises as war in Iran continues. \u2014 Bloomberg"
+      },
+      {
+        "uri": "at://did:plc:sgoxvcaizltgekedoj4zeuly/app.bsky.feed.post/3mi2f2xvq7u2p",
+        "text": "Can Southern California house hunters handle mortgage rates at 6-month high? \u2013 Orange County Register\n\nhttps://www.newsb"
+      },
+      {
+        "uri": "at://did:plc:gszsx5qhrnwd477dmxk6sq5y/app.bsky.feed.post/3mi2f2hosgw2f",
+        "text": "Stocks fall and oil prices rise after Trump's latest delay in the Iran war fails to raise much hope\napnews.com/article/s"
+      },
+      {
+        "uri": "at://did:plc:j2w2cfun7kam2chtajg22te4/app.bsky.feed.post/3mi2eyprwwc23",
+        "text": "Stock markets tank to Iran war lows after Trump threatens to 'blow them away'\n\nThe largest daily decline hit as oil pric"
+      },
+      {
+        "uri": "at://did:plc:fvxmgzefadwhyipjbkfrfeel/app.bsky.feed.post/3mi2ey74zdif2",
+        "text": "All the ways the Iran war affects Americans: A new collection of stories curated by @Flipboard.\n\nExperts say global oil "
+      },
+      {
+        "uri": "at://did:plc:2xcsfxcoigx2u6flezp65aun/app.bsky.feed.post/3mi2exw3lik2g",
+        "text": "War Profiteers & Empty Nets\n\nWall Street is telling clients to BUY stocks while Iran is bombed & oil surges to $104/barr"
+      },
+      {
+        "uri": "at://did:plc:wv5oyzuuatuizbqifq6xcdcg/app.bsky.feed.post/3mi2exricm22u",
+        "text": "NEW SHIFT KEY\n\nEven if Trump is able to end the Iran War soon, the oil industry will never be the same.\n\nI\u2019m joined by t"
+      }
+    ]
+  },
+  "author_scorer": {
+    "total_profiles": 28,
+    "passing": 28,
+    "failing": 0,
+    "threshold": 0.3,
+    "scores": [
+      {
+        "did": "did:plc:vig5txmvxugry3h5x36mcva2",
+        "score": 0.8941,
+        "passes": true,
+        "features": {
+          "followers": 0.8536,
+          "ff_ratio": 0.7209,
+          "post_count": 0.8691,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 1.0,
+          "engagement_proxy": 0.9219
+        }
+      },
+      {
+        "did": "did:plc:j2w2cfun7kam2chtajg22te4",
+        "score": 0.8527,
+        "passes": true,
+        "features": {
+          "followers": 0.8612,
+          "ff_ratio": 0.9156,
+          "post_count": 1.0,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 1.0
+        }
+      },
+      {
+        "did": "did:plc:wv5oyzuuatuizbqifq6xcdcg",
+        "score": 0.8305,
+        "passes": true,
+        "features": {
+          "followers": 0.9294,
+          "ff_ratio": 0.9918,
+          "post_count": 0.7054,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.9357
+        }
+      },
+      {
+        "did": "did:plc:gszsx5qhrnwd477dmxk6sq5y",
+        "score": 0.7987,
+        "passes": true,
+        "features": {
+          "followers": 0.8762,
+          "ff_ratio": 0.4992,
+          "post_count": 0.8579,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.3333,
+          "engagement_proxy": 0.9277
+        }
+      },
+      {
+        "did": "did:plc:ak4tlseblqgsmnq2npd4js27",
+        "score": 0.7547,
+        "passes": true,
+        "features": {
+          "followers": 0.818,
+          "ff_ratio": 0.5472,
+          "post_count": 0.8551,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.8987
+        }
+      },
+      {
+        "did": "did:plc:cmr7psea6xu5wurceflhyu6u",
+        "score": 0.7317,
+        "passes": true,
+        "features": {
+          "followers": 0.5588,
+          "ff_ratio": 0.9999,
+          "post_count": 0.7652,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7729
+        }
+      },
+      {
+        "did": "did:plc:6exhlkcuosjpavthfvnllbei",
+        "score": 0.7168,
+        "passes": true,
+        "features": {
+          "followers": 0.8008,
+          "ff_ratio": 0.5626,
+          "post_count": 0.6695,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.8181
+        }
+      },
+      {
+        "did": "did:plc:xut2g74fcx2gg5gwoqmgcz42",
+        "score": 0.7149,
+        "passes": true,
+        "features": {
+          "followers": 0.6564,
+          "ff_ratio": 0.8722,
+          "post_count": 0.7129,
+          "account_age": 0.9205,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7494
+        }
+      },
+      {
+        "did": "did:plc:v3talgxqkrhkpa4atff4lkml",
+        "score": 0.7118,
+        "passes": true,
+        "features": {
+          "followers": 0.576,
+          "ff_ratio": 0.9614,
+          "post_count": 0.6856,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7072
+        }
+      },
+      {
+        "did": "did:plc:fvxmgzefadwhyipjbkfrfeel",
+        "score": 0.7069,
+        "passes": true,
+        "features": {
+          "followers": 0.5579,
+          "ff_ratio": 0.998,
+          "post_count": 0.6618,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.6847
+        }
+      },
+      {
+        "did": "did:plc:ioifpibko4r6p74xdsp7osew",
+        "score": 0.7023,
+        "passes": true,
+        "features": {
+          "followers": 0.4731,
+          "ff_ratio": 0.9983,
+          "post_count": 0.7356,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7398
+        }
+      },
+      {
+        "did": "did:plc:qrvmpos2dc5t7ywjgc6savlt",
+        "score": 0.6976,
+        "passes": true,
+        "features": {
+          "followers": 0.5371,
+          "ff_ratio": 0.993,
+          "post_count": 0.6491,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.6702
+        }
+      },
+      {
+        "did": "did:plc:gvk7glm7q53sepnwrvcld7s6",
+        "score": 0.6878,
+        "passes": true,
+        "features": {
+          "followers": 0.5407,
+          "ff_ratio": 0.8197,
+          "post_count": 0.7145,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7255
+        }
+      },
+      {
+        "did": "did:plc:hs7alfz63dv4v4mdlg4lh6b6",
+        "score": 0.6839,
+        "passes": true,
+        "features": {
+          "followers": 0.6192,
+          "ff_ratio": 0.9772,
+          "post_count": 0.4619,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.6323
+        }
+      },
+      {
+        "did": "did:plc:724gpbnyikkk2zsafpdtwgzu",
+        "score": 0.6798,
+        "passes": true,
+        "features": {
+          "followers": 0.555,
+          "ff_ratio": 0.8,
+          "post_count": 0.8391,
+          "account_age": 0.7397,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.8424
+        }
+      },
+      {
+        "did": "did:plc:ugvpgsga5ffwkh4ytzdzaojk",
+        "score": 0.6747,
+        "passes": true,
+        "features": {
+          "followers": 0.4456,
+          "ff_ratio": 0.5546,
+          "post_count": 0.7863,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.3333,
+          "engagement_proxy": 0.788
+        }
+      },
+      {
+        "did": "did:plc:r5ralgegcprlueef55aioxrc",
+        "score": 0.6648,
+        "passes": true,
+        "features": {
+          "followers": 0.3287,
+          "ff_ratio": 0.9659,
+          "post_count": 0.5184,
+          "account_age": 0.7151,
+          "has_bio": 1.0,
+          "associated": 1.0,
+          "engagement_proxy": 0.5275
+        }
+      },
+      {
+        "did": "did:plc:ih6nvi4do62tn7ag72yhg4yc",
+        "score": 0.6575,
+        "passes": true,
+        "features": {
+          "followers": 0.5765,
+          "ff_ratio": 0.6131,
+          "post_count": 0.6761,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7
+        }
+      },
+      {
+        "did": "did:plc:wjhpdwda5p7p7in3m4vak7lq",
+        "score": 0.6077,
+        "passes": true,
+        "features": {
+          "followers": 0.3762,
+          "ff_ratio": 0.6394,
+          "post_count": 0.5326,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.3333,
+          "engagement_proxy": 0.5457
+        }
+      },
+      {
+        "did": "did:plc:mbzuytpv62cljbnmbinavzvv",
+        "score": 0.5917,
+        "passes": true,
+        "features": {
+          "followers": 0.3762,
+          "ff_ratio": 0.6145,
+          "post_count": 0.6199,
+          "account_age": 1.0,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.625
+        }
+      },
+      {
+        "did": "did:plc:f5gjnol7rxsiplf73jwqvz33",
+        "score": 0.5874,
+        "passes": true,
+        "features": {
+          "followers": 0.4034,
+          "ff_ratio": 0.9945,
+          "post_count": 0.7487,
+          "account_age": 1.0,
+          "has_bio": 0.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7503
+        }
+      },
+      {
+        "did": "did:plc:sgoxvcaizltgekedoj4zeuly",
+        "score": 0.5666,
+        "passes": true,
+        "features": {
+          "followers": 0.4129,
+          "ff_ratio": 0.9661,
+          "post_count": 0.981,
+          "account_age": 0.4877,
+          "has_bio": 0.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.9811
+        }
+      },
+      {
+        "did": "did:plc:2xcsfxcoigx2u6flezp65aun",
+        "score": 0.532,
+        "passes": true,
+        "features": {
+          "followers": 0.3037,
+          "ff_ratio": 0.785,
+          "post_count": 0.4669,
+          "account_age": 0.8027,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.4789
+        }
+      },
+      {
+        "did": "did:plc:p63misxv667h5oppx2pgk4cs",
+        "score": 0.5184,
+        "passes": true,
+        "features": {
+          "followers": 0.4,
+          "ff_ratio": 0.73,
+          "post_count": 0.6335,
+          "account_age": 1.0,
+          "has_bio": 0.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.6391
+        }
+      },
+      {
+        "did": "did:plc:4aeinxjwao74le6dktiiyxg4",
+        "score": 0.5063,
+        "passes": true,
+        "features": {
+          "followers": 0.2796,
+          "ff_ratio": 0.9833,
+          "post_count": 0.7375,
+          "account_age": 0.0301,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7379
+        }
+      },
+      {
+        "did": "did:plc:n2iek3sblzmpqm4kyrwc7jus",
+        "score": 0.4892,
+        "passes": true,
+        "features": {
+          "followers": 0.3481,
+          "ff_ratio": 0.7907,
+          "post_count": 0.7025,
+          "account_age": 0.0521,
+          "has_bio": 1.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7039
+        }
+      },
+      {
+        "did": "did:plc:iashoryyxboqbo5lxekf3hoh",
+        "score": 0.4754,
+        "passes": true,
+        "features": {
+          "followers": 0.4369,
+          "ff_ratio": 0.5392,
+          "post_count": 0.531,
+          "account_age": 1.0,
+          "has_bio": 0.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.5562
+        }
+      },
+      {
+        "did": "did:plc:xqp5czazfqwyvyvfqfwr44bl",
+        "score": 0.3983,
+        "passes": true,
+        "features": {
+          "followers": 0.418,
+          "ff_ratio": 0.6734,
+          "post_count": 0.7409,
+          "account_age": 0.0493,
+          "has_bio": 0.0,
+          "associated": 0.0,
+          "engagement_proxy": 0.7429
+        }
+      }
+    ]
+  },
+  "pipeline_summary": {
+    "raw_posts": 29,
+    "after_label_filter": 29,
+    "after_post_filter": 29,
+    "after_author_filter": 29,
+    "unique_authors_scored": 28,
+    "authors_passing": 28,
+    "bot_dids": []
+  }
+}

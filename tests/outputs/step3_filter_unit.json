@@ -1,0 +1,68 @@
+{
+  "label_filter": {
+    "input_count": 10,
+    "kept_count": 8,
+    "dropped_uris": [
+      "at://spam/4",
+      "at://hidden/5"
+    ],
+    "bot_dids": [
+      "did:plc:testauthor"
+    ]
+  },
+  "post_filter": {
+    "input_count": 8,
+    "kept_count": 5,
+    "surviving_uris": [
+      "at://good/1",
+      "at://good/2",
+      "at://good/3",
+      "at://bot/6",
+      "at://good/10"
+    ]
+  },
+  "author_scorer": [
+    {
+      "did": "did:plc:testauthor",
+      "score": 0.6141,
+      "passes_threshold": true,
+      "feature_breakdown": {
+        "followers": 0.54,
+        "ff_ratio": 0.7557,
+        "post_count": 0.4009,
+        "account_age": 1.0,
+        "has_bio": 1.0,
+        "associated": 0.0,
+        "engagement_proxy": 0.5558
+      }
+    },
+    {
+      "did": "did:plc:empty",
+      "score": 0.15,
+      "passes_threshold": false,
+      "feature_breakdown": {
+        "followers": 0.0,
+        "ff_ratio": 0.0,
+        "post_count": 0.0,
+        "account_age": 1.0,
+        "has_bio": 0.0,
+        "associated": 0.0,
+        "engagement_proxy": 0.0
+      }
+    },
+    {
+      "did": "did:plc:power",
+      "score": 0.8774,
+      "passes_threshold": true,
+      "feature_breakdown": {
+        "followers": 0.8,
+        "ff_ratio": 0.9785,
+        "post_count": 0.6602,
+        "account_age": 1.0,
+        "has_bio": 1.0,
+        "associated": 1.0,
+        "engagement_proxy": 0.8158
+      }
+    }
+  ]
+}

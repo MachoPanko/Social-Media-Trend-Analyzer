@@ -1,0 +1,102 @@
+{
+  "posts": [
+    {
+      "uri": "at://did:plc:4aeinxjwao74le6dktiiyxg4/app.bsky.feed.post/3mi27qislze2n",
+      "cid": "bafyreicqtg4wuy3bqryryfyalt2bpaympbqiv3luaotvuuytstshe55o5i",
+      "text": "\ud83d\udee2\ufe0f #Oil\n\n\"Nearby WTI crude oil spent the week ending March 27 in a trader\u2019s market, with headlines on U.S.-Iran diplomacy driving sharp intraday swings and keeping risk premium firmly tied to geopolitics. As of late Thursday, nearby WTI was trading at $94.30, down $3.93, or 4.00%, for the\u2026\"",
+      "author_did": "did:plc:4aeinxjwao74le6dktiiyxg4",
+      "author_handle": "marketwire.bsky.social",
+      "author_display_name": "MarketWire \ud83d\udce1",
+      "created_at": "2026-03-27T13:24:49.554740Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 0,
+      "langs": [
+        "en"
+      ],
+      "labels": [],
+      "indexed_at": "2026-03-27T13:24:50.457000Z",
+      "embed_urls": [
+        "https://oilprice.com/Energy/Energy-General/Oil-Traders-Caught-Between-Diplomacy-and-Disruption-Risk.html"
+      ]
+    },
+    {
+      "uri": "at://did:plc:2aqybdhkgskcgdhm5gh3coqw/app.bsky.feed.post/3mi27mw4pli2c",
+      "cid": "bafyreidhsdayg3l7wjfehgmlgrwdrudu6qnat255rphiuldpdc46wr5gli",
+      "text": "WSJ: Iran turned back 2 COSCO container ships in Hormuz on Mar. 27.\n\nShip-tracking near Larak/Bandar Abbas points to a selective, permission-based transit regime; traffic is reportedly ~95% below early-March levels. Matters now: rising shipping, insurance and oil-flow risk. #Hormuz #Iran #Shipping",
+      "author_did": "did:plc:2aqybdhkgskcgdhm5gh3coqw",
+      "author_handle": "kautious.com",
+      "author_display_name": "Kautious",
+      "created_at": "2026-03-27T13:22:48.507000Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 1,
+      "langs": [],
+      "labels": [],
+      "indexed_at": "2026-03-27T13:22:49.857000Z",
+      "embed_urls": []
+    },
+    {
+      "uri": "at://did:plc:7sfwkyuccrzpsbtz723po5bh/app.bsky.feed.post/3mi27j6a3m22e",
+      "cid": "bafyreid5oluhezkaxvow6c3ywxuhjttdwpntfrh5zp5ygurpydfbubcdty",
+      "text": "\ud83d\udee2\ufe0f [OIL] OIL PRICES RISE AS TRUMP'S 10-DAY CLOCK TICKS TOWARD ENERGY SHOCK\n\nhttps://www.investors.com/news/oil-prices-rise-trump-10-day-clock-energy-shock-iran-war-hormuz-strait-sp-500/\n\n\u26a1 Live alerts: https://t.me/MarketNewsDispatch",
+      "author_did": "did:plc:7sfwkyuccrzpsbtz723po5bh",
+      "author_handle": "tickertap.bsky.social",
+      "author_display_name": "TickerTap",
+      "created_at": "2026-03-27T13:20:43.571000Z",
+      "like_count": 0,
+      "repost_count": 0,
+      "reply_count": 0,
+      "langs": [
+        "en"
+      ],
+      "labels": [],
+      "indexed_at": "2026-03-27T13:20:43.759000Z",
+      "embed_urls": []
+    }
+  ],
+  "profiles": [
+    {
+      "did": "did:plc:nm2d3i7dxibghaulfgdvn7m2",
+      "handle": "thatsnotmydog.bsky.social",
+      "display_name": "John in Alpena",
+      "description": "Blue-collared mainframe guy, amateur historian\n\nBig fan of unalienable rights. Still searching for Life, Liberty, and the Pursuit of Happiness in Project 2025; no luck so far.",
+      "followers_count": 1845,
+      "follows_count": 133,
+      "posts_count": 1330,
+      "created_at": "2024-11-10T18:46:34.780000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    },
+    {
+      "did": "did:plc:vivn7z372e2lphxcxb2f3r7a",
+      "handle": "maxwineinger.bsky.social",
+      "display_name": "",
+      "description": "A Facebook refugee and a lifelong progressive kind of guy.",
+      "followers_count": 2658,
+      "follows_count": 916,
+      "posts_count": 29731,
+      "created_at": "2025-01-12T16:55:05.443000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    },
+    {
+      "did": "did:plc:7nc75lfoqwvwi3xijugmdqey",
+      "handle": "ethanobama.bsky.social",
+      "display_name": "EthanObama",
+      "description": "#BlackLivesMatter #ANTIFA #PragmaticDemocrat Marine Corps (ret).  If you talk shit about the Democrats, I will respond with extreme prejudice.",
+      "followers_count": 189,
+      "follows_count": 147,
+      "posts_count": 8518,
+      "created_at": "2024-12-14T19:46:58.942000Z",
+      "labels": [],
+      "associated_feedgens": 0,
+      "associated_lists": 0,
+      "associated_starter_packs": 0
+    }
+  ]
+}

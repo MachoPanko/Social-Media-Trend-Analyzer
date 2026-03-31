@@ -1,12 +1,39 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/social_listen"]
+
 [project]
-name = "[package_name]"
-version = "0.0.1"
-description = "[description]"
+name = "social-listen"
+version = "0.1.0"
+description = "Bluesky OSINT intelligence pipeline for geopolitical risk monitoring"
 requires-python = ">=3.12"
 authors = []
-keywords = []
-dependencies = []
+keywords = ["osint", "bluesky", "geopolitics", "intelligence", "nlp"]
+dependencies = [
+    "atproto>=0.0.55",
+    "openai>=1.30",
+    "pydantic>=2.7",
+    "pydantic-settings>=2.3",
+    "tenacity>=8.3",
+    "structlog>=24.1",
+    "rich>=13.7",
+    "streamlit>=1.35",
+    "scikit-learn>=1.5",
+    "numpy>=1.26",
+    "umap-learn>=0.5.11",
+    "mlxtend>=0.24.0",
+    "networkx>=3.3",
+]
 
+[project.optional-dependencies]
+dev = [
+    "pytest>=8.2",
+    "pytest-asyncio>=0.23",
+    "pre-commit>=3.7",
+]
 
 
 [tool.pytest.ini_options]
@@ -20,6 +47,7 @@ pythonpath = ["src"]
 
 # Execution options
 addopts = [
+    "-v",
 ]
 
 # Async test configuration
@@ -35,21 +63,42 @@ markers = [
 
 [tool.ruff]
 line-length = 120
+src = ["src", "tests", "scripts"]
 
 [tool.ruff.format]
 quote-style = "double"
 
 [tool.ruff.lint]
 select = [
-    "F",  # default Ruff rules
+    "F",      # pyflakes
+    "E",      # pycodestyle errors
+    "W",      # pycodestyle warnings
+    "I",      # isort
+    "N",      # pep8-naming
+    "UP",     # pyupgrade
+    "B",      # flake8-bugbear
+    "SIM",    # flake8-simplify
+    "RUF",    # ruff-specific rules
+    "PLR2004", # magic value used in comparison
 ]
 ignore = [
-    "F401", # Unused import
+    "F401",   # unused import (handled by __init__.py re-exports)
 ]
 
-extend-select = [
-    "PLR2004", # magic value used in comparison
-    "D101",    # missing docstring in public class
-    "D102",    # missing docstring in public method
-    "D103",    # missing docstring in public function
-]
+[tool.ruff.lint.per-file-ignores]
+"tests/**" = ["PLR2004"]  # magic values are fine in tests
+
+
+[tool.ty.environment]
+python-version = "3.12"
+
+[tool.ty.rules]
+possibly-unresolved-reference = "warn"
+unresolved-import = "error"
+
+[tool.ty.src]
+include = ["src", "tests", "scripts"]
+
+[tool.ty.terminal]
+error-on-warning = false
+output-format = "full"
